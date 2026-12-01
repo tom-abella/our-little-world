@@ -91,6 +91,21 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
   assert.ok(canReach(carnival, carnival.exit, 58), "carnival exit is reachable");
 });
 
+test("every room map has props and solids arrays", () => {
+  for (const scene of [
+    "sheriden-lobby",
+    "sheriden-roof",
+    "mindoro-terminal",
+    "mindoro-zion",
+    "aroma-beach",
+    "mindoro-carnival",
+  ]) {
+    const room = mapForScene(scene);
+    assert.ok(Array.isArray(room.props), `${scene} has a props array`);
+    assert.ok(Array.isArray(room.solids), `${scene} has a solids array`);
+  }
+});
+
 test("requested landmarks open reachable memories without changing ordinary orbs", () => {
   for (const [stageId, expected] of [
     [0, {

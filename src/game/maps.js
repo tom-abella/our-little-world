@@ -269,6 +269,7 @@ const ROOMS = {
     exitLabel: "Back to Month 1",
     returnScene: 1,
     memories: [],
+    props: [],
     doors: [
       { x: 220, y: 305, promptY: 250, label: "Go to Mt. Zion", scene: "mindoro-zion", radius: 72 },
       { x: 480, y: 305, promptY: 250, label: "Go to Aroma Beach", scene: "aroma-beach", radius: 72 },

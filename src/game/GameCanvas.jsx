@@ -1272,7 +1272,7 @@ export default function GameCanvas() {
       const prologueTourActive =
         sceneNow === 0 &&
         (st.prologuePhase === "lead" || st.prologuePhase === "at");
-      for (const shop of map.props) {
+      for (const shop of map.props || []) {
         if (shop.type !== "shop" && shop.type !== "bos-coffee") continue;
         if (!shopReady(shop, st.tourStage)) continue;
         if (g.near?.kind === "shop" && g.near.name === shop.label) continue;
