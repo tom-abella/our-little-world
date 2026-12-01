@@ -67,21 +67,22 @@ export default function MonthOneClosing() {
             Our first month
           </p>
           <h2 className="mt-3 text-2xl font-bold uppercase tracking-[0.12em] text-pink-50 sm:text-4xl">
-            Happy first month, babe
+            Happy first monthsary, babe!
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-pink-100/70 sm:text-base">
-            That was our first month together — and I&apos;m so happy we made
-            it here. We still have so many months to look forward to.
+            Ang dami na pala nating memories sa first month pa lang. Thank you
+            sa oras, lambing, at sa pagmamahal mo sakin. Happy ako na naging tayo,
+            at excited akong makagawa pa ng mas marami pang memories kasama ka.
           </p>
 
           <div className="my-6 h-px w-16 bg-pink-300/40" />
 
           <p className="font-serif text-2xl italic text-pink-200 sm:text-3xl">
-            Here&apos;s to the months ahead.
+            I love you always my baby. More monthsary pa satin. ♡
           </p>
 
           <p className="mt-5 text-sm leading-relaxed text-pink-100/70">
-            Come back again to view Month 2.
+            
           </p>
           {monthTwo && (
             <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-pink-200/40 sm:text-[10px]">

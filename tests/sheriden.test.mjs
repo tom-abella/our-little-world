@@ -6,10 +6,14 @@ const asModule = (source) => `data:text/javascript;base64,${Buffer.from(source).
 const stages = asModule(await readFile(new URL("../src/data/stages.js", import.meta.url), "utf8"));
 const memories = asModule(await readFile(new URL("../src/data/sheriden.js", import.meta.url), "utf8"));
 const hubMemories = asModule(await readFile(new URL("../src/data/hub.js", import.meta.url), "utf8"));
+const mindoroMemories = asModule(await readFile(new URL("../src/data/mindoro.js", import.meta.url), "utf8"));
+const baguioMemories = asModule(await readFile(new URL("../src/data/baguio.js", import.meta.url), "utf8"));
 const source = (await readFile(new URL("../src/game/maps.js", import.meta.url), "utf8"))
   .replace('"@/data/stages"', JSON.stringify(stages))
   .replace('"@/data/sheriden"', JSON.stringify(memories))
-  .replace('"@/data/hub"', JSON.stringify(hubMemories));
+  .replace('"@/data/hub"', JSON.stringify(hubMemories))
+  .replace('"@/data/mindoro"', JSON.stringify(mindoroMemories))
+  .replace('"@/data/baguio"', JSON.stringify(baguioMemories));
 const { mapForScene } = await import(asModule(source));
 const { STAGES } = await import(stages);
 const targets = asModule(await readFile(new URL("../src/game/memoryTargets.js", import.meta.url), "utf8"));
@@ -48,6 +52,132 @@ test("Sheriden entrance and both rooms have reachable memories and exits", () =>
   }
 });
 
+test("Occidental Mindoro terminal routes to its scenes and memories", () => {
+  const monthOne = mapForScene(1);
+  assert.equal(monthOne.doors?.[0]?.scene, "mindoro-terminal");
+  assert.ok(canReach(monthOne, { x: monthOne.doors[0].x, y: monthOne.doors[0].y }, 72));
+
+  const terminal = mapForScene("mindoro-terminal");
+  assert.equal(terminal.returnScene, 1);
+  assert.deepEqual(
+    terminal.doors.map((door) => door.scene),
+    ["mindoro-zion", "aroma-beach", "mindoro-carnival"],
+  );
+  for (const door of terminal.doors) {
+    assert.ok(canReach(terminal, door, 72), `${door.scene} door is reachable`);
+  }
+  assert.ok(canReach(terminal, terminal.exit, 58), "terminal exit is reachable");
+
+  for (const [scene, landmark] of [
+    ["mindoro-zion", "mindoro-bike"],
+    ["aroma-beach", "beach-friends"],
+  ]) {
+    const room = mapForScene(scene);
+    assert.equal(room.returnScene, "mindoro-terminal");
+    const target = memoryTarget(room.memories[0], room);
+    assert.equal(target.landmark?.type, landmark);
+    assert.ok(canReach(room, target, target.radius), `${scene} memory is reachable`);
+    assert.ok(canReach(room, room.exit, 58), `${scene} exit is reachable`);
+  }
+
+  const beach = mapForScene("aroma-beach");
+  assert.equal(beach.memories.length, 2);
+  for (const memory of beach.memories) {
+    const target = memoryTarget(memory, beach);
+    assert.ok(canReach(beach, target, target.radius), `${memory.id} is reachable`);
+  }
+
+  const zion = mapForScene("mindoro-zion");
+  assert.equal(zion.memories.length, 2);
+  const zionView = memoryTarget(zion.memories[1], zion);
+  assert.equal(zionView.memory.id, "mindoro-zion-view-memory");
+  assert.ok(canReach(zion, zionView, zionView.radius), "Mt. Zion view memory is reachable");
+
+  const carnival = mapForScene("mindoro-carnival");
+  assert.equal(carnival.returnScene, "mindoro-terminal");
+  assert.deepEqual(
+    carnival.memories.map((memory) => memoryTarget(memory, carnival).landmark?.type).sort(),
+    ["carnival-kape", "horror-train"],
+  );
+  for (const memory of carnival.memories) {
+    const target = memoryTarget(memory, carnival);
+    assert.ok(canReach(carnival, target, target.radius), `${memory.id} is reachable`);
+  }
+  assert.ok(canReach(carnival, carnival.exit, 58), "carnival exit is reachable");
+});
+
+test("Baguio trip scene memories are reachable", () => {
+  const room = mapForScene("baguio-trip");
+  assert.equal(room.returnScene, 1);
+  assert.ok(
+    mapForScene(1).props.some((prop) => prop.type === "mountain"),
+    "Month 1 has the Baguio mountain backdrop",
+  );
+  assert.ok(
+    room.props.some((prop) => prop.type === "mountain"),
+    "the Baguio scene shares Month 1's mountain backdrop",
+  );
+  assert.deepEqual(
+    room.memories.map((memory) => memoryTarget(memory, room).landmark?.type).sort(),
+    ["camp-gate", "cinema", "night-market", "samgyupsal"],
+  );
+  for (const memory of room.memories) {
+    const target = memoryTarget(memory, room);
+    assert.ok(canReach(room, target, target.radius), `${memory.id} is reachable`);
+  }
+  assert.ok(canReach(room, room.exit, 58), "Baguio scene exit is reachable");
+});
+
+test("Baguio tour leads through every trip memory in order", async () => {
+  const { BAGUIO_TOUR, BAGUIO_ENTRY } = await import(
+    asModule(await readFile(new URL("../src/data/tours.js", import.meta.url), "utf8"))
+  );
+  const room = mapForScene("baguio-trip");
+  assert.deepEqual(
+    BAGUIO_TOUR.map((stop) => stop.memoryId),
+    [
+      "baguio-cinema-memory",
+      "baguio-market-memory",
+      "baguio-samgyupsal-memory",
+      "baguio-camp-memory",
+    ],
+  );
+  assert.ok(canReach(room, BAGUIO_ENTRY, 10), "Tom's Baguio entry is walkable");
+  for (const stop of BAGUIO_TOUR) {
+    const memory = room.memories.find((item) => item.id === stop.memoryId);
+    assert.ok(memory, `${stop.memoryId} exists in the Baguio scene`);
+    const wait = stop.path.at(-1);
+    assert.ok(wait, `${stop.memoryId} has a Tom path`);
+    for (const point of stop.path) {
+      assert.ok(
+        canReach(room, point, 10),
+        `${stop.memoryId} waypoint ${point.x},${point.y} is walkable`,
+      );
+    }
+    const target = memoryTarget(memory, room);
+    assert.ok(
+      targetDistance(target, wait.x, wait.y) < target.radius,
+      `Tom waits within reach of ${stop.memoryId}`,
+    );
+  }
+});
+
+test("every room map has props and solids arrays", () => {
+  for (const scene of [
+    "sheriden-lobby",
+    "sheriden-roof",
+    "baguio-trip",
+    "mindoro-terminal",
+    "mindoro-zion",
+    "aroma-beach",
+    "mindoro-carnival",
+  ]) {
+    const room = mapForScene(scene);
+    assert.ok(Array.isArray(room.props), `${scene} has a props array`);
+    assert.ok(Array.isArray(room.solids), `${scene} has a solids array`);
+  }
+});
+
 test("requested landmarks open reachable memories without changing ordinary orbs", () => {
   for (const [stageId, expected] of [
     [0, {
@@ -57,7 +187,7 @@ test("requested landmarks open reachable memories without changing ordinary orbs
       "mem-0-6": "sidewalk",
       "mem-0-7": "apartment",
     }],
-    [1, { "mem-1-1": "sign", "mem-1-3": "photobooth", "mem-1-4": "cafe", "mem-1-facetime": "videocall" }],
+    [1, { "mem-1-1": "sign", "mem-1-2": "steakhouse", "mem-1-3": "photobooth", "mem-1-4": "cafe", "mem-1-facetime": "videocall" }],
   ]) {
     const stage = STAGES.find((item) => item.id === stageId);
     const map = mapForScene(stageId);
@@ -90,15 +220,34 @@ test("flower exchange is reachable in Month 1 and included in the tour", async (
   const stage = STAGES.find((item) => item.id === 1);
   const memory = stage.memories.find((item) => item.id === "mem-1-flowers");
   assert.ok(memory);
-  assert.match(memory.caption, /first time someone had ever given me a flower/i);
+  assert.match(memory.caption, /first time kong makatanggap ng flower/i);
   assert.ok(Math.hypot(memory.x - mapForScene(1).sheridenEntrance.x, memory.y - mapForScene(1).sheridenEntrance.y) < 150, "flowers are near Sheriden Tower");
   assert.ok(canReach(mapForScene(1), memoryTarget(memory, mapForScene(1)), 64));
-  assert.match(await readFile(new URL(`../public${memory.imageUrl}`, import.meta.url), "utf8"), /<svg/);
+  const flowerImage = await readFile(
+    new URL(`../public${memory.imageUrl}`, import.meta.url),
+  );
+  assert.match(memory.imageUrl, /\.(svg|jpe?g|png|webp)$/i);
+  assert.ok(flowerImage.length > 0, "the flower memory has its photo");
   const { MONTH_ONE_TOUR } = await import(asModule(await readFile(new URL("../src/data/tours.js", import.meta.url), "utf8")));
   const stop = MONTH_ONE_TOUR.find((item) => item.memoryId === memory.id);
   assert.ok(stop);
   assert.ok(canReach(mapForScene(1), stop.tom, 10), "Tom's flower stop is walkable");
   assert.ok(Math.hypot(stop.tom.x - memory.x, stop.tom.y - memory.y) < 64);
+});
+
+test("prologue phone advice memory is reachable and has its chat image", async () => {
+  const stage = STAGES.find((item) => item.id === 0);
+  const memory = stage.memories.find((item) => item.id === "mem-0-5");
+  assert.ok(memory);
+  assert.equal(memory.landmark, "phone");
+  const map = mapForScene(0);
+  const target = memoryTarget(memory, map);
+  assert.equal(target.landmark?.type, "phone");
+  assert.ok(canReach(map, target, target.radius));
+  assert.match(
+    await readFile(new URL(`../public${memory.imageUrl}`, import.meta.url), "utf8"),
+    /<svg/,
+  );
 });
 
 test("hub BOS Coffee has a reachable memory beside both pasalubong shops", () => {
@@ -160,4 +309,75 @@ test("new furniture stays positioned and solid without blocking either room", ()
   assert.ok(canReach(lobby, lobbyMemory, lobbyMemory.radius));
   assert.ok(canReach(roof, roof.memories[0], 64));
   assert.ok(canReach(roof, roof.exit, 58));
+});
+
+test("Mindoro memories play one by one before the Month 1 finale", async () => {
+  const tours = asModule(
+    await readFile(new URL("../src/data/tours.js", import.meta.url), "utf8"),
+  );
+  const { MONTH_ONE_TOUR, MONTH_ONE_STEP, MINDORO_TOUR, MINDORO_SCENES, MINDORO_DOOR_PATH } =
+    await import(tours);
+
+  const roof = MONTH_ONE_TOUR.findIndex((stop) => stop.kind === "sheriden-roof");
+  const door = MONTH_ONE_TOUR.findIndex((stop) => stop.kind === "mindoro-door");
+  const final = MONTH_ONE_TOUR.length - 1;
+  assert.ok(roof < door && door < final, "Mindoro sits after the roof and before the finale");
+  assert.equal(MONTH_ONE_STEP.mindoroDoor, door);
+  assert.equal(MONTH_ONE_TOUR[final].memoryId, "mem-1-6");
+
+  assert.deepEqual(
+    MINDORO_TOUR.map((stop) => stop.memoryId),
+    [
+      "mindoro-beach-memory",
+      "mindoro-zion-memory",
+      "mindoro-zion-view-memory",
+      "mindoro-train-memory",
+      "mindoro-kape-memory",
+    ],
+  );
+  assert.deepEqual(MINDORO_SCENES, [
+    "mindoro-terminal",
+    "aroma-beach",
+    "mindoro-zion",
+    "mindoro-carnival",
+  ]);
+
+  const monthOne = mapForScene(1);
+  const doorStop = MONTH_ONE_TOUR[door];
+  assert.ok(
+    canReach(monthOne, doorStop.tom, 10),
+    "Tom's walk starts on walkable ground",
+  );
+  assert.ok(
+    Math.hypot(
+      doorStop.tom.x - monthOne.sheridenEntrance.x,
+      doorStop.tom.y - monthOne.sheridenEntrance.y,
+    ) < 80,
+    "Tom starts by the Sheriden entrance after the roof",
+  );
+  for (const point of MINDORO_DOOR_PATH) {
+    assert.ok(canReach(monthOne, point, 10), `Tom can walk through ${point.x},${point.y}`);
+  }
+  const pathEnd = MINDORO_DOOR_PATH.at(-1);
+  assert.ok(
+    Math.hypot(pathEnd.x - monthOne.doors[0].x, pathEnd.y - monthOne.doors[0].y) < 150,
+    "Tom leads Micah to the Mindoro door",
+  );
+
+  for (const stop of MINDORO_TOUR) {
+    const room = mapForScene(stop.scene);
+    assert.ok(
+      room.memories.some((memory) => memory.id === stop.memoryId),
+      `${stop.memoryId} lives in ${stop.scene}`,
+    );
+    assert.ok(canReach(room, stop.tom, 10), `${stop.memoryId} Tom spot is walkable`);
+    assert.ok(stop.path?.length, `${stop.memoryId} has a lead path`);
+    assert.deepEqual(stop.path.at(-1), stop.tom);
+    for (const point of stop.path) {
+      assert.ok(
+        canReach(room, point, 10),
+        `${stop.memoryId} path waypoint ${point.x},${point.y} is walkable`,
+      );
+    }
+  }
 });

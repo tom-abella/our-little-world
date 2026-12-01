@@ -4,6 +4,7 @@ import { STAGES, isStageUnlocked, formatUnlockDate } from "@/data/stages";
 export const useGame = create((set, get) => ({
   started: false,
   storyModePrompt: false,
+  storyStartPrompt: false,
   storyMode: true,
   scene: "hub",
   recruited: false,
@@ -17,17 +18,92 @@ export const useGame = create((set, get) => ({
   monthOnePhase: "idle",
   monthOneClosing: false,
   pendingMonthOneClosing: false,
+  baguioStep: 0,
+  baguioPhase: "idle",
+  mindoroStep: 0,
+  mindoroPhase: "idle",
+  mindoroTravelTo: null,
   musicOn: true,
   dialogue: null,
   modal: null,
   choosingSheriden: false,
   sheridenMemoryDone: false,
 
-  startGame: () => set({ started: true, storyModePrompt: true }),
-  startStoryMode: () => set({ storyModePrompt: false, storyMode: true }),
+  startGame: () => set({ started: true, storyModePrompt: true, storyStartPrompt: false }),
+  startStoryMode: () => {
+    const monthOne = STAGES.find((stage) => stage.id === 1);
+    const monthOneOpen = Boolean(monthOne && isStageUnlocked(monthOne));
+    set({
+      storyModePrompt: false,
+      storyMode: true,
+      storyStartPrompt: monthOneOpen,
+    });
+  },
+  startStoryFromBeginning: () =>
+    set({
+      storyStartPrompt: false,
+      storyMode: true,
+      scene: "hub",
+      recruited: false,
+      tourStage: "meet",
+      prologueStep: 0,
+      prologuePhase: "idle",
+      monthOneStep: 0,
+      monthOnePhase: "idle",
+      monthOneInvited: false,
+      monthOnePrompt: false,
+      pendingContinuePrompt: false,
+      monthOneClosing: false,
+      pendingMonthOneClosing: false,
+      baguioStep: 0,
+      baguioPhase: "idle",
+      mindoroStep: 0,
+      mindoroPhase: "idle",
+      mindoroTravelTo: null,
+      dialogue: null,
+      modal: null,
+      choosingSheriden: false,
+      sheridenMemoryDone: false,
+    }),
+  startStoryAtMonthOne: () =>
+    set({
+      storyStartPrompt: false,
+      storyMode: true,
+      scene: "hub",
+      recruited: true,
+      tourStage: "lead-month-one",
+      prologueStep: 0,
+      prologuePhase: "done",
+      monthOneStep: 0,
+      monthOnePhase: "idle",
+      monthOneInvited: true,
+      monthOnePrompt: false,
+      pendingContinuePrompt: false,
+      monthOneClosing: false,
+      pendingMonthOneClosing: false,
+      baguioStep: 0,
+      baguioPhase: "idle",
+      mindoroStep: 0,
+      mindoroPhase: "idle",
+      mindoroTravelTo: null,
+      dialogue: {
+        speaker: "Tom",
+        lines: [
+          { speaker: "Tom", text: "Tara sa Month 1, babe. Balikan natin yung first month natin." },
+          { speaker: "Micah", text: "Tara, babe. Lead the way, guide." },
+        ],
+        index: 0,
+        after: null,
+        afterMemory: null,
+      },
+      modal: null,
+      choosingSheriden: false,
+      sheridenMemoryDone: false,
+    }),
   startFreeMode: () =>
     set({
       storyModePrompt: false,
+      storyStartPrompt: false,
       storyMode: false,
       recruited: true,
       tourStage: "done",
@@ -36,6 +112,11 @@ export const useGame = create((set, get) => ({
       monthOneStep: 0,
       monthOnePhase: "done",
       monthOneInvited: false,
+      baguioStep: 0,
+      baguioPhase: "idle",
+      mindoroStep: 0,
+      mindoroPhase: "idle",
+      mindoroTravelTo: null,
     }),
 
   setScene: (scene) => set({ scene }),
@@ -85,11 +166,11 @@ export const useGame = create((set, get) => ({
       dialogue: {
         speaker: "Tom",
         lines: [
-          { speaker: "Tom", text: "That was our beginning, babe." },
-          { speaker: "Micah", text: "I remember all of it." },
+          { speaker: "Tom", text: "Doon nagsimula yung story natin, babe." },
+          { speaker: "Micah", text: "Ang dami nating memories hehe." },
           {
             speaker: "Tom",
-            text: "Now let's go to Month 1. I want to remember our first month with you.",
+            text: "Tara naman sa Month 1. Balikan natin yung first month na tayo na talaga.",
           },
         ],
         index: 0,
@@ -101,6 +182,13 @@ export const useGame = create((set, get) => ({
   startMonthOneTour: () => set({ monthOneStep: 0, monthOnePhase: "lead" }),
   setMonthOneProgress: (monthOneStep, monthOnePhase) =>
     set({ monthOneStep, monthOnePhase }),
+  startBaguioTour: () => set({ baguioStep: 0, baguioPhase: "lead" }),
+  setBaguioProgress: (baguioStep, baguioPhase) =>
+    set({ baguioStep, baguioPhase }),
+  startMindoroTour: () => set({ mindoroStep: 0, mindoroPhase: "at" }),
+  setMindoroProgress: (mindoroStep, mindoroPhase) =>
+    set({ mindoroStep, mindoroPhase }),
+  setMindoroTravelTo: (mindoroTravelTo) => set({ mindoroTravelTo }),
   queueMonthOneClosing: () => set({ pendingMonthOneClosing: true }),
   dismissMonthOneClosing: () => set({ monthOneClosing: false }),
   setChoosingSheriden: (choosingSheriden) => set({ choosingSheriden }),
@@ -133,6 +221,9 @@ export const useGame = create((set, get) => ({
       });
     if (d.after === "enterSheridenLobby") set({ scene: "sheriden-lobby" });
     if (d.after === "enterSheridenRoof") set({ scene: "sheriden-roof" });
+    if (d.after?.startsWith("enter:")) set({ scene: d.after.slice(6) });
+    if (d.after?.startsWith("mindoroTravel:"))
+      set({ mindoroTravelTo: d.after.slice(14) });
     if (d.afterMemory) set({ modal: d.afterMemory });
   },
 

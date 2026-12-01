@@ -1,6 +1,7 @@
 import { STAGES, isStageUnlocked } from "@/data/stages";
 import { WORLD_W, WORLD_H, WALL } from "./maps";
 import { drawSheridenWorld } from "./sheridenRender";
+import { drawMindoroTerminal, drawMindoroZion, drawMindoroBeach, drawMindoroCarnivalWorld } from "./mindoroRender";
 
 export const MICAH_LOOK = {
   hair: "#7d4fc4",
@@ -379,6 +380,20 @@ function drawPortals(ctx, map) {
     );
     if (!unlocked) drawLock(ctx, p.x, p.y + 6);
   }
+
+  // A departure-board style note leaves room for the story beyond the gates.
+  const x = map.width - 128;
+  ctx.save();
+  ctx.fillStyle = "rgba(47, 38, 57, 0.95)";
+  roundRect(ctx, x - 88, 74, 176, 66, 8);
+  ctx.fill();
+  ctx.strokeStyle = "#d5a3b8";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  label(ctx, "MORE MONTHS", x, 94, "#ffe6ef", 12);
+  label(ctx, "TO COME  ♥", x, 112, "#f4b8cf", 12);
+  label(ctx, "More memories await", x, 128, "#d8c9d6", 9);
+  ctx.restore();
 }
 
 function drawExit(ctx, map) {
@@ -601,6 +616,32 @@ function drawAirportProps(ctx, p) {
   }
 }
 
+function drawBus(ctx, p) {
+  const bodyTop = p.y + 12;
+  ctx.fillStyle = "rgba(0,0,0,0.18)";
+  ctx.fillRect(p.x + 5, p.y + 10, p.w, p.h - 10);
+  ctx.fillStyle = "#e6e0d2";
+  roundRect(ctx, p.x, bodyTop, p.w, p.h - 26, 10);
+  ctx.fill();
+  ctx.fillStyle = "#c65b52";
+  ctx.fillRect(p.x, bodyTop + 40, p.w, 14);
+  for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = "#8fc0d6";
+    roundRect(ctx, p.x + 14 + i * 40, bodyTop + 14, 30, 22, 3);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#3b4552";
+  roundRect(ctx, p.x + p.w - 48, bodyTop + 6, 32, 24, 4);
+  ctx.fill();
+  ctx.fillStyle = "#2a2a33";
+  for (const wx of [p.x + 40, p.x + p.w - 40]) {
+    ctx.beginPath();
+    ctx.arc(wx, p.y + p.h - 12, 12, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  label(ctx, p.label || "BUS", p.x + p.w / 2, p.y + p.h - 6, "#fff6e8", 12);
+}
+
 function drawGreenfieldProps(ctx, p) {
   if (p.type === "sidewalk") {
     ctx.fillStyle = "#9cc47c";
@@ -656,6 +697,33 @@ function drawGreenfieldProps(ctx, p) {
     ctx.beginPath();
     ctx.arc(p.x + p.w - 42.5, p.y + 6, 4, 0, Math.PI * 2);
     ctx.fill();
+  } else if (p.type === "phone") {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.beginPath();
+    ctx.ellipse(p.x + p.w / 2, p.y + p.h + 3, p.w * 0.6, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#2c2735";
+    roundRect(ctx, p.x, p.y, p.w, p.h, 6);
+    ctx.fill();
+    ctx.fillStyle = "#8fd9d2";
+    roundRect(ctx, p.x + 3, p.y + 4, p.w - 6, p.h - 8, 4);
+    ctx.fill();
+
+    ctx.fillStyle = "#fdf8ff";
+    roundRect(ctx, p.x + 6, p.y + 9, p.w - 12, 6, 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffd9e8";
+    roundRect(ctx, p.x + 9, p.y + 18, p.w - 12, 6, 2);
+    ctx.fill();
+    ctx.fillStyle = "#fdf8ff";
+    roundRect(ctx, p.x + 6, p.y + 27, p.w - 15, 5, 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#ff8fb6";
+    ctx.beginPath();
+    ctx.arc(p.x + p.w - 5, p.y + 6, 2, 0, Math.PI * 2);
+    ctx.fill();
   } else if (p.type === "cafe") {
     ctx.fillStyle = "rgba(0,0,0,0.15)";
     ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
@@ -706,7 +774,7 @@ function drawGreenfieldProps(ctx, p) {
       ctx.arc(bx, p.y + p.h - 52, 3, 0, Math.PI * 2);
       ctx.fill();
     }
-    label(ctx, "CINEMA", p.x + p.w / 2, p.y + p.h - 35, "#6b3f58", 16);
+    label(ctx, p.label || "CINEMA", p.x + p.w / 2, p.y + p.h - 35, "#6b3f58", 16);
   } else if (p.type === "apartment") {
     ctx.fillStyle = "rgba(0,0,0,0.15)";
     ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
@@ -786,6 +854,8 @@ function drawGreenfieldProps(ctx, p) {
     ctx.fillRect(p.x + p.w / 2 - 16, p.y + 70, 32, 26);
     ctx.fillStyle = "#394653";
     ctx.fillRect(p.x + p.w / 2 - 2, p.y + 70, 4, 26);
+  } else if (p.type === "bus") {
+    drawBus(ctx, p);
   } else if (p.type === "mountain") {
     const sky = ctx.createLinearGradient(0, p.y, 0, p.y + p.h);
     sky.addColorStop(0, "#a9c9c7");
@@ -982,6 +1052,45 @@ function drawGreenfieldProps(ctx, p) {
     ctx.fill();
     label(ctx, p.label, p.x + p.w / 2, p.y - 40, "#ffe9d2", 10);
     label(ctx, p.sublabel, p.x + p.w / 2, p.y - 26, "#c9d9e8", 8);
+  } else if (p.type === "steakhouse") {
+    ctx.fillStyle = "rgba(0,0,0,0.16)";
+    ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
+    ctx.fillStyle = "#5b3a2c";
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = "#3d261c";
+    ctx.fillRect(p.x, p.y, p.w, 16);
+
+    ctx.fillStyle = "#f3e4c6";
+    roundRect(ctx, p.x + 12, p.y + 8, p.w - 24, 34, 5);
+    ctx.fill();
+    ctx.strokeStyle = "#b98a4e";
+    ctx.lineWidth = 2;
+    roundRect(ctx, p.x + 12, p.y + 8, p.w - 24, 34, 5);
+    ctx.stroke();
+    label(ctx, "ASTON STEAKHOUSE", p.x + p.w / 2, p.y + 31, "#4a2a1a", 10);
+
+    for (let i = 0; i < 2; i++) {
+      const wx = p.x + 22 + i * (p.w - 86);
+      ctx.fillStyle = "#f7c477";
+      ctx.fillRect(wx, p.y + 52, 42, 24);
+      ctx.strokeStyle = "#7a4c35";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(wx, p.y + 52, 42, 24);
+      ctx.fillStyle = "rgba(255,246,220,0.55)";
+      ctx.fillRect(wx + 4, p.y + 56, 12, 7);
+    }
+
+    for (let i = 0; i < Math.ceil(p.w / 24); i++) {
+      ctx.fillStyle = i % 2 ? "#f4e3c8" : "#a03e3a";
+      ctx.fillRect(p.x + i * 24, p.y + p.h - 8, 24, 8);
+    }
+
+    ctx.fillStyle = "#2b1a13";
+    ctx.fillRect(p.x + p.w / 2 - 14, p.y + p.h - 32, 28, 32);
+    ctx.fillStyle = "#e8c36f";
+    ctx.beginPath();
+    ctx.arc(p.x + p.w / 2 + 7, p.y + p.h - 16, 2.2, 0, Math.PI * 2);
+    ctx.fill();
   } else if (p.type === "videocall") {
     ctx.fillStyle = "rgba(0,0,0,0.16)";
     ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
@@ -1034,6 +1143,78 @@ function drawGreenfieldProps(ctx, p) {
     roundRect(ctx, p.x + 14, p.y + p.h - 54, p.w - 28, 22, 4);
     ctx.fill();
     label(ctx, "FACETIME", p.x + p.w / 2, p.y + p.h - 43, "#e7f7ff", 11);
+  } else if (p.type === "night-market") {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
+    const stallW = (p.w - 24) / 3;
+    for (let i = 0; i < 3; i++) {
+      const sx = p.x + 6 + i * (stallW + 6);
+      ctx.fillStyle = "#3a2b33";
+      ctx.fillRect(sx, p.y + 56, stallW, p.h - 56);
+      ctx.fillStyle = i % 2 ? "#f2c15c" : "#8bb9a4";
+      ctx.beginPath();
+      ctx.arc(sx + stallW / 2, p.y + 74, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#8a5a45";
+      ctx.fillRect(sx + 4, p.y + p.h - 34, stallW - 8, 24);
+      for (let s = 0; s < 3; s++) {
+        ctx.fillStyle = (s + i) % 2 ? "#f2e3c4" : "#c8554b";
+        ctx.fillRect(sx + s * (stallW / 3), p.y + 40, stallW / 3 + 1, 18);
+      }
+      for (let b = 0; b < 2; b++) {
+        ctx.fillStyle = "#ffe9a8";
+        ctx.beginPath();
+        ctx.arc(sx + 8 + b * (stallW - 16), p.y + 62, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.strokeStyle = "rgba(255,233,168,.55)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y + 34);
+    ctx.quadraticCurveTo(p.x + p.w / 2, p.y + 46, p.x + p.w, p.y + 34);
+    ctx.stroke();
+    for (let i = 1; i < 6; i++) {
+      ctx.fillStyle = i % 2 ? "#ffe9a8" : "#ff9d8a";
+      ctx.beginPath();
+      ctx.arc(p.x + (i * p.w) / 6, p.y + 37 + (i % 3) * 2, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#2c3440";
+    roundRect(ctx, p.x + p.w / 2 - 76, p.y, 152, 26, 5);
+    ctx.fill();
+    label(ctx, "NIGHT MARKET", p.x + p.w / 2, p.y + 13, "#ffe9d2", 11);
+  } else if (p.type === "camp-gate") {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.fillRect(p.x + 6, p.y + 10, p.w, p.h - 8);
+    for (const px of [p.x + 34, p.x + p.w - 34]) {
+      const py = p.y + 74;
+      ctx.fillStyle = "#5a4030";
+      ctx.fillRect(px - 3, py + 10, 6, 16);
+      for (let i = 0; i < 3; i++) {
+        const top = py - 16 + i * 11;
+        const half = 12 + i * 6;
+        ctx.fillStyle = i % 2 ? "#2f5a3d" : "#376a48";
+        ctx.beginPath();
+        ctx.moveTo(px, top);
+        ctx.lineTo(px - half, top + 22);
+        ctx.lineTo(px + half, top + 22);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = "#3f4a3c";
+    ctx.fillRect(p.x + 30, p.y + 50, p.w - 60, p.h - 50);
+    ctx.fillStyle = "#5a4030";
+    ctx.fillRect(p.x + 18, p.y + 30, 12, p.h - 30);
+    ctx.fillRect(p.x + p.w - 30, p.y + 30, 12, p.h - 30);
+    ctx.fillStyle = "#2f6b4f";
+    roundRect(ctx, p.x + 8, p.y + 6, p.w - 16, 40, 8);
+    ctx.fill();
+    ctx.strokeStyle = "#eaf4e6";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(p.x + 14, p.y + 12, p.w - 28, 28);
+    label(ctx, p.label || "CAMP JOHN HAY", p.x + p.w / 2, p.y + 26, "#f2fbf0", 13);
   } else if (p.type === "bench") {
     drawBench(ctx, p);
   } else if (p.type === "tree") {
@@ -1046,6 +1227,30 @@ export function drawWorld(ctx, scene, map) {
 
   if (map.type === "sheriden-lobby" || map.type === "sheriden-roof") {
     drawSheridenWorld(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "mindoro-terminal") {
+    drawMindoroTerminal(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "mindoro-zion") {
+    drawMindoroZion(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "aroma-beach") {
+    drawMindoroBeach(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "mindoro-carnival") {
+    drawMindoroCarnivalWorld(ctx, map);
     drawExit(ctx, map);
     return;
   }

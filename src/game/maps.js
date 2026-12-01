@@ -1,6 +1,15 @@
 import { STAGES } from "@/data/stages";
 import { SHERIDEN_MEMORIES } from "@/data/sheriden";
 import { HUB_COFFEE_MEMORY } from "@/data/hub";
+import {
+  MINDORO_BEACH_MEMORY,
+  MINDORO_BEACH_FAMILY_MEMORY,
+  MINDORO_ZION_MEMORY,
+  MINDORO_ZION_VIEW_MEMORY,
+  MINDORO_TRAIN_MEMORY,
+  MINDORO_KAPE_MEMORY,
+} from "@/data/mindoro";
+import { BAGUIO_CINEMA_MEMORY, BAGUIO_MARKET_MEMORY, BAGUIO_SAMGYUPSAL_MEMORY, BAGUIO_CAMP_MEMORY } from "@/data/baguio";
 
 export const WORLD_W = 960;
 export const WORLD_H = 576;
@@ -133,6 +142,7 @@ const greenfield = {
   exit: { x: 480, y: 534 },
   props: [
     { type: "sidewalk", x: 520, y: 320, w: 180, h: 60 },
+    { type: "phone", x: 436, y: 430, w: 28, h: 40 },
     { type: "cafe", x: 60, y: 40, w: 260, h: 130 },
     { type: "cinema", x: 380, y: 40, w: 220, h: 130 },
     { type: "apartment", x: 700, y: 40, w: 200, h: 130 },
@@ -160,16 +170,19 @@ const baguio = {
   exit: { x: 640, y: 534 },
   bike: { x: 330, y: 480, dir: "right" },
   sheridenEntrance: { x: 1165, y: 474 },
+  doors: [
+    { x: 590, y: 85, promptY: 175, label: "Go to Mindoro", scene: "mindoro-terminal", radius: 72 },
+  ],
   props: [
     { type: "mountain", x: 24, y: 24, w: 1232, h: 150 },
     { type: "sign", x: 140, y: 180, w: 150, h: 66, label: "BAGUIO" },
+    { type: "bus", x: 500, y: 40, w: 180, h: 90, label: "MINDORO" },
     { type: "pine", x: 80, y: 330, w: 36, h: 26 },
     { type: "pine", x: 380, y: 250, w: 36, h: 26 },
     { type: "house", x: 90, y: 390, w: 170, h: 115, label: "TOM'S HOUSE", sublabel: "CALOOCAN CITY" },
-    { type: "cafe", x: 500, y: 40, w: 210, h: 130 },
+    { type: "cafe", x: 830, y: 40, w: 230, h: 130 },
     { type: "photobooth", x: 450, y: 340, w: 110, h: 120 },
-    { type: "bench", x: 700, y: 330, w: 130, h: 32 },
-    { type: "megamall", x: 830, y: 40, w: 230, h: 130, label: "MALL" },
+    { type: "steakhouse", x: 700, y: 285, w: 190, h: 100, label: "ASTON STEAKHOUSE" },
     { type: "studio", x: 1080, y: 40, w: 170, h: 130 },
     { type: "condo", x: 1080, y: 250, w: 170, h: 220 },
     { type: "videocall", x: 900, y: 330, w: 160, h: 130 },
@@ -178,11 +191,11 @@ const baguio = {
     ...border(1280),
     { x: 64, y: 322, w: 36, h: 26 },
     { x: 364, y: 242, w: 36, h: 26 },
+    { x: 500, y: 40, w: 180, h: 90 },
     { x: 90, y: 390, w: 170, h: 115 },
-    { x: 500, y: 40, w: 210, h: 130 },
-    { x: 450, y: 340, w: 110, h: 120 },
-    { x: 700, y: 330, w: 130, h: 32 },
     { x: 830, y: 40, w: 230, h: 130 },
+    { x: 450, y: 340, w: 110, h: 120 },
+    { x: 700, y: 285, w: 190, h: 100 },
     { x: 1080, y: 40, w: 170, h: 130 },
     { x: 1080, y: 250, w: 170, h: 220 },
     { x: 900, y: 330, w: 160, h: 130 },
@@ -198,7 +211,7 @@ export const LOBBY_GROUPS = [
   { x: 730, y: 350 },
 ];
 
-const SHERIDEN_ROOMS = {
+const ROOMS = {
   "sheriden-lobby": {
     type: "sheriden-lobby",
     title: "Sheriden Towers: Lobby",
@@ -256,11 +269,109 @@ const SHERIDEN_ROOMS = {
       ...[{ x: 250, y: 145 }, { x: 780, y: 145 }, { x: 170, y: 410 }, { x: 790, y: 410 }].map(({ x, y }) => ({ x: x - 14, y: y - 10, w: 28, h: 24 })),
     ],
   },
+  "baguio-trip": {
+    type: "greenfield",
+    title: "Baguio: Our First Trip",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to Month 1",
+    returnScene: 1,
+    memories: [BAGUIO_CINEMA_MEMORY, BAGUIO_MARKET_MEMORY, BAGUIO_SAMGYUPSAL_MEMORY, BAGUIO_CAMP_MEMORY],
+    props: [
+      { type: "mountain", x: 24, y: 24, w: 912, h: 150 },
+      { type: "cinema", x: 60, y: 40, w: 220, h: 130, label: "SM BAGUIO" },
+      { type: "samgyupsal", x: 700, y: 40, w: 200, h: 110 },
+      { type: "night-market", x: 60, y: 380, w: 230, h: 140 },
+      { type: "camp-gate", x: 700, y: 380, w: 220, h: 120, label: "CAMP JOHN HAY" },
+    ],
+    solids: [
+      ...border(),
+      { x: 60, y: 40, w: 220, h: 130 },
+      { x: 700, y: 40, w: 200, h: 110 },
+      { x: 60, y: 380, w: 230, h: 140 },
+      { x: 700, y: 380, w: 220, h: 120 },
+    ],
+  },
+  "mindoro-terminal": {
+    type: "mindoro-terminal",
+    title: "Occidental Mindoro: Ferry Terminal",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to Month 1",
+    returnScene: 1,
+    memories: [],
+    props: [],
+    doors: [
+      { x: 220, y: 305, promptY: 250, label: "Go to Mt. Zion", scene: "mindoro-zion", radius: 72 },
+      { x: 480, y: 305, promptY: 250, label: "Go to Aroma Beach", scene: "aroma-beach", radius: 72 },
+      { x: 740, y: 305, promptY: 250, label: "Go to Carnival", scene: "mindoro-carnival", radius: 72 },
+    ],
+    solids: [
+      ...border(),
+      { x: 24, y: 24, w: 912, h: 190 },
+    ],
+  },
+  "mindoro-zion": {
+    type: "mindoro-zion",
+    title: "Occidental Mindoro: Mt. Zion",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to the Terminal",
+    returnScene: "mindoro-terminal",
+    memories: [MINDORO_ZION_MEMORY, MINDORO_ZION_VIEW_MEMORY],
+    props: [
+      { type: "mindoro-bike", x: 560, y: 372, w: 120, h: 58 },
+    ],
+    solids: [
+      ...border(),
+      { x: 24, y: 288, w: 912, h: 8 },
+      { x: 560, y: 372, w: 120, h: 58 },
+    ],
+  },
+  "aroma-beach": {
+    type: "aroma-beach",
+    title: "Occidental Mindoro: Aroma Beach",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to the Terminal",
+    returnScene: "mindoro-terminal",
+    memories: [MINDORO_BEACH_MEMORY, MINDORO_BEACH_FAMILY_MEMORY],
+    props: [
+      { type: "beach-friends", x: 340, y: 360, w: 280, h: 100 },
+    ],
+    solids: [
+      ...border(),
+      { x: 24, y: 296, w: 912, h: 8 },
+    ],
+  },
+  "mindoro-carnival": {
+    type: "mindoro-carnival",
+    title: "Occidental Mindoro: Carnival",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to the Terminal",
+    returnScene: "mindoro-terminal",
+    memories: [MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY],
+    props: [
+      { type: "carnival-stall", x: 80, y: 240, w: 160, h: 110, label: "GAMES" },
+      { type: "carnival-stall", x: 80, y: 390, w: 160, h: 110, label: "SNACKS" },
+      { type: "carnival-crowd", x: 360, y: 300, w: 260, h: 100, scales: [1, 1, 0.62, 0.62] },
+      { type: "horror-train", x: 620, y: 430, w: 280, h: 110 },
+      { type: "carnival-kape", x: 270, y: 420, w: 110, h: 70 },
+    ],
+    solids: [
+      ...border(),
+      { x: 80, y: 240, w: 160, h: 110 },
+      { x: 80, y: 390, w: 160, h: 110 },
+      { x: 620, y: 430, w: 280, h: 110 },
+      { x: 270, y: 420, w: 110, h: 70 },
+    ],
+  },
 };
 
 export function mapForScene(scene) {
   if (scene === "hub") return HUB;
-  if (SHERIDEN_ROOMS[scene]) return SHERIDEN_ROOMS[scene];
+  if (ROOMS[scene]) return ROOMS[scene];
   const stage = getStage(scene);
   return stage ? STAGE_MAPS[stage.theme] : HUB;
 }

@@ -5,7 +5,15 @@ import { useGame } from "@/store/gameStore";
 import { STAGES, isStageUnlocked, formatUnlockDate } from "@/data/stages";
 import { WORLD_W, WORLD_H, mapForScene } from "./maps";
 import { memoryTarget, targetDistance } from "./memoryTargets";
-import { MONTH_ONE_TOUR } from "@/data/tours";
+import {
+  MONTH_ONE_TOUR,
+  MONTH_ONE_STEP,
+  BAGUIO_TOUR,
+  BAGUIO_ENTRY,
+  MINDORO_TOUR,
+  MINDORO_SCENES,
+  MINDORO_DOOR_PATH,
+} from "@/data/tours";
 import {
   consumeInteract,
   clearKeys,
@@ -154,15 +162,16 @@ const SHERIDEN_EXIT_PATHS = {
 
 const PROLOGUE_MEMORIES = STAGES.find((stage) => stage.id === 0)?.memories ?? [];
 const PROLOGUE_ENTRY = { x: 480, y: 430 };
-const PROLOGUE_PATHS = [
-  [{ x: 480, y: 360 }],
-  [{ x: 190, y: 360 }, { x: 190, y: 220 }],
-  [{ x: 490, y: 220 }],
-  [{ x: 490, y: 450 }, { x: 300, y: 450 }],
-  [{ x: 610, y: 410 }],
-  [{ x: 610, y: 300 }, { x: 800, y: 220 }],
-  [{ x: 660, y: 300 }, { x: 660, y: 460 }],
-];
+const PROLOGUE_PATHS = {
+  "mem-0-1": [{ x: 480, y: 360 }],
+  "mem-0-2": [{ x: 190, y: 360 }, { x: 190, y: 220 }],
+  "mem-0-3": [{ x: 490, y: 220 }],
+  "mem-0-4": [{ x: 490, y: 450 }, { x: 300, y: 450 }],
+  "mem-0-5": [{ x: 380, y: 450 }, { x: 450, y: 480 }],
+  "mem-0-6": [{ x: 610, y: 410 }],
+  "mem-0-7": [{ x: 610, y: 300 }, { x: 800, y: 220 }],
+  "mem-0-8": [{ x: 660, y: 300 }, { x: 660, y: 460 }],
+};
 const PROLOGUE_TOUR_LINES = {
   "mem-0-1": [
     { speaker: "Tom", text: "Walking in greenfield." },
@@ -189,6 +198,16 @@ const PROLOGUE_TOUR_LINES = {
     { speaker: "Tom", text: "Samgyupsal at Soban your favourite place." },
     { speaker: "Micah", text: "Inasar pa natin si Dad." },
     { speaker: "Tom", text: "Gulat na gulat sya e hahaha." },
+  ],
+  "mem-0-5": [
+    { speaker: "Tom", text: "Babe, bago pa tayo naging official, nag message ako sa bestfriend mo para mag ask ng advice." },
+    { speaker: "Micah", text: "Talaga? Ano naman pinag usapan niyo?" },
+    { speaker: "Tom", text: "Tinanong ko kung paano ka mas maiintindihan, ano yung mga nagpapasaya sayo, at paano ba kita mamahalin ng tama — yung ramdam mo talaga at hindi ka magdududa." },
+    { speaker: "Micah", text: "Grabe ka naman mag effort. Tapos ano sabi niya?" },
+    { speaker: "Tom", text: "Sabi niya hayaan ko lang daw at be yourself lang raw. Tapos secret na namin yung iba" },
+    { speaker: "Micah", text: "Ay talaga lang ha. Effort naman ng bebe ko" },
+    { speaker: "Tom", text: "Syempre, anything for my babe. I love you" },
+    { speaker: "Micah", text: "I love you more baby" },
   ],
   "mem-0-6": [
     { speaker: "Tom", text: "This time na meet mo na si Mark" },
@@ -229,75 +248,140 @@ const SUNDO_RIDE_PATH = [
   { x: 880, y: 500 },
   { x: 1165, y: 500 },
 ];
+const MINDORO_EXIT_PATH = [
+  { x: 300, y: 400 },
+  { x: 420, y: 500 },
+  { x: 480, y: 505 },
+];
 const AUTO_RIDE_SPEED = 240;
 const MONTH_ONE_PATHS = [
   [{ x: 600, y: 300 }, { x: 230, y: 300 }],
   [{ x: 400, y: 300 }, { x: 400, y: 390 }],
-  [{ x: 400, y: 300 }, { x: 600, y: 220 }],
-  [{ x: 780, y: 300 }],
+  [{ x: 400, y: 300 }, { x: 600, y: 220 }, { x: 880, y: 220 }],
+  [{ x: 780, y: 270 }],
   [{ x: 980, y: 300 }],
   [{ x: 880, y: 300 }, { x: 880, y: 480 }, { x: 650, y: 500 }, { x: 450, y: 500 }, { x: 370, y: 490 }],
-  [{ x: 880, y: 230 }, { x: 880, y: 485 }, { x: 1165, y: 480 }],
-  [],
+  [], // flowers: reached by the automatic sundo ride
+  [{ x: 1165, y: 480 }], // lobby entrance
+  [], // roof: entered from the lobby exit
+  // Mindoro door: Tom leads the way from the Sheriden entrance to the bus.
+  MINDORO_DOOR_PATH,
   [{ x: 650, y: 480 }, { x: 650, y: 380 }],
 ];
 const MONTH_ONE_TOUR_LINES = {
   "mem-1-1": [
-    { speaker: "Tom", text: "Our first trip. You were so excited about the cold." },
-    { speaker: "Micah", text: "I made you walk everywhere." },
-    { speaker: "Tom", text: "I'd do it again, babe." },
+    { speaker: "Tom", text: "First Baguio trip natin together, babe. Hinintay natin yung check-in kaya nanood muna tayo ng sine sa SM Baguio." },
+    { speaker: "Micah", text: "Tapos night market, samgyupsal, at Camp John Hay!" },
+    { speaker: "Tom", text: "Tara, balikan natin yung araw na yun." },
   ],
   "mem-1-3": [
-    { speaker: "Tom", text: "Our first photobooth strip. You still have it?" },
-    { speaker: "Micah", text: "Of course. You look ridiculous." },
-    { speaker: "Tom", text: "Worth it." },
+    { speaker: "Tom", text: "Ito naman yung first photobooth natin, babe." },
+    { speaker: "Micah", text: "Ang cute natin dito hehe." },
+    { speaker: "Tom", text: "Ikaw talaga yung cute. Nakisama lang ako hahaha." },
   ],
   "mem-1-4": [
-    { speaker: "Tom", text: "Our first coffee date as a couple." },
-    { speaker: "Micah", text: "Your coffee went cold." },
-    { speaker: "Tom", text: "Because I was busy falling for you." },
+    { speaker: "Tom", text: "Marami na tayong coffee dates, pero ito, couple na tayo." },
+    { speaker: "Micah", text: "May label na pati kasama mong magkape hahaha." },
+    { speaker: "Tom", text: "At ikaw na palagi kong gustong kasama, babe." },
   ],
   "mem-1-2": [
-    { speaker: "Tom", text: "Our first date as a couple." },
-    { speaker: "Micah", text: "I was so nervous." },
-    { speaker: "Tom", text: "You hid it well. I didn't." },
+    { speaker: "Tom", text: "Balikan naman natin yung first date natin as a couple — sa Aston Steakhouse pa." },
+    { speaker: "Micah", text: "Official na tayo noon, babe hehe." },
+    { speaker: "Tom", text: "Dati wish ko lang ito. Ngayon girlfriend na kita." },
   ],
   "mem-1-facetime": [
-    { speaker: "Tom", text: "And our FaceTime calls." },
-    { speaker: "Micah", text: "Even when we were far apart." },
-    { speaker: "Tom", text: "You always made the distance smaller." },
+    { speaker: "Tom", text: "Syempre kasama dito yung FaceTime calls natin." },
+    { speaker: "Micah", text: "Para kahit malayo, kita pa rin kita." },
+    { speaker: "Tom", text: "Oo babe. Pero mas gusto pa rin kitang katabi hehe." },
   ],
   "mem-1-5": [
-    { speaker: "Tom", text: "The first time I picked you up from work." },
-    { speaker: "Micah", text: "You were waiting outside Studio iKwaMe." },
-    { speaker: "Tom", text: "I'd wait for you every day." },
+    { speaker: "Tom", text: "Ito naman yung first sundo ko sayo sa Studio iKwaMe." },
+    { speaker: "Micah", text: "Thank you sa pagsundo, babe." },
+    { speaker: "Tom", text: "Happy ako na ako yung kasama mong umuwi. Tara?" },
+  ],
+  "mem-1-flowers": [
+    { speaker: "Tom", text: "Purple tulips para sayo, tapos may blue flower din ako galing sayo." },
+    { speaker: "Micah", text: "Syempre babe, may flowers ka rin." },
+    { speaker: "Tom", text: "First time ko yun. Thank you, babe. Sobrang na-appreciate ko." },
   ],
   "mem-1-6": [
-    { speaker: "Tom", text: "Almost two weeks together. No rush." },
-    { speaker: "Micah", text: "It felt like home." },
-    { speaker: "Tom", text: "That's what I want to remember." },
+    { speaker: "Tom", text: "Halos two weeks din tayong magkasama, babe." },
+    { speaker: "Micah", text: "Ang bilis lang ng araw." },
+    { speaker: "Tom", text: "Oo nga. Bitin pa rin ako hahaha. More days together pa, babe." },
+  ],
+  "mindoro-beach-memory": [
+    { speaker: "Tom", text: "Aroma Beach, babe. Dito mo first na na-meet yung mga kaibigan ko." },
+    { speaker: "Micah", text: "Grabe, ang dami nilang tanong! Paano daw tayo nagkakilala?" },
+    { speaker: "Tom", text: "Curious sila sa atin. Tapos tumambay lang tayo sa tabi ng dagat, nakaupo sa bato, puro kwentuhan at tawa." },
+    { speaker: "Micah", text: "Ang saya lang. Ramdam ko na tinatanggap na nila ako." },
+  ],
+  "mindoro-zion-memory": [
+    { speaker: "Tom", text: "Mt. Zion next, babe. Motor lang tayo, walang hiking." },
+    { speaker: "Micah", text: "Ayoko nga mag-hike! Ang ganda ng view sa taas." },
+    { speaker: "Tom", text: "Oo, pero yung tawa mo pa rin yung paborito kong tanawin." },
+  ],
+  "mindoro-zion-view-memory": [
+    { speaker: "Tom", text: "Dito naman sa viewdeck, babe. Ang lamig ng hangin pero ang ganda ng tanawin." },
+    { speaker: "Micah", text: "Kita mo yung buong bayan? Parang ang liit lang ng lahat mula dito." },
+    { speaker: "Tom", text: "Kaya nga. Pero ikaw pa rin yung paborito kong view." },
+    { speaker: "Micah", text: "Ang cheesy mo talaga hahaha." },
+  ],
+  "mindoro-train-memory": [
+    { speaker: "Tom", text: "Carnival naman, babe. Dito tayo sumakay sa horror train kasama sina Chase at Claire." },
+    { speaker: "Micah", text: "Grabe, takot na takot silang dalawa! Hawak-hawak pa nila tayo tuwing may biglang gulat." },
+    { speaker: "Tom", text: "Puro sigaw at tawa kami sa loob. Ang cute nilang tingnan kapag natatakot." },
+  ],
+  "mindoro-kape-memory": [
+    { speaker: "Tom", text: "Pagkatapos ng carnival, nag-inom at nag-coffee muna tayo bago umuwi." },
+    { speaker: "Micah", text: "Sobrang saya ng kwentuhan. Parang pamilya na talaga tayo." },
+    { speaker: "Tom", text: "Pamilya na tayo, babe. Tara, balik na tayo." },
   ],
 };
 const SHERIDEN_ROOM_LINES = {
   "sheriden-lobby": [
-    { speaker: "Tom", text: "Our lobby memory. This little corner." },
-    { speaker: "Micah", text: "We talked here for hours." },
-    { speaker: "Tom", text: "I'd stay longer if I could." },
+    { speaker: "Tom", text: "Dito mo ako sinagot, babe. Dito naging tayo." },
+    { speaker: "Micah", text: "Ang dami na ring nangyari sa spot na ’to hahaha." },
+    { speaker: "Tom", text: "From away to deep talks. Ang dami nating napag-usapan dito." },
+    { speaker: "Micah", text: "Pero special pa rin itong lugar." },
+    { speaker: "Tom", text: "Oo naman. Dito naging girlfriend ko yung gusto ko lang dati hehe." },
   ],
   "sheriden-roof": [
-    { speaker: "Tom", text: "The roof deck. The city looked so small from up here." },
-    { speaker: "Micah", text: "You held my hand the whole time." },
-    { speaker: "Tom", text: "I'd hold it again." },
+    { speaker: "Tom", text: "Dito rin tayo nagplano ng mga pupuntahan natin, babe." },
+    { speaker: "Micah", text: "Pati yung mga first time nating gagawin together." },
+    { speaker: "Tom", text: "Ang saya lang na may mga plano na akong kasama ka." },
+    { speaker: "Micah", text: "Isa-isahin natin yan, babe hehe." },
+    { speaker: "Tom", text: "Oo babe. Marami pa tayong first times na pagsasamahan." },
   ],
 };
 const SHERIDEN_ENTRY_LINES = {
   "sheriden-lobby": [
-    { speaker: "Tom", text: "Let's start with the lobby, babe." },
-    { speaker: "Micah", text: "Okay. Lead the way." },
+    { speaker: "Tom", text: "Balikan naman natin yung lobby, babe." },
+    { speaker: "Micah", text: "Sige babe. Lead the way." },
   ],
   "sheriden-roof": [
-    { speaker: "Tom", text: "Now the roof deck. I want to show you our view again." },
-    { speaker: "Micah", text: "I'd love that." },
+    { speaker: "Tom", text: "Tara naman sa roof deck, babe. Balikan natin yung view." },
+    { speaker: "Micah", text: "Tara, babe." },
+  ],
+};
+const DOOR_LINES = {
+  "mindoro-terminal": [
+    { speaker: "Tom", text: "Babe, eto na yung terminal papunta sa mga lugar na pinuntahan natin sa Mindoro. Sunod-sunod natin silang balikan." },
+    { speaker: "Micah", text: "Sige, lead the way, guide." },
+    { speaker: "Tom", text: "Aroma Beach muna." },
+  ],
+  "aroma-beach": [
+    { speaker: "Tom", text: "Aroma Beach. Dito mo na-meet yung mga kaibigan ko." },
+    { speaker: "Micah", text: "Grabe, ang dami nilang tanong tungkol sa atin. Ang ganda pa ng beach!" },
+  ],
+  "mindoro-zion": [
+    { speaker: "Tom", text: "Mt. Zion next. Sakay ka sa likod, motor lang tayo papunta sa taas." },
+    { speaker: "Micah", text: "Ayoko mag-hike ha, motor lang!" },
+  ],
+  "mindoro-carnival": [
+    { speaker: "Tom", text: "Babe, may carnival dito sa bayan. Tara, isama natin si Kuya at yung pamilya niya." },
+    { speaker: "Micah", text: "Yung wife niya at yung dalawang anak nila? Sige, gusto ko silang makasama." },
+    { speaker: "Tom", text: "Oo! Sina Claire at Chase yung pamangkin ko, magugustuhan ka agad nila." },
+    { speaker: "Tom", text: "Let's go, babe. Sa carnival tayo." },
   ],
 };
 
@@ -399,9 +483,18 @@ function getTargets(map, scene, st, g) {
   const monthOneTour =
     scene === 1 &&
     (st.monthOnePhase === "lead" || st.monthOnePhase === "at");
+  const baguioTour =
+    scene === "baguio-trip" &&
+    (st.baguioPhase === "lead" || st.baguioPhase === "at");
   const monthOneStop = monthOneTour
     ? MONTH_ONE_TOUR[st.monthOneStep]
     : null;
+  const baguioStop = baguioTour ? BAGUIO_TOUR[st.baguioStep] : null;
+  const mindoroTour =
+    MINDORO_SCENES.includes(scene) &&
+    st.mindoroPhase !== "idle" &&
+    st.monthOnePhase !== "done";
+  const mindoroStop = mindoroTour ? MINDORO_TOUR[st.mindoroStep] : null;
   const memories = prologueTour
     ? st.prologuePhase === "at" && PROLOGUE_MEMORIES[st.prologueStep]
       ? [PROLOGUE_MEMORIES[st.prologueStep]]
@@ -414,7 +507,25 @@ function getTargets(map, scene, st, g) {
           ),
         ].filter(Boolean)
         : []
-      : map.memories || stage?.memories || [];
+      : baguioTour
+        ? st.baguioPhase === "at" && baguioStop?.memoryId
+          ? [
+            (map.memories || []).find(
+              (memory) => memory.id === baguioStop.memoryId,
+            ),
+          ].filter(Boolean)
+          : []
+        : mindoroTour
+          ? st.mindoroPhase === "at" &&
+            mindoroStop?.memoryId &&
+            mindoroStop.scene === scene
+            ? (map.memories || []).filter(
+              (memory) => memory.id === mindoroStop.memoryId,
+            )
+            : []
+          : MINDORO_SCENES.includes(scene)
+            ? []
+            : map.memories || stage?.memories || [];
   const list = memories.map((memory) => memoryTarget(memory, map));
 
   const sheridenReady =
@@ -433,6 +544,31 @@ function getTargets(map, scene, st, g) {
     });
   }
 
+  const mindoroDoorOpen =
+    monthOneTour &&
+    st.monthOnePhase === "at" &&
+    monthOneStop?.kind === "mindoro-door";
+  if (map.doors && (!monthOneTour || mindoroDoorOpen)) {
+    for (const door of map.doors) {
+      if (
+        mindoroTour &&
+        mindoroStop?.scene &&
+        door.scene !== mindoroStop.scene
+      ) {
+        continue;
+      }
+      list.push({
+        kind: "door",
+        x: door.x,
+        y: door.y,
+        promptY: door.promptY ?? door.y - 55,
+        label: door.label,
+        radius: door.radius ?? 65,
+        scene: door.scene,
+      });
+    }
+  }
+
   if (map.bike) {
     const parked = g.bike || map.bike;
     list.push({
@@ -445,7 +581,18 @@ function getTargets(map, scene, st, g) {
     });
   }
 
-  if (map.exit && !prologueTour && !monthOneTour) {
+  if (
+    map.exit &&
+    !prologueTour &&
+    !monthOneTour &&
+    !baguioTour &&
+    !(
+      MINDORO_SCENES.includes(scene) &&
+      st.mindoroPhase !== "idle" &&
+      st.mindoroPhase !== "done" &&
+      st.monthOnePhase !== "done"
+    )
+  ) {
     const goToCityView =
       scene === "sheriden-lobby" && st.monthOnePhase !== "done";
     list.push({
@@ -553,6 +700,19 @@ function interactWith(target, st, g) {
     } else {
       st.setChoosingSheriden(true);
     }
+  } else if (target.kind === "door") {
+    if (
+      st.scene === 1 &&
+      st.monthOnePhase === "at" &&
+      MONTH_ONE_TOUR[st.monthOneStep]?.kind === "mindoro-door"
+    ) {
+      st.startMindoroTour();
+    }
+    st.startDialogue({
+      speaker: "Tom",
+      lines: DOOR_LINES[target.scene] || [],
+      after: `enter:${target.scene}`,
+    });
   } else if (target.kind === "bike") {
     g.riding = !g.riding;
     if (!g.riding) {
@@ -604,22 +764,62 @@ function interactWith(target, st, g) {
           lines: MONTH_ONE_TOUR_LINES[target.memory.id] || [
             { speaker: "Tom", text: "I remember this, babe." },
           ],
-          afterMemory: target.memory,
+          ...(target.memory.scene
+            ? { after: `enter:${target.memory.scene}` }
+            : { afterMemory: target.memory }),
         });
       } else {
         st.openMemory(target.memory);
       }
+    } else if (st.scene === "baguio-trip" && st.baguioPhase === "at") {
+      const stop = BAGUIO_TOUR[st.baguioStep];
+      if (stop?.memoryId === target.memory.id) {
+        const last = st.baguioStep >= BAGUIO_TOUR.length - 1;
+        st.setBaguioProgress(
+          last ? st.baguioStep : st.baguioStep + 1,
+          last ? "done" : "lead",
+        );
+      }
+      st.openMemory(target.memory);
+    } else if (MINDORO_SCENES.includes(st.scene) && st.mindoroPhase === "at") {
+      const stop = MINDORO_TOUR[st.mindoroStep];
+      if (stop?.memoryId === target.memory.id) {
+        const last = st.mindoroStep >= MINDORO_TOUR.length - 1;
+        const nextStop = MINDORO_TOUR[st.mindoroStep + 1];
+        st.setMindoroProgress(
+          last ? st.mindoroStep : st.mindoroStep + 1,
+          last ? "done" : nextStop?.scene === st.scene ? "lead" : "at",
+        );
+        if (last) {
+          st.setMonthOneProgress(MONTH_ONE_STEP.final, "lead");
+        }
+      }
+      st.startDialogue({
+        speaker: "Tom",
+        lines: MONTH_ONE_TOUR_LINES[target.memory.id] || [
+          { speaker: "Tom", text: "I remember this, babe." },
+        ],
+        afterMemory: target.memory,
+      });
+    } else if (target.memory.scene) {
+      st.startDialogue({
+        speaker: "Tom",
+        lines: MONTH_ONE_TOUR_LINES[target.memory.id] || [
+          { speaker: "Tom", text: "I remember this, babe." },
+        ],
+        after: `enter:${target.memory.scene}`,
+      });
     } else {
       st.openMemory(target.memory);
     }
   } else if (target.kind === "exit") {
     if (st.scene === "sheriden-lobby" && st.monthOnePhase !== "done") {
-      st.setMonthOneProgress(7, "at");
+      st.setMonthOneProgress(MONTH_ONE_STEP.roof, "at");
       st.setScene("sheriden-roof");
       return;
     }
     if (st.scene === "sheriden-roof" && st.monthOnePhase !== "done") {
-      st.setMonthOneProgress(8, "lead");
+      st.setMonthOneProgress(MONTH_ONE_STEP.mindoroDoor, "lead");
     }
     st.setScene(target.destination);
   }
@@ -655,6 +855,17 @@ export default function GameCanvas() {
     monthOnePathIndex: 0,
     autoRide: null,
     sundoRideReady: false,
+    baguioStep: -1,
+    baguioPhase: "idle",
+    baguioPath: null,
+    baguioPathIndex: 0,
+    mindoroStep: -1,
+    mindoroPhase: "idle",
+    mindoroPath: null,
+    mindoroPathIndex: 0,
+    mindoroTravelPath: null,
+    mindoroTravelIndex: 0,
+    baguioReturn: false,
     sheridenPath: null,
     sheridenPathIndex: 0,
   });
@@ -710,8 +921,9 @@ export default function GameCanvas() {
       if (prologue.prologuePhase === "lead") {
         g.tom = { ...PROLOGUE_ENTRY, dir: "up", moving: false };
       } else if (prologue.prologuePhase === "at") {
+        const memory = PROLOGUE_MEMORIES[prologue.prologueStep];
         const stop =
-          PROLOGUE_PATHS[prologue.prologueStep]?.at(-1) || PROLOGUE_ENTRY;
+          PROLOGUE_PATHS[memory?.id]?.at(-1) || PROLOGUE_ENTRY;
         g.tom = { x: stop.x, y: stop.y, dir: "down", moving: false };
       } else {
         g.tom = null;
@@ -723,6 +935,56 @@ export default function GameCanvas() {
     g.monthOnePathIndex = 0;
     g.autoRide = null;
     g.sundoRideReady = false;
+    g.baguioStep = -1;
+    g.baguioPhase = "idle";
+    g.baguioPath = null;
+    g.baguioPathIndex = 0;
+    if (scene === "baguio-trip") {
+      let baguio = useGame.getState();
+      if (baguio.storyMode && baguio.monthOnePhase !== "done") {
+        baguio.startBaguioTour();
+        baguio = useGame.getState();
+      }
+      g.tom =
+        baguio.baguioPhase === "lead" || baguio.baguioPhase === "at"
+          ? { ...BAGUIO_ENTRY, dir: "down", moving: false }
+          : null;
+    }
+    g.mindoroStep = -1;
+    g.mindoroPhase = "idle";
+    g.mindoroPath = null;
+    g.mindoroPathIndex = 0;
+    g.mindoroTravelPath = null;
+    g.mindoroTravelIndex = 0;
+    if (
+      MINDORO_SCENES.includes(scene) &&
+      useGame.getState().monthOnePhase !== "done"
+    ) {
+      let mindoro = useGame.getState();
+      if (mindoro.mindoroPhase === "idle" && mindoro.storyMode) {
+        mindoro.startMindoroTour();
+        mindoro = useGame.getState();
+      }
+      const stop = MINDORO_TOUR[mindoro.mindoroStep];
+      if (stop?.scene === scene && mindoro.mindoroPhase !== "done") {
+        // Tom leads Micah from the room entrance to this memory.
+        mindoro.setMindoroProgress(mindoro.mindoroStep, "lead");
+        g.tom = {
+          ...(stop.path?.[0] || stop.tom),
+          dir: "down",
+          moving: false,
+        };
+      } else if (scene === "mindoro-terminal" && mindoro.mindoroPhase !== "done") {
+        // Tom waits by the only open ferry door.
+        mindoro.setMindoroProgress(mindoro.mindoroStep, "at");
+        const door = map.doors?.find((item) => item.scene === stop?.scene);
+        g.tom = door
+          ? { x: door.x, y: door.y + 42, dir: "down", moving: false }
+          : null;
+      } else {
+        g.tom = null;
+      }
+    }
     if (scene === 1) {
       useGame.setState({ monthOneInvited: false });
       let monthOne = useGame.getState();
@@ -736,7 +998,12 @@ export default function GameCanvas() {
           monthOne.monthOnePhase === "at")
       ) {
         const stop = MONTH_ONE_TOUR[monthOne.monthOneStep];
-        if (monthOne.monthOneStep === 0 || !stop?.tom) {
+        const pathStart = MONTH_ONE_PATHS[monthOne.monthOneStep]?.[0];
+        if (g.baguioReturn && pathStart) {
+          // Resume Tom at the start of the next walk so the return from
+          // Baguio does not make him backtrack.
+          g.tom = { ...pathStart, dir: "down", moving: false };
+        } else if (monthOne.monthOneStep === 0 || !stop?.tom) {
           g.tom = { ...MONTH_ONE_ENTRY, dir: "down", moving: false };
         } else {
           g.tom = { ...stop.tom, dir: "down", moving: false };
@@ -744,6 +1011,7 @@ export default function GameCanvas() {
       } else if (monthOne.monthOnePhase === "done" && !returnTom) {
         g.tom = null;
       }
+      g.baguioReturn = false;
     }
     g.sheridenPath = null;
     g.sheridenPathIndex = 0;
@@ -817,6 +1085,7 @@ export default function GameCanvas() {
         st.started &&
         !st.choosingSheriden &&
         !st.storyModePrompt &&
+        !st.storyStartPrompt &&
         !st.monthOneClosing &&
         !g.autoRide &&
         !st.monthOnePrompt
@@ -834,6 +1103,7 @@ export default function GameCanvas() {
           st.modal ||
           st.choosingSheriden ||
           st.storyModePrompt ||
+          st.storyStartPrompt ||
           st.monthOneClosing ||
           st.monthOnePrompt,
         );
@@ -959,7 +1229,8 @@ export default function GameCanvas() {
             g.prologuePath = null;
             g.prologuePathIndex = 0;
             if (st.prologuePhase === "lead") {
-              g.prologuePath = (PROLOGUE_PATHS[st.prologueStep] || []).map(
+              const memory = PROLOGUE_MEMORIES[st.prologueStep];
+              g.prologuePath = (PROLOGUE_PATHS[memory?.id] || []).map(
                 (point) => ({ ...point }),
               );
             }
@@ -1014,12 +1285,15 @@ export default function GameCanvas() {
             g.autoRide = null;
             g.sundoRideReady = false;
             if (st.monthOnePhase === "lead") {
-              if (st.storyMode && st.monthOneStep === 6) {
-                // First sundo -> Sheriden Towers: a short automatic ride.
+              if (
+                st.storyMode &&
+                st.monthOneStep === MONTH_ONE_STEP.flowers
+              ) {
+                // First sundo -> the flowers/Sheriden area: a short automatic ride.
                 g.autoRide = {
                   path: SUNDO_RIDE_PATH.map((point) => ({ ...point })),
                   index: 0,
-                  step: 6,
+                  step: MONTH_ONE_STEP.flowers,
                 };
                 g.riding = true;
                 g.moving = false;
@@ -1028,7 +1302,10 @@ export default function GameCanvas() {
                 g.dir = "left";
                 g.trail = [];
               } else {
-                if (st.storyMode && st.monthOneStep === 5) {
+                if (
+                  st.storyMode &&
+                  st.monthOneStep === MONTH_ONE_STEP.sundo
+                ) {
                   // Before the first sundo, go to Tom's house for his motorcycle.
                   g.riding = false;
                   g.bike = map.bike ? { ...map.bike } : g.bike;
@@ -1062,7 +1339,10 @@ export default function GameCanvas() {
               g.tom.moving = false;
               if (g.monthOnePathIndex >= g.monthOnePath.length) {
                 g.monthOnePath = null;
-                if (st.storyMode && st.monthOneStep === 5) {
+                if (
+                  st.storyMode &&
+                  st.monthOneStep === MONTH_ONE_STEP.sundo
+                ) {
                   g.sundoRideReady = true;
                 } else {
                   useGame
@@ -1086,6 +1366,215 @@ export default function GameCanvas() {
           }
         }
 
+        if (sceneNow === "baguio-trip") {
+          if (
+            st.baguioPhase !== g.baguioPhase ||
+            st.baguioStep !== g.baguioStep
+          ) {
+            g.baguioPhase = st.baguioPhase;
+            g.baguioStep = st.baguioStep;
+            g.baguioPath = null;
+            g.baguioPathIndex = 0;
+            if (st.baguioPhase === "lead") {
+              g.baguioPath = (BAGUIO_TOUR[st.baguioStep]?.path || []).map(
+                (point) => ({ ...point }),
+              );
+              if (g.baguioPath.length === 0) {
+                useGame.getState().setBaguioProgress(st.baguioStep, "at");
+              }
+            } else if (st.baguioPhase === "done") {
+              // The trip ends as soon as the last memory is closed; Tom does
+              // not walk off to the exit first.
+              g.baguioReturn = true;
+              useGame.getState().setScene(1);
+            }
+          }
+          if (
+            g.tom &&
+            g.baguioPath &&
+            g.baguioPathIndex < g.baguioPath.length
+          ) {
+            const target = g.baguioPath[g.baguioPathIndex];
+            const dx = target.x - g.tom.x;
+            const dy = target.y - g.tom.y;
+            const dist = Math.hypot(dx, dy);
+            const step = TOM_SPEED * dt;
+            if (dist <= step) {
+              g.tom.x = target.x;
+              g.tom.y = target.y;
+              g.baguioPathIndex += 1;
+              g.tom.moving = false;
+              if (g.baguioPathIndex >= g.baguioPath.length) {
+                g.baguioPath = null;
+                useGame.getState().setBaguioProgress(st.baguioStep, "at");
+              }
+            } else {
+              g.tom.x += (dx / dist) * step;
+              g.tom.y += (dy / dist) * step;
+              g.tom.dir =
+                Math.abs(dx) > Math.abs(dy)
+                  ? dx > 0
+                    ? "right"
+                    : "left"
+                  : dy > 0
+                    ? "down"
+                    : "up";
+              g.tom.moving = true;
+            }
+          }
+        }
+
+        if (
+          MINDORO_SCENES.includes(sceneNow) &&
+          st.mindoroPhase !== "idle" &&
+          st.monthOnePhase !== "done"
+        ) {
+          if (
+            st.mindoroPhase !== g.mindoroPhase ||
+            st.mindoroStep !== g.mindoroStep
+          ) {
+            g.mindoroPhase = st.mindoroPhase;
+            g.mindoroStep = st.mindoroStep;
+            g.mindoroPath = null;
+            g.mindoroPathIndex = 0;
+            if (st.mindoroPhase === "lead") {
+              g.mindoroPath = (MINDORO_TOUR[st.mindoroStep]?.path || []).map(
+                (point) => ({ ...point }),
+              );
+            } else if (st.mindoroPhase === "done") {
+              g.mindoroPath = MINDORO_EXIT_PATH.map((point) => ({ ...point }));
+            }
+          }
+          if (
+            g.tom &&
+            g.mindoroPath &&
+            g.mindoroPathIndex < g.mindoroPath.length
+          ) {
+            const target = g.mindoroPath[g.mindoroPathIndex];
+            const dx = target.x - g.tom.x;
+            const dy = target.y - g.tom.y;
+            const dist = Math.hypot(dx, dy);
+            const step = TOM_SPEED * dt;
+            if (dist <= step) {
+              g.tom.x = target.x;
+              g.tom.y = target.y;
+              g.mindoroPathIndex += 1;
+              g.tom.moving = false;
+              if (g.mindoroPathIndex >= g.mindoroPath.length) {
+                g.mindoroPath = null;
+                if (st.mindoroPhase === "done") {
+                  // Resume Tom at the start of the next walk, like the Baguio return.
+                  g.baguioReturn = true;
+                  useGame.getState().setScene(1);
+                } else {
+                  // Memory interactions are hidden during the story: Tom arrives,
+                  // the dialogue plays, and the tour moves on by itself.
+                  const stop = MINDORO_TOUR[st.mindoroStep];
+                  const last = st.mindoroStep >= MINDORO_TOUR.length - 1;
+                  const nextStop = MINDORO_TOUR[st.mindoroStep + 1];
+                  const nextPhase = last
+                    ? "done"
+                    : nextStop?.scene === sceneNow
+                      ? "lead"
+                      : "at";
+                  const game = useGame.getState();
+                  game.setMindoroProgress(
+                    last ? st.mindoroStep : st.mindoroStep + 1,
+                    nextPhase,
+                  );
+                  if (last) {
+                    game.setMonthOneProgress(MONTH_ONE_STEP.final, "lead");
+                  }
+                  const nextScene =
+                    !last && nextStop?.scene !== sceneNow
+                      ? nextStop.scene
+                      : null;
+                  game.startDialogue({
+                    speaker: "Tom",
+                    lines: MONTH_ONE_TOUR_LINES[stop?.memoryId] || [
+                      { speaker: "Tom", text: "I remember this, babe." },
+                    ],
+                    ...(nextScene
+                      ? { after: `mindoroTravel:${nextScene}` }
+                      : {}),
+                  });
+                }
+              }
+            } else {
+              g.tom.x += (dx / dist) * step;
+              g.tom.y += (dy / dist) * step;
+              g.tom.dir =
+                Math.abs(dx) > Math.abs(dy)
+                  ? dx > 0
+                    ? "right"
+                    : "left"
+                  : dy > 0
+                    ? "down"
+                    : "up";
+              g.tom.moving = true;
+            }
+          } else if (g.tom && st.mindoroPhase === "at") {
+            const stop = MINDORO_TOUR[st.mindoroStep];
+            if (stop?.scene === sceneNow) {
+              g.tom.x = stop.tom.x;
+              g.tom.y = stop.tom.y;
+            }
+          }
+        }
+
+        if (
+          st.mindoroTravelTo &&
+          MINDORO_SCENES.includes(sceneNow) &&
+          g.tom
+        ) {
+          if (!g.mindoroTravelPath) {
+            g.mindoroTravelPath = [{ x: 480, y: 505 }];
+            g.mindoroTravelIndex = 0;
+          }
+          const target = g.mindoroTravelPath[g.mindoroTravelIndex];
+          const dx = target.x - g.tom.x;
+          const dy = target.y - g.tom.y;
+          const dist = Math.hypot(dx, dy);
+          const step = TOM_SPEED * dt;
+          if (dist <= step) {
+            g.tom.x = target.x;
+            g.tom.y = target.y;
+            g.mindoroTravelIndex += 1;
+            g.tom.moving = false;
+            if (g.mindoroTravelIndex >= g.mindoroTravelPath.length) {
+              g.mindoroTravelPath = null;
+              g.mindoroTravelIndex = 0;
+              const game = useGame.getState();
+              const travelTo = st.mindoroTravelTo;
+              game.setMindoroTravelTo(null);
+              game.setScene(travelTo);
+            }
+          } else {
+            g.tom.x += (dx / dist) * step;
+            g.tom.y += (dy / dist) * step;
+            g.tom.dir =
+              Math.abs(dx) > Math.abs(dy)
+                ? dx > 0
+                  ? "right"
+                  : "left"
+                : dy > 0
+                  ? "down"
+                  : "up";
+            g.tom.moving = true;
+          }
+        }
+
+        if (
+          MINDORO_SCENES.includes(sceneNow) &&
+          st.mindoroPhase === "done" &&
+          st.monthOnePhase !== "done" &&
+          !g.tom
+        ) {
+          // Left mid walk-out: finish the trip without Tom.
+          g.baguioReturn = true;
+          useGame.getState().setScene(1);
+        }
+
         if (
           g.sundoRideReady &&
           g.tom &&
@@ -1096,7 +1585,7 @@ export default function GameCanvas() {
           g.autoRide = {
             path: HOUSE_RIDE_PATH.map((point) => ({ ...point })),
             index: 0,
-            step: 5,
+            step: MONTH_ONE_STEP.sundo,
           };
           g.riding = true;
           g.moving = false;
@@ -1123,6 +1612,21 @@ export default function GameCanvas() {
               g.tom.moving = false;
               if (g.sheridenPathIndex >= g.sheridenPath.length) {
                 g.sheridenPath = null;
+                // Once the room memory is read, Tom heads for the exit and
+                // the story continues automatically so it cannot stall here.
+                if (st.sheridenMemoryDone && st.monthOnePhase !== "done") {
+                  if (sceneNow === "sheriden-lobby") {
+                    useGame
+                      .getState()
+                      .setMonthOneProgress(MONTH_ONE_STEP.roof, "at");
+                    useGame.getState().setScene("sheriden-roof");
+                  } else if (sceneNow === "sheriden-roof") {
+                    useGame
+                      .getState()
+                      .setMonthOneProgress(MONTH_ONE_STEP.mindoroDoor, "lead");
+                    useGame.getState().setScene(1);
+                  }
+                }
               }
             } else {
               g.tom.x += (dx / dist) * step;
@@ -1158,8 +1662,19 @@ export default function GameCanvas() {
       const monthOneTourActive =
         sceneNow === 1 &&
         (st.monthOnePhase === "lead" || st.monthOnePhase === "at");
+      const baguioTourActive =
+        sceneNow === "baguio-trip" &&
+        (st.baguioPhase === "lead" || st.baguioPhase === "at");
       const monthOneStop = monthOneTourActive
         ? MONTH_ONE_TOUR[st.monthOneStep]
+        : null;
+      const baguioStop = baguioTourActive ? BAGUIO_TOUR[st.baguioStep] : null;
+      const mindoroTourActive =
+        MINDORO_SCENES.includes(sceneNow) &&
+        st.mindoroPhase !== "idle" &&
+        st.monthOnePhase !== "done";
+      const mindoroStop = mindoroTourActive
+        ? MINDORO_TOUR[st.mindoroStep]
         : null;
       const sheridenReady =
         !monthOneTourActive ||
@@ -1173,11 +1688,29 @@ export default function GameCanvas() {
       ) {
         drawBubble(ctx, map.sheridenEntrance.x, map.sheridenEntrance.y, now);
       }
+      if (
+        map.doors &&
+        (!monthOneTourActive ||
+          (st.monthOnePhase === "at" && monthOneStop?.kind === "mindoro-door"))
+      ) {
+        for (const door of map.doors) {
+          if (
+            mindoroTourActive &&
+            mindoroStop?.scene &&
+            door.scene !== mindoroStop.scene
+          ) {
+            continue;
+          }
+          if (g.near?.kind !== "door" || g.near.scene !== door.scene) {
+            drawBubble(ctx, door.x, door.y, now);
+          }
+        }
+      }
       const stage = sceneNow === "hub" ? null : STAGES.find((s) => s.id === sceneNow);
       const prologueTourActive =
         sceneNow === 0 &&
         (st.prologuePhase === "lead" || st.prologuePhase === "at");
-      for (const shop of map.props) {
+      for (const shop of map.props || []) {
         if (shop.type !== "shop" && shop.type !== "bos-coffee") continue;
         if (!shopReady(shop, st.tourStage)) continue;
         if (g.near?.kind === "shop" && g.near.name === shop.label) continue;
@@ -1205,7 +1738,23 @@ export default function GameCanvas() {
               ),
             ].filter(Boolean)
             : []
-          : map.memories || stage?.memories || [];
+          : baguioTourActive
+            ? st.baguioPhase === "at" && baguioStop?.memoryId
+              ? (map.memories || []).filter(
+                (memory) => memory.id === baguioStop.memoryId,
+              )
+              : []
+            : mindoroTourActive
+              ? st.mindoroPhase === "at" &&
+                mindoroStop?.memoryId &&
+                mindoroStop.scene === sceneNow
+                ? (map.memories || []).filter(
+                  (memory) => memory.id === mindoroStop.memoryId,
+                )
+                : []
+              : MINDORO_SCENES.includes(sceneNow)
+                ? []
+                : map.memories || stage?.memories || [];
       for (const memory of visibleMemories) {
         const target = memoryTarget(memory, map);
         if (memory.id === "mem-1-flowers") {
@@ -1235,6 +1784,8 @@ export default function GameCanvas() {
           st.tourStage !== "done") ||
         prologueTourActive ||
         monthOneTourActive ||
+        (MINDORO_SCENES.includes(sceneNow) && g.tom) ||
+        baguioTourActive ||
         sceneNow === "sheriden-lobby" ||
         sceneNow === "sheriden-roof";
 
@@ -1299,7 +1850,7 @@ export default function GameCanvas() {
       const sundoRideReady =
         sceneNow === 1 &&
         st.monthOnePhase === "lead" &&
-        st.monthOneStep === 5 &&
+        st.monthOneStep === MONTH_ONE_STEP.sundo &&
         !g.riding;
       if (g.autoRide) {
         drawBubble(ctx, g.x, g.y, now);
