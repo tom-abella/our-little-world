@@ -143,9 +143,9 @@ export const STAGES = [
         id: "mem-1-2",
         title: "First Date as a Couple",
         date: "November 2026",
-        location: "Somewhere in Pasay",
+        location: "A steakhouse in Pasay",
         caption:
-          "First date natin as a couple. Hindi na lang kita nililigawan—tayo na talaga. Ang saya lang isipin na yung mga dating lakad natin, may kasunod na bagong memories bilang tayo.",
+          "First date natin as a couple sa isang steakhouse. Hindi na lang kita nililigawan—tayo na talaga. Ang saya lang isipin na habang nag-steak at nagkwentuhan tayo, may bagong memories na tayong binubuo bilang tayo.",
         imageUrl: "/images/month1-photo2.jpg",
         x: 780,
         y: 290,

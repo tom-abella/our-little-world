@@ -283,8 +283,8 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Tom", text: "At ikaw na palagi kong gustong kasama, babe." },
   ],
   "mem-1-2": [
-    { speaker: "Tom", text: "Balikan naman natin yung first date natin na tayo na talaga." },
-    { speaker: "Micah", text: "Official na, babe hehe." },
+    { speaker: "Tom", text: "Balikan naman natin yung first date natin as a couple — sa steakhouse pa." },
+    { speaker: "Micah", text: "Official na tayo noon, babe hehe." },
     { speaker: "Tom", text: "Dati wish ko lang ito. Ngayon girlfriend na kita." },
   ],
   "mem-1-facetime": [
