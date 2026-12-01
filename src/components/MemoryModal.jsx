@@ -36,7 +36,7 @@ export default function MemoryModal({ memory }) {
               alt={memory.title}
               fill
               sizes="(max-width: 640px) 90vw, 420px"
-              className={memory.fit === "contain" ? "object-contain" : "object-cover"}
+              className="object-contain"
               onError={() => setFailed(true)}
             />
           ) : (

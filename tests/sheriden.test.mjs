@@ -139,7 +139,6 @@ test("Baguio tour leads through every trip memory in order", async () => {
   for (const stop of BAGUIO_TOUR) {
     const memory = room.memories.find((item) => item.id === stop.memoryId);
     assert.ok(memory, `${stop.memoryId} exists in the Baguio scene`);
-    assert.equal(memory.fit, "contain", `${stop.memoryId} shows the whole photo`);
     const wait = stop.path.at(-1);
     assert.ok(wait, `${stop.memoryId} has a Tom path`);
     for (const point of stop.path) {
@@ -217,7 +216,11 @@ test("flower exchange is reachable in Month 1 and included in the tour", async (
   assert.match(memory.caption, /first time kong makatanggap ng flower/i);
   assert.ok(Math.hypot(memory.x - mapForScene(1).sheridenEntrance.x, memory.y - mapForScene(1).sheridenEntrance.y) < 150, "flowers are near Sheriden Tower");
   assert.ok(canReach(mapForScene(1), memoryTarget(memory, mapForScene(1)), 64));
-  assert.match(await readFile(new URL(`../public${memory.imageUrl}`, import.meta.url), "utf8"), /<svg/);
+  const flowerImage = await readFile(
+    new URL(`../public${memory.imageUrl}`, import.meta.url),
+  );
+  assert.match(memory.imageUrl, /\.(svg|jpe?g|png|webp)$/i);
+  assert.ok(flowerImage.length > 0, "the flower memory has its photo");
   const { MONTH_ONE_TOUR } = await import(asModule(await readFile(new URL("../src/data/tours.js", import.meta.url), "utf8")));
   const stop = MONTH_ONE_TOUR.find((item) => item.memoryId === memory.id);
   assert.ok(stop);
