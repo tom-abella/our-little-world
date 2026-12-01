@@ -1052,6 +1052,45 @@ function drawGreenfieldProps(ctx, p) {
     ctx.fill();
     label(ctx, p.label, p.x + p.w / 2, p.y - 40, "#ffe9d2", 10);
     label(ctx, p.sublabel, p.x + p.w / 2, p.y - 26, "#c9d9e8", 8);
+  } else if (p.type === "steakhouse") {
+    ctx.fillStyle = "rgba(0,0,0,0.16)";
+    ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
+    ctx.fillStyle = "#5b3a2c";
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = "#3d261c";
+    ctx.fillRect(p.x, p.y, p.w, 16);
+
+    ctx.fillStyle = "#f3e4c6";
+    roundRect(ctx, p.x + 12, p.y + 8, p.w - 24, 34, 5);
+    ctx.fill();
+    ctx.strokeStyle = "#b98a4e";
+    ctx.lineWidth = 2;
+    roundRect(ctx, p.x + 12, p.y + 8, p.w - 24, 34, 5);
+    ctx.stroke();
+    label(ctx, "ASTON STEAKHOUSE", p.x + p.w / 2, p.y + 31, "#4a2a1a", 10);
+
+    for (let i = 0; i < 2; i++) {
+      const wx = p.x + 22 + i * (p.w - 86);
+      ctx.fillStyle = "#f7c477";
+      ctx.fillRect(wx, p.y + 52, 42, 24);
+      ctx.strokeStyle = "#7a4c35";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(wx, p.y + 52, 42, 24);
+      ctx.fillStyle = "rgba(255,246,220,0.55)";
+      ctx.fillRect(wx + 4, p.y + 56, 12, 7);
+    }
+
+    for (let i = 0; i < Math.ceil(p.w / 24); i++) {
+      ctx.fillStyle = i % 2 ? "#f4e3c8" : "#a03e3a";
+      ctx.fillRect(p.x + i * 24, p.y + p.h - 8, 24, 8);
+    }
+
+    ctx.fillStyle = "#2b1a13";
+    ctx.fillRect(p.x + p.w / 2 - 14, p.y + p.h - 32, 28, 32);
+    ctx.fillStyle = "#e8c36f";
+    ctx.beginPath();
+    ctx.arc(p.x + p.w / 2 + 7, p.y + p.h - 16, 2.2, 0, Math.PI * 2);
+    ctx.fill();
   } else if (p.type === "videocall") {
     ctx.fillStyle = "rgba(0,0,0,0.16)";
     ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);

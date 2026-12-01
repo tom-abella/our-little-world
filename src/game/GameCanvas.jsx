@@ -256,7 +256,7 @@ const MONTH_ONE_PATHS = [
   [{ x: 600, y: 300 }, { x: 230, y: 300 }],
   [{ x: 400, y: 300 }, { x: 400, y: 390 }],
   [{ x: 400, y: 300 }, { x: 600, y: 220 }, { x: 880, y: 220 }],
-  [{ x: 780, y: 300 }],
+  [{ x: 780, y: 270 }],
   [{ x: 980, y: 300 }],
   [{ x: 880, y: 300 }, { x: 880, y: 480 }, { x: 650, y: 500 }, { x: 450, y: 500 }, { x: 370, y: 490 }],
   [], // flowers: reached by the automatic sundo ride
@@ -283,7 +283,7 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Tom", text: "At ikaw na palagi kong gustong kasama, babe." },
   ],
   "mem-1-2": [
-    { speaker: "Tom", text: "Balikan naman natin yung first date natin as a couple — sa steakhouse pa." },
+    { speaker: "Tom", text: "Balikan naman natin yung first date natin as a couple — sa Aston Steakhouse pa." },
     { speaker: "Micah", text: "Official na tayo noon, babe hehe." },
     { speaker: "Tom", text: "Dati wish ko lang ito. Ngayon girlfriend na kita." },
   ],

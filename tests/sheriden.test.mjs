@@ -181,7 +181,7 @@ test("requested landmarks open reachable memories without changing ordinary orbs
       "mem-0-6": "sidewalk",
       "mem-0-7": "apartment",
     }],
-    [1, { "mem-1-1": "sign", "mem-1-3": "photobooth", "mem-1-4": "cafe", "mem-1-facetime": "videocall" }],
+    [1, { "mem-1-1": "sign", "mem-1-2": "steakhouse", "mem-1-3": "photobooth", "mem-1-4": "cafe", "mem-1-facetime": "videocall" }],
   ]) {
     const stage = STAGES.find((item) => item.id === stageId);
     const map = mapForScene(stageId);
