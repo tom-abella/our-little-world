@@ -33,12 +33,13 @@ visited one by one before the finale.
   `BAGUIO_TOUR` pattern rather than expanding `MONTH_ONE_TOUR`, keeping the
   Month 1 state machine untouched except for one door stop.
 - **Gating:** the terminal exit is unavailable while the segment is in
-  progress, so it cannot be skipped. Rooms still let the player walk back to
-  the terminal and pick a different door.
+  progress, and the terminal only opens the door to the current place, so the
+  route follows Aroma Beach -> Mt. Zion -> Carnival in order.
 - **Exit:** after the coffee memory Tom walks to the carnival exit and the game
   returns to Month 1 automatically, as the Baguio day trip does. The Month 1
   tour then advances to the finale.
-- **Tom:** he waits beside the current memory (static, no new pathfinding).
+- **Tom:** he leads Micah from each room's entrance to its memory, then waits
+  beside it (lead -> at), so every memory is approached on foot.
 - **Reuse:** existing Mindoro maps, props, photos, door dialogue, and music.
   No new art or assets.
 

@@ -27,21 +27,25 @@ export const MINDORO_TOUR = [
     memoryId: "mindoro-beach-memory",
     scene: "aroma-beach",
     tom: { x: 500, y: 470 },
+    path: [{ x: 480, y: 430 }, { x: 500, y: 470 }],
   },
   {
     memoryId: "mindoro-zion-memory",
     scene: "mindoro-zion",
     tom: { x: 500, y: 460 },
+    path: [{ x: 480, y: 430 }, { x: 500, y: 460 }],
   },
   {
     memoryId: "mindoro-train-memory",
     scene: "mindoro-carnival",
     tom: { x: 560, y: 420 },
+    path: [{ x: 480, y: 430 }, { x: 560, y: 440 }, { x: 560, y: 420 }],
   },
   {
     memoryId: "mindoro-kape-memory",
     scene: "mindoro-carnival",
     tom: { x: 300, y: 380 },
+    path: [{ x: 480, y: 430 }, { x: 400, y: 410 }, { x: 300, y: 380 }],
   },
 ];
 export const MINDORO_SCENES = [

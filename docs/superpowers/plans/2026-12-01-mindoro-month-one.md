@@ -667,3 +667,13 @@ entrance `(1165, 490)` and `MINDORO_DOOR_PATH` in `tours.js` walks him to
 `(590, 170)` by the bus. `MONTH_ONE_PATHS` uses that exported path, and the
 regression test asserts the start is near the entrance, every waypoint is
 walkable, and the path ends by the door.
+
+
+## Follow-up: Tom leads through each memory
+
+Entering the bus now routes Tom and Micah through every Mindoro place in order.
+Each `MINDORO_TOUR` stop has a `path`; on entering a room Tom starts at the
+room entrance, walks to the memory (`lead`), and only then exposes it (`at`).
+The terminal shows just the door for the current place, with Tom waiting by it.
+The same-room train -> coffee step also uses a lead walk. Tests assert every
+path waypoint is reachable and each path ends at the stop's waiting spot.

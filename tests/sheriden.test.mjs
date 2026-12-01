@@ -345,5 +345,13 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
       `${stop.memoryId} lives in ${stop.scene}`,
     );
     assert.ok(canReach(room, stop.tom, 10), `${stop.memoryId} Tom spot is walkable`);
+    assert.ok(stop.path?.length, `${stop.memoryId} has a lead path`);
+    assert.deepEqual(stop.path.at(-1), stop.tom);
+    for (const point of stop.path) {
+      assert.ok(
+        canReach(room, point, 10),
+        `${stop.memoryId} path waypoint ${point.x},${point.y} is walkable`,
+      );
+    }
   }
 });

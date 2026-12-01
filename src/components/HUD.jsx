@@ -58,6 +58,9 @@ export default function HUD() {
       (memory) => memory.id === mindoroStop?.memoryId,
     )?.title
     : null;
+  const mindoroPlace = mindoroStop?.scene
+    ? mapForScene(mindoroStop.scene).title?.split(": ")[1]
+    : null;
   const monthOneTitle =
     monthOneStop?.memoryId
       ? monthOneMemories.find((m) => m.id === monthOneStop.memoryId)?.title
@@ -113,16 +116,22 @@ export default function HUD() {
                         : scene === "baguio-trip" && baguioPhase === "done"
                           ? "Heading back to Month 1"
                           : MINDORO_SCENES.includes(scene) &&
-                              mindoroPhase === "at" &&
+                              mindoroPhase === "lead" &&
                               monthOnePhase !== "done"
-                            ? mindoroStop?.scene === scene
-                              ? `Remember ${mindoroTitle || "memory"}`
-                              : "Choose where to go next"
+                            ? `Follow Tom to ${mindoroTitle || "memory"}`
                             : MINDORO_SCENES.includes(scene) &&
-                                mindoroPhase === "done" &&
+                                mindoroPhase === "at" &&
                                 monthOnePhase !== "done"
-                              ? "Follow Tom back to Month 1"
-                              : "Collect the memories, then head home";
+                              ? mindoroStop?.scene === scene
+                                ? `Remember ${mindoroTitle || "memory"}`
+                                : mindoroPlace
+                                  ? `Follow Tom to ${mindoroPlace}`
+                                  : "Choose where to go next"
+                              : MINDORO_SCENES.includes(scene) &&
+                                  mindoroPhase === "done" &&
+                                  monthOnePhase !== "done"
+                                ? "Follow Tom back to Month 1"
+                                : "Collect the memories, then head home";
 
   useEffect(() => {
     setMusicTrack(

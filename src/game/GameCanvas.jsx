@@ -485,8 +485,7 @@ function getTargets(map, scene, st, g) {
     MINDORO_SCENES.includes(scene) &&
     st.mindoroPhase !== "idle" &&
     st.monthOnePhase !== "done";
-  const mindoroStop =
-    st.mindoroPhase === "at" ? MINDORO_TOUR[st.mindoroStep] : null;
+  const mindoroStop = mindoroTour ? MINDORO_TOUR[st.mindoroStep] : null;
   const memories = prologueTour
     ? st.prologuePhase === "at" && PROLOGUE_MEMORIES[st.prologueStep]
       ? [PROLOGUE_MEMORIES[st.prologueStep]]
@@ -508,7 +507,9 @@ function getTargets(map, scene, st, g) {
           ].filter(Boolean)
           : []
         : mindoroTour
-          ? mindoroStop?.memoryId && mindoroStop.scene === scene
+          ? st.mindoroPhase === "at" &&
+            mindoroStop?.memoryId &&
+            mindoroStop.scene === scene
             ? (map.memories || []).filter(
               (memory) => memory.id === mindoroStop.memoryId,
             )
@@ -538,6 +539,13 @@ function getTargets(map, scene, st, g) {
     monthOneStop?.kind === "mindoro-door";
   if (map.doors && (!monthOneTour || mindoroDoorOpen)) {
     for (const door of map.doors) {
+      if (
+        mindoroTour &&
+        mindoroStop?.scene &&
+        door.scene !== mindoroStop.scene
+      ) {
+        continue;
+      }
       list.push({
         kind: "door",
         x: door.x,
@@ -567,7 +575,12 @@ function getTargets(map, scene, st, g) {
     !prologueTour &&
     !monthOneTour &&
     !baguioTour &&
-    !(scene === "mindoro-terminal" && st.mindoroPhase === "at")
+    !(
+      scene === "mindoro-terminal" &&
+      st.mindoroPhase !== "idle" &&
+      st.mindoroPhase !== "done" &&
+      st.monthOnePhase !== "done"
+    )
   ) {
     const goToCityView =
       scene === "sheriden-lobby" && st.monthOnePhase !== "done";
@@ -761,9 +774,10 @@ function interactWith(target, st, g) {
       const stop = MINDORO_TOUR[st.mindoroStep];
       if (stop?.memoryId === target.memory.id) {
         const last = st.mindoroStep >= MINDORO_TOUR.length - 1;
+        const nextStop = MINDORO_TOUR[st.mindoroStep + 1];
         st.setMindoroProgress(
           last ? st.mindoroStep : st.mindoroStep + 1,
-          last ? "done" : "at",
+          last ? "done" : nextStop?.scene === st.scene ? "lead" : "at",
         );
         if (last) {
           st.setMonthOneProgress(MONTH_ONE_STEP.final, "lead");
@@ -937,10 +951,24 @@ export default function GameCanvas() {
         mindoro = useGame.getState();
       }
       const stop = MINDORO_TOUR[mindoro.mindoroStep];
-      g.tom =
-        mindoro.mindoroPhase === "at" && stop?.scene === scene
-          ? { ...stop.tom, dir: "down", moving: false }
+      if (stop?.scene === scene && mindoro.mindoroPhase !== "done") {
+        // Tom leads Micah from the room entrance to this memory.
+        mindoro.setMindoroProgress(mindoro.mindoroStep, "lead");
+        g.tom = {
+          ...(stop.path?.[0] || stop.tom),
+          dir: "down",
+          moving: false,
+        };
+      } else if (scene === "mindoro-terminal" && mindoro.mindoroPhase !== "done") {
+        // Tom waits by the only open ferry door.
+        mindoro.setMindoroProgress(mindoro.mindoroStep, "at");
+        const door = map.doors?.find((item) => item.scene === stop?.scene);
+        g.tom = door
+          ? { x: door.x, y: door.y + 42, dir: "down", moving: false }
           : null;
+      } else {
+        g.tom = null;
+      }
     }
     if (scene === 1) {
       useGame.setState({ monthOneInvited: false });
@@ -1394,7 +1422,11 @@ export default function GameCanvas() {
             g.mindoroStep = st.mindoroStep;
             g.mindoroPath = null;
             g.mindoroPathIndex = 0;
-            if (st.mindoroPhase === "done") {
+            if (st.mindoroPhase === "lead") {
+              g.mindoroPath = (MINDORO_TOUR[st.mindoroStep]?.path || []).map(
+                (point) => ({ ...point }),
+              );
+            } else if (st.mindoroPhase === "done") {
               g.mindoroPath = MINDORO_EXIT_PATH.map((point) => ({ ...point }));
             }
           }
@@ -1419,6 +1451,10 @@ export default function GameCanvas() {
                   // Resume Tom at the start of the next walk, like the Baguio return.
                   g.baguioReturn = true;
                   useGame.getState().setScene(1);
+                } else {
+                  useGame
+                    .getState()
+                    .setMindoroProgress(st.mindoroStep, "at");
                 }
               }
             } else {
@@ -1552,8 +1588,9 @@ export default function GameCanvas() {
         MINDORO_SCENES.includes(sceneNow) &&
         st.mindoroPhase !== "idle" &&
         st.monthOnePhase !== "done";
-      const mindoroStop =
-        st.mindoroPhase === "at" ? MINDORO_TOUR[st.mindoroStep] : null;
+      const mindoroStop = mindoroTourActive
+        ? MINDORO_TOUR[st.mindoroStep]
+        : null;
       const sheridenReady =
         !monthOneTourActive ||
         (st.monthOnePhase === "at" &&
@@ -1572,6 +1609,13 @@ export default function GameCanvas() {
           (st.monthOnePhase === "at" && monthOneStop?.kind === "mindoro-door"))
       ) {
         for (const door of map.doors) {
+          if (
+            mindoroTourActive &&
+            mindoroStop?.scene &&
+            door.scene !== mindoroStop.scene
+          ) {
+            continue;
+          }
           if (g.near?.kind !== "door" || g.near.scene !== door.scene) {
             drawBubble(ctx, door.x, door.y, now);
           }
@@ -1616,7 +1660,9 @@ export default function GameCanvas() {
               )
               : []
             : mindoroTourActive
-              ? mindoroStop?.memoryId && mindoroStop.scene === sceneNow
+              ? st.mindoroPhase === "at" &&
+                mindoroStop?.memoryId &&
+                mindoroStop.scene === sceneNow
                 ? (map.memories || []).filter(
                   (memory) => memory.id === mindoroStop.memoryId,
                 )
