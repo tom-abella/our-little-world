@@ -30,6 +30,12 @@ export const MINDORO_TOUR = [
     path: [{ x: 480, y: 430 }, { x: 500, y: 470 }],
   },
   {
+    memoryId: "mindoro-beach-family-memory",
+    scene: "aroma-beach",
+    tom: { x: 780, y: 470 },
+    path: [{ x: 780, y: 470 }],
+  },
+  {
     memoryId: "mindoro-zion-memory",
     scene: "mindoro-zion",
     tom: { x: 500, y: 460 },

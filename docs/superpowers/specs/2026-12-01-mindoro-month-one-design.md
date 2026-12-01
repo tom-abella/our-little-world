@@ -14,11 +14,12 @@ visited one by one before the finale.
 ```
 … → Sheriden roof → Tom leads to the Mindoro bus
 → Ferry terminal
-→ Aroma Beach            (memory 1: meeting the friends)
-→ Mt. Zion: motorcycle   (memory 2)
-→ Mt. Zion: viewdeck     (memory 3)
-→ Carnival: train        (memory 4)
-→ Carnival: coffee       (memory 5)
+→ Aroma Beach: friends   (memory 1: meeting the core friends)
+→ Aroma Beach: family    (memory 2: the family reunion by the sea)
+→ Mt. Zion: motorcycle   (memory 3)
+→ Mt. Zion: viewdeck     (memory 4)
+→ Carnival: train        (memory 5)
+→ Carnival: coffee       (memory 6)
 → auto-return to Baguio → "Magkasama for Almost Two Weeks" → Month 1 closing
 ```
 
@@ -26,9 +27,10 @@ visited one by one before the finale.
 
 - **Placement:** second to last. `mem-1-6` stays the finale and still triggers
   the existing closing screen.
-- **Order inside Mindoro:** beach → Mt. Zion (motorcycle, then viewdeck) →
-  horror train → coffee. The beach memory is about meeting the friends on the
-  coast, with no family-reunion or ferry references.
+- **Order inside Mindoro:** the friends meeting at Aroma Beach, then the family
+  reunion at the same beach, then Mt. Zion (motorcycle, then viewdeck) →
+  horror train → coffee. Both beach memories sit by the sea and contain no
+  ferry references.
 - **One by one:** only the current stop's memory target is visible. The
   carnival exposes the train memory, then the coffee memory.
 - **Separate tour state:** a `MINDORO_TOUR` array mirrors the existing

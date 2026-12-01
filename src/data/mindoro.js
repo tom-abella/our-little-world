@@ -12,6 +12,18 @@ export const MINDORO_BEACH_MEMORY = {
   y: 410,
 };
 
+export const MINDORO_BEACH_FAMILY_MEMORY = {
+  id: "mindoro-beach-family-memory",
+  title: "Family Reunion by the Sea",
+  date: "November 2026",
+  location: "Occidental Mindoro · Aroma Beach",
+  caption:
+    "Dito rin sa Aroma Beach ginanap yung family reunion namin, at first time mong na-meet yung mga kamag-anak ko. Ang dami nilang tanong at ang warm ng pag-welcome sayo. Nakaupo lang tayo sa tabi ng dagat, kumakain at nagkukwentuhan, at ramdam ko na parte ka na ng pamilya.",
+  imageUrl: "/images/month1-mindoro-family.jpg",
+  x: 780,
+  y: 430,
+};
+
 export const MINDORO_ZION_MEMORY = {
   id: "mindoro-zion-memory",
   title: "Mt. Zion by Motorcycle",

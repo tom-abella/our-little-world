@@ -3,6 +3,7 @@ import { SHERIDEN_MEMORIES } from "@/data/sheriden";
 import { HUB_COFFEE_MEMORY } from "@/data/hub";
 import {
   MINDORO_BEACH_MEMORY,
+  MINDORO_BEACH_FAMILY_MEMORY,
   MINDORO_ZION_MEMORY,
   MINDORO_ZION_VIEW_MEMORY,
   MINDORO_TRAIN_MEMORY,
@@ -334,7 +335,7 @@ const ROOMS = {
     exit: { x: 480, y: 534 },
     exitLabel: "Back to the Terminal",
     returnScene: "mindoro-terminal",
-    memories: [MINDORO_BEACH_MEMORY],
+    memories: [MINDORO_BEACH_MEMORY, MINDORO_BEACH_FAMILY_MEMORY],
     props: [
       { type: "beach-friends", x: 340, y: 360, w: 280, h: 100 },
     ],

@@ -80,6 +80,13 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
     assert.ok(canReach(room, room.exit, 58), `${scene} exit is reachable`);
   }
 
+  const beach = mapForScene("aroma-beach");
+  assert.equal(beach.memories.length, 2);
+  for (const memory of beach.memories) {
+    const target = memoryTarget(memory, beach);
+    assert.ok(canReach(beach, target, target.radius), `${memory.id} is reachable`);
+  }
+
   const zion = mapForScene("mindoro-zion");
   assert.equal(zion.memories.length, 2);
   const zionView = memoryTarget(zion.memories[1], zion);
@@ -322,6 +329,7 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
     MINDORO_TOUR.map((stop) => stop.memoryId),
     [
       "mindoro-beach-memory",
+      "mindoro-beach-family-memory",
       "mindoro-zion-memory",
       "mindoro-zion-view-memory",
       "mindoro-train-memory",

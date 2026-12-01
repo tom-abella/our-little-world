@@ -694,3 +694,11 @@ path waypoint is reachable and each path ends at the stop's waiting spot.
 
 The Baguio day-trip scene now uses Month 1's mountain backdrop prop, and its
 background music is the Month 1 track, so the detour feels like the same place.
+
+
+## Follow-up: two Aroma Beach memories
+
+Aroma Beach now has two memories by the sea: meeting the core friends (interview
+on the rocks) and the family reunion (meeting the relatives, welcome, food, and
+kwentuhan). The tour order is friends -> family -> Mt. Zion bike -> viewdeck ->
+train -> coffee. Tests cover both beach memories and their tour stops.
