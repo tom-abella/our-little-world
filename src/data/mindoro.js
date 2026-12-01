@@ -55,7 +55,7 @@ export const MINDORO_TRAIN_MEMORY = {
   date: "November 2026",
   location: "Occidental Mindoro · Carnival",
   caption:
-    "Sinubukan natin yung horror train kasama sina Claire at Chase. Mas takot pa yata kami ni Kuya kaysa sa mga bata — puro sigaw at tawa lang kami sa loob. Ang cute nilang dalawa, hawak-hawak pa kami tuwing may biglang gulat.",
+    "Sinubukan natin yung horror train kasama sina Claire at Chase. Takot na takot silang dalawa — puro sigaw at tawa kami sa loob, at hawak-hawak pa nila kami tuwing may biglang gulat. Ang cute nilang tingnan kapag natatakot.",
   imageUrl: "/images/month1-mindoro-train.jpg",
   landmark: "horror-train",
   x: 760,

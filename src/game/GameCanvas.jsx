@@ -325,9 +325,9 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Micah", text: "Ang cheesy mo talaga hahaha." },
   ],
   "mindoro-train-memory": [
-    { speaker: "Tom", text: "Horror train naman kasama sina Claire at Chase." },
-    { speaker: "Micah", text: "Mas takot pa yata tayo sa mga bata hahaha." },
-    { speaker: "Tom", text: "Hawak-hawak pa tayo nila tuwing may biglang gulat. Ang cute nila." },
+    { speaker: "Tom", text: "Carnival naman, babe. Dito tayo sumakay sa horror train kasama sina Chase at Claire." },
+    { speaker: "Micah", text: "Grabe, takot na takot silang dalawa! Hawak-hawak pa nila tayo tuwing may biglang gulat." },
+    { speaker: "Tom", text: "Puro sigaw at tawa kami sa loob. Ang cute nilang tingnan kapag natatakot." },
   ],
   "mindoro-kape-memory": [
     { speaker: "Tom", text: "Pagkatapos ng carnival, nag-inom at nag-coffee muna tayo bago umuwi." },
