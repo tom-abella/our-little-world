@@ -65,8 +65,12 @@ visited one by one before the finale.
   the Tom/Micah exchange plays, and the tour advances without opening a memory
   card or showing a memory target. The story still runs through every place.
 - When a dialogue ends, the tour proceeds by itself: same-scene stops make Tom
-  walk ahead, and cross-scene stops change scene at dialogue close (no walking
-  back through the ferry terminal).
+  walk ahead, and cross-scene stops make Tom walk to the room exit before the
+  scene switches (no walking back through the ferry terminal).
+- After Month 1 is finished, the Aroma Beach, Mt. Zion, and Carnival memories
+  are no longer interactable; the rooms stay as places to walk through.
+- Room exits are hidden during the Mindoro segment because Tom drives every
+  transition.
 - The finale "Magkasama for Almost Two Weeks" opens a collage of the main Month 1
   photos (the stage-1 memories). Sub-scene photos (Baguio trip interior,
   Mindoro, Sheriden) are not part of the collage.

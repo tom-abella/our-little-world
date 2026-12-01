@@ -718,3 +718,12 @@ train -> coffee. Tests cover both beach memories and their tour stops.
   story; the memory still exists for free roam.
 - After each Mindoro dialogue closes, the tour continues automatically:
   same-scene stops walk Tom ahead, cross-scene stops switch scene immediately.
+
+
+## Follow-up: exit walks, hidden memories
+
+- Cross-scene Mindoro transitions now set `mindoroTravelTo` when the dialogue
+  closes; Tom walks to the room exit and only then does the scene switch.
+- Mindoro room exits are hidden while the segment is active.
+- The Aroma Beach, Mt. Zion, and Carnival memories no longer appear after the
+  story (free roam included).

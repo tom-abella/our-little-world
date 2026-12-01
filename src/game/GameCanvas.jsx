@@ -521,7 +521,9 @@ function getTargets(map, scene, st, g) {
               (memory) => memory.id === mindoroStop.memoryId,
             )
             : []
-          : map.memories || stage?.memories || [];
+          : MINDORO_SCENES.includes(scene)
+            ? []
+            : map.memories || stage?.memories || [];
   const list = memories.map((memory) => memoryTarget(memory, map));
 
   const sheridenReady =
@@ -583,7 +585,7 @@ function getTargets(map, scene, st, g) {
     !monthOneTour &&
     !baguioTour &&
     !(
-      scene === "mindoro-terminal" &&
+      MINDORO_SCENES.includes(scene) &&
       st.mindoroPhase !== "idle" &&
       st.mindoroPhase !== "done" &&
       st.monthOnePhase !== "done"
@@ -859,6 +861,8 @@ export default function GameCanvas() {
     mindoroPhase: "idle",
     mindoroPath: null,
     mindoroPathIndex: 0,
+    mindoroTravelPath: null,
+    mindoroTravelIndex: 0,
     baguioReturn: false,
     sheridenPath: null,
     sheridenPathIndex: 0,
@@ -948,6 +952,8 @@ export default function GameCanvas() {
     g.mindoroPhase = "idle";
     g.mindoroPath = null;
     g.mindoroPathIndex = 0;
+    g.mindoroTravelPath = null;
+    g.mindoroTravelIndex = 0;
     if (
       MINDORO_SCENES.includes(scene) &&
       useGame.getState().monthOnePhase !== "done"
@@ -1486,7 +1492,9 @@ export default function GameCanvas() {
                     lines: MONTH_ONE_TOUR_LINES[stop?.memoryId] || [
                       { speaker: "Tom", text: "I remember this, babe." },
                     ],
-                    ...(nextScene ? { after: `enter:${nextScene}` } : {}),
+                    ...(nextScene
+                      ? { after: `mindoroTravel:${nextScene}` }
+                      : {}),
                   });
                 }
               }
@@ -1509,6 +1517,48 @@ export default function GameCanvas() {
               g.tom.x = stop.tom.x;
               g.tom.y = stop.tom.y;
             }
+          }
+        }
+
+        if (
+          st.mindoroTravelTo &&
+          MINDORO_SCENES.includes(sceneNow) &&
+          g.tom
+        ) {
+          if (!g.mindoroTravelPath) {
+            g.mindoroTravelPath = [{ x: 480, y: 505 }];
+            g.mindoroTravelIndex = 0;
+          }
+          const target = g.mindoroTravelPath[g.mindoroTravelIndex];
+          const dx = target.x - g.tom.x;
+          const dy = target.y - g.tom.y;
+          const dist = Math.hypot(dx, dy);
+          const step = TOM_SPEED * dt;
+          if (dist <= step) {
+            g.tom.x = target.x;
+            g.tom.y = target.y;
+            g.mindoroTravelIndex += 1;
+            g.tom.moving = false;
+            if (g.mindoroTravelIndex >= g.mindoroTravelPath.length) {
+              g.mindoroTravelPath = null;
+              g.mindoroTravelIndex = 0;
+              const game = useGame.getState();
+              const travelTo = st.mindoroTravelTo;
+              game.setMindoroTravelTo(null);
+              game.setScene(travelTo);
+            }
+          } else {
+            g.tom.x += (dx / dist) * step;
+            g.tom.y += (dy / dist) * step;
+            g.tom.dir =
+              Math.abs(dx) > Math.abs(dy)
+                ? dx > 0
+                  ? "right"
+                  : "left"
+                : dy > 0
+                  ? "down"
+                  : "up";
+            g.tom.moving = true;
           }
         }
 
@@ -1700,7 +1750,9 @@ export default function GameCanvas() {
                   (memory) => memory.id === mindoroStop.memoryId,
                 )
                 : []
-              : map.memories || stage?.memories || [];
+              : MINDORO_SCENES.includes(sceneNow)
+                ? []
+                : map.memories || stage?.memories || [];
       for (const memory of visibleMemories) {
         const target = memoryTarget(memory, map);
         if (memory.id === "mem-1-flowers") {

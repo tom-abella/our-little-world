@@ -22,6 +22,7 @@ export const useGame = create((set, get) => ({
   baguioPhase: "idle",
   mindoroStep: 0,
   mindoroPhase: "idle",
+  mindoroTravelTo: null,
   musicOn: true,
   dialogue: null,
   modal: null,
@@ -58,6 +59,7 @@ export const useGame = create((set, get) => ({
       baguioPhase: "idle",
       mindoroStep: 0,
       mindoroPhase: "idle",
+      mindoroTravelTo: null,
       dialogue: null,
       modal: null,
       choosingSheriden: false,
@@ -83,6 +85,7 @@ export const useGame = create((set, get) => ({
       baguioPhase: "idle",
       mindoroStep: 0,
       mindoroPhase: "idle",
+      mindoroTravelTo: null,
       dialogue: {
         speaker: "Tom",
         lines: [
@@ -113,6 +116,7 @@ export const useGame = create((set, get) => ({
       baguioPhase: "idle",
       mindoroStep: 0,
       mindoroPhase: "idle",
+      mindoroTravelTo: null,
     }),
 
   setScene: (scene) => set({ scene }),
@@ -184,6 +188,7 @@ export const useGame = create((set, get) => ({
   startMindoroTour: () => set({ mindoroStep: 0, mindoroPhase: "at" }),
   setMindoroProgress: (mindoroStep, mindoroPhase) =>
     set({ mindoroStep, mindoroPhase }),
+  setMindoroTravelTo: (mindoroTravelTo) => set({ mindoroTravelTo }),
   queueMonthOneClosing: () => set({ pendingMonthOneClosing: true }),
   dismissMonthOneClosing: () => set({ monthOneClosing: false }),
   setChoosingSheriden: (choosingSheriden) => set({ choosingSheriden }),
@@ -217,6 +222,8 @@ export const useGame = create((set, get) => ({
     if (d.after === "enterSheridenLobby") set({ scene: "sheriden-lobby" });
     if (d.after === "enterSheridenRoof") set({ scene: "sheriden-roof" });
     if (d.after?.startsWith("enter:")) set({ scene: d.after.slice(6) });
+    if (d.after?.startsWith("mindoroTravel:"))
+      set({ mindoroTravelTo: d.after.slice(14) });
     if (d.afterMemory) set({ modal: d.afterMemory });
   },
 
