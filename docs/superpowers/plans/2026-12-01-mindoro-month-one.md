@@ -710,3 +710,11 @@ train -> coffee. Tests cover both beach memories and their tour stops.
   spot, the dialogue auto-plays and the tour advances; no memory card opens.
 - `mem-1-6` now has `gallery: true`, and the memory modal renders a grid of the
   stage-1 Month 1 photos (inside sub-scene photos excluded).
+
+
+## Follow-up: family dialogue removed, auto-proceed
+
+- The family-reunion dialogue and its tour stop were removed from the guided
+  story; the memory still exists for free roam.
+- After each Mindoro dialogue closes, the tour continues automatically:
+  same-scene stops walk Tom ahead, cross-scene stops switch scene immediately.

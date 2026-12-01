@@ -313,12 +313,6 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Tom", text: "Curious sila sa atin. Tapos tumambay lang tayo sa tabi ng dagat, nakaupo sa bato, puro kwentuhan at tawa." },
     { speaker: "Micah", text: "Ang saya lang. Ramdam ko na tinatanggap na nila ako." },
   ],
-  "mindoro-beach-family-memory": [
-    { speaker: "Tom", text: "Dito rin sa Aroma Beach yung family reunion namin. First time mong na-meet yung mga kamag-anak ko." },
-    { speaker: "Micah", text: "Grabe, ang warm ng welcome nila. Ang dami pa nilang pagkain!" },
-    { speaker: "Tom", text: "Nakaupo lang tayo sa tabi ng dagat, kumain at nagkwentuhan. Parang parte ka na ng pamilya." },
-    { speaker: "Micah", text: "Ramdam ko rin, babe. Ang saya." },
-  ],
   "mindoro-zion-memory": [
     { speaker: "Tom", text: "Mt. Zion next, babe. Motor lang tayo, walang hiking." },
     { speaker: "Micah", text: "Ayoko nga mag-hike! Ang ganda ng view sa taas." },
@@ -1483,11 +1477,16 @@ export default function GameCanvas() {
                   if (last) {
                     game.setMonthOneProgress(MONTH_ONE_STEP.final, "lead");
                   }
+                  const nextScene =
+                    !last && nextStop?.scene !== sceneNow
+                      ? nextStop.scene
+                      : null;
                   game.startDialogue({
                     speaker: "Tom",
                     lines: MONTH_ONE_TOUR_LINES[stop?.memoryId] || [
                       { speaker: "Tom", text: "I remember this, babe." },
                     ],
+                    ...(nextScene ? { after: `enter:${nextScene}` } : {}),
                   });
                 }
               }

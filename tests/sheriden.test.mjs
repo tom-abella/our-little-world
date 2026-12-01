@@ -329,7 +329,6 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
     MINDORO_TOUR.map((stop) => stop.memoryId),
     [
       "mindoro-beach-memory",
-      "mindoro-beach-family-memory",
       "mindoro-zion-memory",
       "mindoro-zion-view-memory",
       "mindoro-train-memory",

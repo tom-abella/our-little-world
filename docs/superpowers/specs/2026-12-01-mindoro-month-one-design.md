@@ -15,11 +15,10 @@ visited one by one before the finale.
 … → Sheriden roof → Tom leads to the Mindoro bus
 → Ferry terminal
 → Aroma Beach: friends   (memory 1: meeting the core friends)
-→ Aroma Beach: family    (memory 2: the family reunion by the sea)
-→ Mt. Zion: motorcycle   (memory 3)
-→ Mt. Zion: viewdeck     (memory 4)
-→ Carnival: train        (memory 5)
-→ Carnival: coffee       (memory 6)
+→ Mt. Zion: motorcycle   (memory 2)
+→ Mt. Zion: viewdeck     (memory 3)
+→ Carnival: train        (memory 4)
+→ Carnival: coffee       (memory 5)
 → auto-return to Baguio → "Magkasama for Almost Two Weeks" → Month 1 closing
 ```
 
@@ -27,10 +26,9 @@ visited one by one before the finale.
 
 - **Placement:** second to last. `mem-1-6` stays the finale and still triggers
   the existing closing screen.
-- **Order inside Mindoro:** the friends meeting at Aroma Beach, then the family
-  reunion at the same beach, then Mt. Zion (motorcycle, then viewdeck) →
-  horror train → coffee. Both beach memories sit by the sea and contain no
-  ferry references.
+- **Order inside Mindoro:** the friends meeting at Aroma Beach, then Mt. Zion
+  (motorcycle, then viewdeck) → horror train → coffee. The family-reunion
+  dialogue was dropped from the guided story.
 - **One by one:** only the current stop's memory target is visible. The
   carnival exposes the train memory, then the coffee memory.
 - **Separate tour state:** a `MINDORO_TOUR` array mirrors the existing
@@ -66,6 +64,9 @@ visited one by one before the finale.
 - The Mindoro room memories are dialogue-only for now. Tom walks to each spot,
   the Tom/Micah exchange plays, and the tour advances without opening a memory
   card or showing a memory target. The story still runs through every place.
+- When a dialogue ends, the tour proceeds by itself: same-scene stops make Tom
+  walk ahead, and cross-scene stops change scene at dialogue close (no walking
+  back through the ferry terminal).
 - The finale "Magkasama for Almost Two Weeks" opens a collage of the main Month 1
   photos (the stage-1 memories). Sub-scene photos (Baguio trip interior,
   Mindoro, Sheriden) are not part of the collage.
