@@ -57,77 +57,112 @@ const GATES = [
   { x: 740, label: "CARNIVAL", color: "#c06a4c" },
 ];
 
-export function drawMindoroTerminal(ctx) {
-  const sky = ctx.createLinearGradient(0, 0, 0, 130);
-  sky.addColorStop(0, "#8ec9de");
-  sky.addColorStop(1, "#dceeee");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 960, 130);
-
-  ctx.fillStyle = "#9b4f46";
-  ctx.fillRect(30, 58, 900, 26);
-  ctx.fillStyle = "#c46a58";
-  ctx.fillRect(30, 84, 900, 10);
-  for (let x = 60; x < 930; x += 90) {
-    ctx.fillStyle = "#7c8577";
-    ctx.fillRect(x, 94, 8, 36);
+function drawFerry(ctx) {
+  const sea = ctx.createLinearGradient(0, 64, 0, 204);
+  sea.addColorStop(0, "#3f93b5");
+  sea.addColorStop(1, "#7cc9cf");
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 64, 960, 140);
+  ctx.strokeStyle = "rgba(255,255,255,.4)";
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 9; i++) {
+    const y = 78 + i * 14;
+    for (let x = (i % 2) * 34; x < 960; x += 68) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 24, y);
+      ctx.stroke();
+    }
   }
 
-  ctx.fillStyle = "#e9e1d0";
-  ctx.fillRect(0, 130, 960, 120);
-  ctx.fillStyle = "#d6ccba";
-  ctx.fillRect(0, 226, 960, 24);
+  ctx.fillStyle = "#f4f1e8";
+  ctx.beginPath();
+  ctx.moveTo(270, 126);
+  ctx.lineTo(762, 126);
+  ctx.quadraticCurveTo(800, 128, 782, 158);
+  ctx.lineTo(744, 188);
+  ctx.lineTo(300, 188);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#c65b52";
+  ctx.fillRect(272, 148, 496, 12);
+  ctx.fillStyle = "#8a9aa3";
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    ctx.arc(320 + i * 38, 172, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
-  rounded(ctx, 300, 136, 360, 32, 8, "#37424e");
-  ctx.fillStyle = "#f4ede0";
-  ctx.font = "bold 14px ui-monospace, monospace";
+  rounded(ctx, 350, 82, 370, 50, 10, "#e8e4d8");
+  for (let i = 0; i < 7; i++) {
+    rounded(ctx, 366 + i * 48, 92, 34, 24, 4, "#8fc0d6");
+  }
+  rounded(ctx, 618, 50, 48, 38, 6, "#c65b52");
+  ctx.fillStyle = "#3b4552";
+  ctx.fillRect(616, 46, 52, 10);
+
+  ctx.fillStyle = "#37424e";
+  ctx.font = "bold 15px ui-monospace, monospace";
   ctx.textAlign = "center";
-  ctx.fillText("OCCIDENTAL MINDORO · BUS & FERRY TERMINAL", 480, 158);
+  ctx.fillText("MINDORO FERRY", 650, 176);
+
+  ctx.strokeStyle = "#f8ead2";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(322, 166, 7, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
+export function drawMindoroTerminal(ctx) {
+  const sky = ctx.createLinearGradient(0, 0, 0, 64);
+  sky.addColorStop(0, "#8ec9de");
+  sky.addColorStop(1, "#cfe8ea");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 960, 64);
+
+  drawFerry(ctx);
+
+  ctx.fillStyle = "#7a5a3e";
+  ctx.fillRect(0, 198, 960, 12);
+  for (let x = 24; x < 960; x += 56) {
+    ctx.fillStyle = "#8c6a48";
+    ctx.fillRect(x, 190, 6, 22);
+  }
+
+  ctx.fillStyle = "#b98f63";
+  ctx.fillRect(0, 210, 960, 366);
+  ctx.fillStyle = "rgba(110,76,44,.3)";
+  for (let y = 218; y < 576; y += 26) ctx.fillRect(0, y, 960, 2);
+  for (let x = 0; x < 960; x += 120) ctx.fillRect(x, 210, 2, 366);
 
   for (const gate of GATES) {
-    rounded(ctx, gate.x - 96, 182, 192, 54, 8, "#2c3540");
+    ctx.save();
+    ctx.globalAlpha = 0.3;
     ctx.fillStyle = gate.color;
-    ctx.fillRect(gate.x - 96, 182, 8, 54);
-    ctx.fillRect(gate.x + 88, 182, 8, 54);
+    ctx.fillRect(gate.x - 60, 292, 120, 46);
+    ctx.restore();
+
+    ctx.fillStyle = "#5a4632";
+    ctx.fillRect(gate.x - 70, 292, 6, 18);
+    ctx.fillRect(gate.x + 64, 292, 6, 18);
+
+    rounded(ctx, gate.x - 84, 250, 168, 42, 7, "#2c3540");
+    ctx.fillStyle = gate.color;
+    ctx.fillRect(gate.x - 84, 250, 8, 42);
+    ctx.fillRect(gate.x + 76, 250, 8, 42);
     ctx.fillStyle = "#cbd4dd";
     ctx.font = "bold 9px ui-monospace, monospace";
-    ctx.fillText("GO TO", gate.x, 201);
+    ctx.textAlign = "center";
+    ctx.fillText("GO TO", gate.x, 265);
     ctx.fillStyle = "#f7f1e4";
-    ctx.font = "bold 15px ui-monospace, monospace";
-    ctx.fillText(gate.label, gate.x, 223);
+    ctx.font = "bold 14px ui-monospace, monospace";
+    ctx.fillText(gate.label, gate.x, 284);
   }
 
-  ctx.fillStyle = "#b8b2a4";
-  ctx.fillRect(0, 238, 960, 338);
-  ctx.strokeStyle = "rgba(90,84,74,.18)";
-  ctx.lineWidth = 1;
-  for (let x = 24; x < 960; x += 64) {
-    ctx.beginPath();
-    ctx.moveTo(x + 0.5, 238);
-    ctx.lineTo(x + 0.5, 576);
-    ctx.stroke();
-  }
-  for (let y = 250; y < 576; y += 48) {
-    ctx.beginPath();
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(960, y + 0.5);
-    ctx.stroke();
-  }
-
-  ctx.strokeStyle = "rgba(255,255,255,.5)";
-  ctx.setLineDash([10, 10]);
-  for (const gate of GATES) {
-    ctx.beginPath();
-    ctx.moveTo(gate.x, 238);
-    ctx.lineTo(gate.x, 288);
-    ctx.stroke();
-  }
-  ctx.setLineDash([]);
-  for (const gate of GATES) {
-    ctx.fillStyle = "rgba(255,248,230,.7)";
-    ctx.fillRect(gate.x - 46, 288, 92, 8);
-    ctx.fillRect(gate.x - 40, 296, 80, 4);
-  }
+  ctx.fillStyle = "#f8ead2";
+  ctx.font = "bold 11px ui-monospace, monospace";
+  ctx.textAlign = "left";
+  ctx.fillText("OCCIDENTAL MINDORO FERRY TERMINAL", 40, 360);
 }
 
 export function drawMindoroZion(ctx, map) {

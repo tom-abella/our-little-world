@@ -263,20 +263,20 @@ const ROOMS = {
   },
   "mindoro-terminal": {
     type: "mindoro-terminal",
-    title: "Occidental Mindoro: Terminal",
+    title: "Occidental Mindoro: Ferry Terminal",
     spawn: { x: 480, y: 470 },
     exit: { x: 480, y: 534 },
     exitLabel: "Back to Month 1",
     returnScene: 1,
     memories: [],
     doors: [
-      { x: 220, y: 285, promptY: 240, label: "Go to Mt. Zion", scene: "mindoro-zion", radius: 72 },
-      { x: 480, y: 285, promptY: 240, label: "Go to Aroma Beach", scene: "aroma-beach", radius: 72 },
-      { x: 740, y: 285, promptY: 240, label: "Go to Carnival", scene: "mindoro-carnival", radius: 72 },
+      { x: 220, y: 305, promptY: 250, label: "Go to Mt. Zion", scene: "mindoro-zion", radius: 72 },
+      { x: 480, y: 305, promptY: 250, label: "Go to Aroma Beach", scene: "aroma-beach", radius: 72 },
+      { x: 740, y: 305, promptY: 250, label: "Go to Carnival", scene: "mindoro-carnival", radius: 72 },
     ],
     solids: [
       ...border(),
-      { x: 24, y: 24, w: 912, h: 214 },
+      { x: 24, y: 24, w: 912, h: 190 },
     ],
   },
   "mindoro-zion": {
