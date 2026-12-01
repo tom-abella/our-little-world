@@ -102,6 +102,14 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
 test("Baguio trip scene memories are reachable", () => {
   const room = mapForScene("baguio-trip");
   assert.equal(room.returnScene, 1);
+  assert.ok(
+    mapForScene(1).props.some((prop) => prop.type === "mountain"),
+    "Month 1 has the Baguio mountain backdrop",
+  );
+  assert.ok(
+    room.props.some((prop) => prop.type === "mountain"),
+    "the Baguio scene shares Month 1's mountain backdrop",
+  );
   assert.deepEqual(
     room.memories.map((memory) => memoryTarget(memory, room).landmark?.type).sort(),
     ["camp-gate", "cinema", "night-market", "samgyupsal"],

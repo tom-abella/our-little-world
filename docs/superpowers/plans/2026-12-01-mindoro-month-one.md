@@ -688,3 +688,9 @@ path waypoint is reachable and each path ends at the stop's waiting spot.
   memory, with its own Tom walk and tour stop, so the segment now has five
   memories. The viewdeck copy and its photo path are easy to edit.
 - Tests cover the new order and the viewdeck memory's reachability.
+
+
+## Follow-up: Baguio scene background
+
+The Baguio day-trip scene now uses Month 1's mountain backdrop prop, and its
+background music is the Month 1 track, so the detour feels like the same place.

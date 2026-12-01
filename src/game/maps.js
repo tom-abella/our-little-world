@@ -277,6 +277,7 @@ const ROOMS = {
     returnScene: 1,
     memories: [BAGUIO_CINEMA_MEMORY, BAGUIO_MARKET_MEMORY, BAGUIO_SAMGYUPSAL_MEMORY, BAGUIO_CAMP_MEMORY],
     props: [
+      { type: "mountain", x: 24, y: 24, w: 912, h: 150 },
       { type: "cinema", x: 60, y: 40, w: 220, h: 130, label: "SM BAGUIO" },
       { type: "samgyupsal", x: 700, y: 40, w: 200, h: 110 },
       { type: "night-market", x: 60, y: 380, w: 230, h: 140 },

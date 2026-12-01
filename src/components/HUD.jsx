@@ -136,6 +136,7 @@ export default function HUD() {
   useEffect(() => {
     setMusicTrack(
       scene === 1 ||
+        scene === "baguio-trip" ||
         scene === "sheriden-lobby" ||
         scene === "sheriden-roof" ||
         (MINDORO_SCENES.includes(scene) && monthOnePhase !== "done")
