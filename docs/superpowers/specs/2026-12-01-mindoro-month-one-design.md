@@ -4,7 +4,7 @@
 
 ## Intent
 
-The four Occidental Mindoro memories already exist as a free-roam side area
+The Occidental Mindoro memories already exist as a free-roam side area
 (`src/data/mindoro.js`, the ferry terminal and its three rooms). Fold them into
 the guided Month 1 story as a single segment, second to last, so each memory is
 visited one by one before the finale.
@@ -14,10 +14,11 @@ visited one by one before the finale.
 ```
 … → Sheriden roof → Tom leads to the Mindoro bus
 → Ferry terminal
-→ Aroma Beach       (memory 1)
-→ Mt. Zion          (memory 2)
-→ Carnival: train   (memory 3)
-→ Carnival: coffee  (memory 4)
+→ Aroma Beach            (memory 1: meeting the friends)
+→ Mt. Zion: motorcycle   (memory 2)
+→ Mt. Zion: viewdeck     (memory 3)
+→ Carnival: train        (memory 4)
+→ Carnival: coffee       (memory 5)
 → auto-return to Baguio → "Magkasama for Almost Two Weeks" → Month 1 closing
 ```
 
@@ -25,8 +26,9 @@ visited one by one before the finale.
 
 - **Placement:** second to last. `mem-1-6` stays the finale and still triggers
   the existing closing screen.
-- **Order inside Mindoro:** beach → Mt. Zion → horror train → coffee, matching
-  the existing terminal dialogue where Micah asks for Aroma Beach first.
+- **Order inside Mindoro:** beach → Mt. Zion (motorcycle, then viewdeck) →
+  horror train → coffee. The beach memory is about meeting the friends on the
+  coast, with no family-reunion or ferry references.
 - **One by one:** only the current stop's memory target is visible. The
   carnival exposes the train memory, then the coffee memory.
 - **Separate tour state:** a `MINDORO_TOUR` array mirrors the existing

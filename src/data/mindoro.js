@@ -5,7 +5,7 @@ export const MINDORO_BEACH_MEMORY = {
   date: "November 2026",
   location: "Occidental Mindoro · Aroma Beach",
   caption:
-    "Sa family reunion namin sa Aroma Beach, first time mong na-meet yung relatives ko — at yung mga kaibigan ko, na pumunta rin sa beach para makilala ka. Grabe yung pag-welcome nila sayo. Tapos sa ship pauwi, sabay nating naabutan yung rainbow habang papalubog yung araw.",
+    "First time mong na-meet yung mga kaibigan ko, dito sa Aroma Beach. Ang dami nilang tanong sayo — paano tayo nagkakilala, paano mo ako pinapasaya, at kung ano ang plano natin. Tapos tumambay lang tayo sa tabi ng dagat, nakaupo sa bato, habang nagkukwentuhan at tumatawa. Ramdam ko na tinatanggap ka na nila.",
   imageUrl: "/images/month1-mindoro.jpg",
   landmark: "beach-friends",
   x: 480,
@@ -23,6 +23,18 @@ export const MINDORO_ZION_MEMORY = {
   landmark: "mindoro-bike",
   x: 620,
   y: 340,
+};
+
+export const MINDORO_ZION_VIEW_MEMORY = {
+  id: "mindoro-zion-view-memory",
+  title: "Mt. Zion Viewdeck",
+  date: "November 2026",
+  location: "Occidental Mindoro · Mt. Zion Viewdeck",
+  caption:
+    "Sa taas ng Mt. Zion, tumambay muna tayo sa viewdeck. Ang lamig ng hangin at ang ganda ng tanawin — yung buong bayan, dagat, at bundok. Kumuha tayo ng pictures at nagkwentuhan lang habang nakatayo doon, ayaw pa nating umuwi agad.",
+  imageUrl: "/images/month1-mindoro-zion-view.jpg",
+  x: 260,
+  y: 400,
 };
 
 export const MINDORO_TRAIN_MEMORY = {

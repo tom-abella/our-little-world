@@ -1,7 +1,13 @@
 import { STAGES } from "@/data/stages";
 import { SHERIDEN_MEMORIES } from "@/data/sheriden";
 import { HUB_COFFEE_MEMORY } from "@/data/hub";
-import { MINDORO_BEACH_MEMORY, MINDORO_ZION_MEMORY, MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY } from "@/data/mindoro";
+import {
+  MINDORO_BEACH_MEMORY,
+  MINDORO_ZION_MEMORY,
+  MINDORO_ZION_VIEW_MEMORY,
+  MINDORO_TRAIN_MEMORY,
+  MINDORO_KAPE_MEMORY,
+} from "@/data/mindoro";
 import { BAGUIO_CINEMA_MEMORY, BAGUIO_MARKET_MEMORY, BAGUIO_SAMGYUPSAL_MEMORY, BAGUIO_CAMP_MEMORY } from "@/data/baguio";
 
 export const WORLD_W = 960;
@@ -310,7 +316,7 @@ const ROOMS = {
     exit: { x: 480, y: 534 },
     exitLabel: "Back to the Terminal",
     returnScene: "mindoro-terminal",
-    memories: [MINDORO_ZION_MEMORY],
+    memories: [MINDORO_ZION_MEMORY, MINDORO_ZION_VIEW_MEMORY],
     props: [
       { type: "mindoro-bike", x: 560, y: 372, w: 120, h: 58 },
     ],

@@ -308,14 +308,21 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Tom", text: "Oo nga. Bitin pa rin ako hahaha. More days together pa, babe." },
   ],
   "mindoro-beach-memory": [
-    { speaker: "Tom", text: "Aroma Beach, babe. Dito ka first na nakasama sa family reunion namin." },
-    { speaker: "Micah", text: "Sobrang warm ng welcome nila, pati mga kaibigan mo pumunta." },
-    { speaker: "Tom", text: "Tapos sa ferry pauwi, sabay pa nating naabutan yung rainbow habang papalubog yung araw." },
+    { speaker: "Tom", text: "Aroma Beach, babe. Dito mo first na na-meet yung mga kaibigan ko." },
+    { speaker: "Micah", text: "Grabe, ang dami nilang tanong! Paano daw tayo nagkakilala?" },
+    { speaker: "Tom", text: "Curious sila sa atin. Tapos tumambay lang tayo sa tabi ng dagat, nakaupo sa bato, puro kwentuhan at tawa." },
+    { speaker: "Micah", text: "Ang saya lang. Ramdam ko na tinatanggap na nila ako." },
   ],
   "mindoro-zion-memory": [
     { speaker: "Tom", text: "Mt. Zion next, babe. Motor lang tayo, walang hiking." },
     { speaker: "Micah", text: "Ayoko nga mag-hike! Ang ganda ng view sa taas." },
     { speaker: "Tom", text: "Oo, pero yung tawa mo pa rin yung paborito kong tanawin." },
+  ],
+  "mindoro-zion-view-memory": [
+    { speaker: "Tom", text: "Dito naman sa viewdeck, babe. Ang lamig ng hangin pero ang ganda ng tanawin." },
+    { speaker: "Micah", text: "Kita mo yung buong bayan? Parang ang liit lang ng lahat mula dito." },
+    { speaker: "Tom", text: "Kaya nga. Pero ikaw pa rin yung paborito kong view." },
+    { speaker: "Micah", text: "Ang cheesy mo talaga hahaha." },
   ],
   "mindoro-train-memory": [
     { speaker: "Tom", text: "Horror train naman kasama sina Claire at Chase." },
@@ -356,13 +363,13 @@ const SHERIDEN_ENTRY_LINES = {
 };
 const DOOR_LINES = {
   "mindoro-terminal": [
-    { speaker: "Tom", text: "Babe, eto na yung terminal namin papunta sa mga lugar na pinuntahan natin sa Mindoro. Saan tayo uuna?" },
-    { speaker: "Micah", text: "Pwede sa Aroma Beach muna? Gusto ko makilala yung mga kaibigan mo." },
-    { speaker: "Tom", text: "Sure! Tapos Mt. Zion at carnival pagkatapos." },
+    { speaker: "Tom", text: "Babe, eto na yung terminal papunta sa mga lugar na pinuntahan natin sa Mindoro. Sunod-sunod natin silang balikan." },
+    { speaker: "Micah", text: "Sige, lead the way, guide." },
+    { speaker: "Tom", text: "Aroma Beach muna." },
   ],
   "aroma-beach": [
-    { speaker: "Tom", text: "Aroma Beach. Dito mo na-meet yung relatives ko at yung mga kaibigan ko." },
-    { speaker: "Micah", text: "Ang bait nila lahat. At ang ganda ng beach!" },
+    { speaker: "Tom", text: "Aroma Beach. Dito mo na-meet yung mga kaibigan ko." },
+    { speaker: "Micah", text: "Grabe, ang dami nilang tanong tungkol sa atin. Ang ganda pa ng beach!" },
   ],
   "mindoro-zion": [
     { speaker: "Tom", text: "Mt. Zion next. Sakay ka sa likod, motor lang tayo papunta sa taas." },

@@ -677,3 +677,14 @@ room entrance, walks to the memory (`lead`), and only then exposes it (`at`).
 The terminal shows just the door for the current place, with Tom waiting by it.
 The same-room train -> coffee step also uses a lead walk. Tests assert every
 path waypoint is reachable and each path ends at the stop's waiting spot.
+
+
+## Follow-up: Aroma Beach rewrite and second Mt. Zion memory
+
+- Aroma Beach now covers the first meeting with the friends: they ask about the
+  couple, then everyone sits by the sea on the rocks. Removed the family
+  reunion, relatives, ferry, and rainbow lines from the caption and dialogue.
+- Added `mindoro-zion-view-memory` ("Mt. Zion Viewdeck") after the motorcycle
+  memory, with its own Tom walk and tour stop, so the segment now has five
+  memories. The viewdeck copy and its photo path are easy to edit.
+- Tests cover the new order and the viewdeck memory's reachability.

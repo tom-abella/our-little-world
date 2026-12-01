@@ -80,6 +80,12 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
     assert.ok(canReach(room, room.exit, 58), `${scene} exit is reachable`);
   }
 
+  const zion = mapForScene("mindoro-zion");
+  assert.equal(zion.memories.length, 2);
+  const zionView = memoryTarget(zion.memories[1], zion);
+  assert.equal(zionView.memory.id, "mindoro-zion-view-memory");
+  assert.ok(canReach(zion, zionView, zionView.radius), "Mt. Zion view memory is reachable");
+
   const carnival = mapForScene("mindoro-carnival");
   assert.equal(carnival.returnScene, "mindoro-terminal");
   assert.deepEqual(
@@ -305,6 +311,7 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
     [
       "mindoro-beach-memory",
       "mindoro-zion-memory",
+      "mindoro-zion-view-memory",
       "mindoro-train-memory",
       "mindoro-kape-memory",
     ],
