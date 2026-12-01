@@ -2,6 +2,7 @@ import { STAGES } from "@/data/stages";
 import { SHERIDEN_MEMORIES } from "@/data/sheriden";
 import { HUB_COFFEE_MEMORY } from "@/data/hub";
 import { MINDORO_BEACH_MEMORY, MINDORO_ZION_MEMORY, MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY } from "@/data/mindoro";
+import { BAGUIO_CINEMA_MEMORY, BAGUIO_MARKET_MEMORY, BAGUIO_SAMGYUPSAL_MEMORY, BAGUIO_CAMP_MEMORY } from "@/data/baguio";
 
 export const WORLD_W = 960;
 export const WORLD_H = 576;
@@ -259,6 +260,28 @@ const ROOMS = {
       { x: 627, y: 270, w: 26, h: 20 },
       { x: 627, y: 350, w: 26, h: 20 },
       ...[{ x: 250, y: 145 }, { x: 780, y: 145 }, { x: 170, y: 410 }, { x: 790, y: 410 }].map(({ x, y }) => ({ x: x - 14, y: y - 10, w: 28, h: 24 })),
+    ],
+  },
+  "baguio-trip": {
+    type: "greenfield",
+    title: "Baguio: Our First Trip",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to Month 1",
+    returnScene: 1,
+    memories: [BAGUIO_CINEMA_MEMORY, BAGUIO_MARKET_MEMORY, BAGUIO_SAMGYUPSAL_MEMORY, BAGUIO_CAMP_MEMORY],
+    props: [
+      { type: "cinema", x: 60, y: 40, w: 220, h: 130, label: "SM BAGUIO" },
+      { type: "samgyupsal", x: 700, y: 40, w: 200, h: 110 },
+      { type: "night-market", x: 60, y: 380, w: 230, h: 140 },
+      { type: "camp-gate", x: 700, y: 380, w: 220, h: 120, label: "CAMP JOHN HAY" },
+    ],
+    solids: [
+      ...border(),
+      { x: 60, y: 40, w: 220, h: 130 },
+      { x: 700, y: 40, w: 200, h: 110 },
+      { x: 60, y: 380, w: 230, h: 140 },
+      { x: 700, y: 380, w: 220, h: 120 },
     ],
   },
   "mindoro-terminal": {

@@ -7,11 +7,13 @@ const stages = asModule(await readFile(new URL("../src/data/stages.js", import.m
 const memories = asModule(await readFile(new URL("../src/data/sheriden.js", import.meta.url), "utf8"));
 const hubMemories = asModule(await readFile(new URL("../src/data/hub.js", import.meta.url), "utf8"));
 const mindoroMemories = asModule(await readFile(new URL("../src/data/mindoro.js", import.meta.url), "utf8"));
+const baguioMemories = asModule(await readFile(new URL("../src/data/baguio.js", import.meta.url), "utf8"));
 const source = (await readFile(new URL("../src/game/maps.js", import.meta.url), "utf8"))
   .replace('"@/data/stages"', JSON.stringify(stages))
   .replace('"@/data/sheriden"', JSON.stringify(memories))
   .replace('"@/data/hub"', JSON.stringify(hubMemories))
-  .replace('"@/data/mindoro"', JSON.stringify(mindoroMemories));
+  .replace('"@/data/mindoro"', JSON.stringify(mindoroMemories))
+  .replace('"@/data/baguio"', JSON.stringify(baguioMemories));
 const { mapForScene } = await import(asModule(source));
 const { STAGES } = await import(stages);
 const targets = asModule(await readFile(new URL("../src/game/memoryTargets.js", import.meta.url), "utf8"));
@@ -91,10 +93,25 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
   assert.ok(canReach(carnival, carnival.exit, 58), "carnival exit is reachable");
 });
 
+test("Baguio trip scene memories are reachable", () => {
+  const room = mapForScene("baguio-trip");
+  assert.equal(room.returnScene, 1);
+  assert.deepEqual(
+    room.memories.map((memory) => memoryTarget(memory, room).landmark?.type).sort(),
+    ["camp-gate", "cinema", "night-market", "samgyupsal"],
+  );
+  for (const memory of room.memories) {
+    const target = memoryTarget(memory, room);
+    assert.ok(canReach(room, target, target.radius), `${memory.id} is reachable`);
+  }
+  assert.ok(canReach(room, room.exit, 58), "Baguio scene exit is reachable");
+});
+
 test("every room map has props and solids arrays", () => {
   for (const scene of [
     "sheriden-lobby",
     "sheriden-roof",
+    "baguio-trip",
     "mindoro-terminal",
     "mindoro-zion",
     "aroma-beach",

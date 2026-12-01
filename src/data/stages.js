@@ -135,6 +135,7 @@ export const STAGES = [
           "First travel at vacation natin together. Ang saya lang na kasama kita sa Baguio—sa mahabang biyahe, malamig na hangin, at mga lakad natin. Kahit saan pa tayo mapunta, basta kasama kita babe, masaya na ako.",
         imageUrl: "/images/month1-photo1.jpg",
         landmark: "sign",
+        scene: "baguio-trip",
         x: 230,
         y: 300,
       },

@@ -253,9 +253,9 @@ const MONTH_ONE_PATHS = [
 ];
 const MONTH_ONE_TOUR_LINES = {
   "mem-1-1": [
-    { speaker: "Tom", text: "First Baguio trip natin together, babe." },
-    { speaker: "Micah", text: "Ang dami nating nilakad hahaha." },
-    { speaker: "Tom", text: "Kahit mapagod, basta ikaw kasama ko. Pero pahinga rin tayo minsan hahaha." },
+    { speaker: "Tom", text: "First Baguio trip natin together, babe. Hinintay natin yung check-in kaya nanood muna tayo ng sine sa SM Baguio." },
+    { speaker: "Micah", text: "Tapos night market, samgyupsal, at Camp John Hay!" },
+    { speaker: "Tom", text: "Tara, balikan natin yung araw na yun." },
   ],
   "mem-1-3": [
     { speaker: "Tom", text: "Ito naman yung first photobooth natin, babe." },
@@ -664,11 +664,21 @@ function interactWith(target, st, g) {
           lines: MONTH_ONE_TOUR_LINES[target.memory.id] || [
             { speaker: "Tom", text: "I remember this, babe." },
           ],
-          afterMemory: target.memory,
+          ...(target.memory.scene
+            ? { after: `enter:${target.memory.scene}` }
+            : { afterMemory: target.memory }),
         });
       } else {
         st.openMemory(target.memory);
       }
+    } else if (target.memory.scene) {
+      st.startDialogue({
+        speaker: "Tom",
+        lines: MONTH_ONE_TOUR_LINES[target.memory.id] || [
+          { speaker: "Tom", text: "I remember this, babe." },
+        ],
+        after: `enter:${target.memory.scene}`,
+      });
     } else {
       st.openMemory(target.memory);
     }

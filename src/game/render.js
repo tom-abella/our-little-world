@@ -774,7 +774,7 @@ function drawGreenfieldProps(ctx, p) {
       ctx.arc(bx, p.y + p.h - 52, 3, 0, Math.PI * 2);
       ctx.fill();
     }
-    label(ctx, "CINEMA", p.x + p.w / 2, p.y + p.h - 35, "#6b3f58", 16);
+    label(ctx, p.label || "CINEMA", p.x + p.w / 2, p.y + p.h - 35, "#6b3f58", 16);
   } else if (p.type === "apartment") {
     ctx.fillStyle = "rgba(0,0,0,0.15)";
     ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
@@ -1104,6 +1104,78 @@ function drawGreenfieldProps(ctx, p) {
     roundRect(ctx, p.x + 14, p.y + p.h - 54, p.w - 28, 22, 4);
     ctx.fill();
     label(ctx, "FACETIME", p.x + p.w / 2, p.y + p.h - 43, "#e7f7ff", 11);
+  } else if (p.type === "night-market") {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
+    const stallW = (p.w - 24) / 3;
+    for (let i = 0; i < 3; i++) {
+      const sx = p.x + 6 + i * (stallW + 6);
+      ctx.fillStyle = "#3a2b33";
+      ctx.fillRect(sx, p.y + 56, stallW, p.h - 56);
+      ctx.fillStyle = i % 2 ? "#f2c15c" : "#8bb9a4";
+      ctx.beginPath();
+      ctx.arc(sx + stallW / 2, p.y + 74, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#8a5a45";
+      ctx.fillRect(sx + 4, p.y + p.h - 34, stallW - 8, 24);
+      for (let s = 0; s < 3; s++) {
+        ctx.fillStyle = (s + i) % 2 ? "#f2e3c4" : "#c8554b";
+        ctx.fillRect(sx + s * (stallW / 3), p.y + 40, stallW / 3 + 1, 18);
+      }
+      for (let b = 0; b < 2; b++) {
+        ctx.fillStyle = "#ffe9a8";
+        ctx.beginPath();
+        ctx.arc(sx + 8 + b * (stallW - 16), p.y + 62, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.strokeStyle = "rgba(255,233,168,.55)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y + 34);
+    ctx.quadraticCurveTo(p.x + p.w / 2, p.y + 46, p.x + p.w, p.y + 34);
+    ctx.stroke();
+    for (let i = 1; i < 6; i++) {
+      ctx.fillStyle = i % 2 ? "#ffe9a8" : "#ff9d8a";
+      ctx.beginPath();
+      ctx.arc(p.x + (i * p.w) / 6, p.y + 37 + (i % 3) * 2, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#2c3440";
+    roundRect(ctx, p.x + p.w / 2 - 76, p.y, 152, 26, 5);
+    ctx.fill();
+    label(ctx, "NIGHT MARKET", p.x + p.w / 2, p.y + 13, "#ffe9d2", 11);
+  } else if (p.type === "camp-gate") {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.fillRect(p.x + 6, p.y + 10, p.w, p.h - 8);
+    for (const px of [p.x + 34, p.x + p.w - 34]) {
+      const py = p.y + 74;
+      ctx.fillStyle = "#5a4030";
+      ctx.fillRect(px - 3, py + 10, 6, 16);
+      for (let i = 0; i < 3; i++) {
+        const top = py - 16 + i * 11;
+        const half = 12 + i * 6;
+        ctx.fillStyle = i % 2 ? "#2f5a3d" : "#376a48";
+        ctx.beginPath();
+        ctx.moveTo(px, top);
+        ctx.lineTo(px - half, top + 22);
+        ctx.lineTo(px + half, top + 22);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = "#3f4a3c";
+    ctx.fillRect(p.x + 30, p.y + 50, p.w - 60, p.h - 50);
+    ctx.fillStyle = "#5a4030";
+    ctx.fillRect(p.x + 18, p.y + 30, 12, p.h - 30);
+    ctx.fillRect(p.x + p.w - 30, p.y + 30, 12, p.h - 30);
+    ctx.fillStyle = "#2f6b4f";
+    roundRect(ctx, p.x + 8, p.y + 6, p.w - 16, 40, 8);
+    ctx.fill();
+    ctx.strokeStyle = "#eaf4e6";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(p.x + 14, p.y + 12, p.w - 28, 28);
+    label(ctx, p.label || "CAMP JOHN HAY", p.x + p.w / 2, p.y + 26, "#f2fbf0", 13);
   } else if (p.type === "bench") {
     drawBench(ctx, p);
   } else if (p.type === "tree") {
