@@ -194,6 +194,7 @@ export const useGame = create((set, get) => ({
       });
     if (d.after === "enterSheridenLobby") set({ scene: "sheriden-lobby" });
     if (d.after === "enterSheridenRoof") set({ scene: "sheriden-roof" });
+    if (d.after?.startsWith("enter:")) set({ scene: d.after.slice(6) });
     if (d.afterMemory) set({ modal: d.afterMemory });
   },
 

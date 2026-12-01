@@ -1,6 +1,7 @@
 import { STAGES } from "@/data/stages";
 import { SHERIDEN_MEMORIES } from "@/data/sheriden";
 import { HUB_COFFEE_MEMORY } from "@/data/hub";
+import { MINDORO_MEMORY, MINDORO_CARNIVAL_MEMORY } from "@/data/mindoro";
 
 export const WORLD_W = 960;
 export const WORLD_H = 576;
@@ -161,9 +162,13 @@ const baguio = {
   exit: { x: 640, y: 534 },
   bike: { x: 330, y: 480, dir: "right" },
   sheridenEntrance: { x: 1165, y: 474 },
+  doors: [
+    { x: 340, y: 295, promptY: 235, label: "Go to Mindoro", scene: "mindoro-roof", radius: 72 },
+  ],
   props: [
     { type: "mountain", x: 24, y: 24, w: 1232, h: 150 },
     { type: "sign", x: 140, y: 180, w: 150, h: 66, label: "BAGUIO" },
+    { type: "bus", x: 250, y: 250, w: 180, h: 90, label: "MINDORO" },
     { type: "pine", x: 80, y: 330, w: 36, h: 26 },
     { type: "pine", x: 380, y: 250, w: 36, h: 26 },
     { type: "house", x: 90, y: 390, w: 170, h: 115, label: "TOM'S HOUSE", sublabel: "CALOOCAN CITY" },
@@ -179,6 +184,7 @@ const baguio = {
     ...border(1280),
     { x: 64, y: 322, w: 36, h: 26 },
     { x: 364, y: 242, w: 36, h: 26 },
+    { x: 250, y: 250, w: 180, h: 90 },
     { x: 90, y: 390, w: 170, h: 115 },
     { x: 500, y: 40, w: 210, h: 130 },
     { x: 450, y: 340, w: 110, h: 120 },
@@ -199,7 +205,7 @@ export const LOBBY_GROUPS = [
   { x: 730, y: 350 },
 ];
 
-const SHERIDEN_ROOMS = {
+const ROOMS = {
   "sheriden-lobby": {
     type: "sheriden-lobby",
     title: "Sheriden Towers: Lobby",
@@ -257,11 +263,51 @@ const SHERIDEN_ROOMS = {
       ...[{ x: 250, y: 145 }, { x: 780, y: 145 }, { x: 170, y: 410 }, { x: 790, y: 410 }].map(({ x, y }) => ({ x: x - 14, y: y - 10, w: 28, h: 24 })),
     ],
   },
+  "mindoro-roof": {
+    type: "mindoro-roof",
+    title: "Occidental Mindoro: Roof Deck",
+    spawn: { x: 480, y: 440 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to Month 1",
+    returnScene: 1,
+    memories: [MINDORO_MEMORY],
+    doors: [
+      { x: 810, y: 420, label: "Go to the Carnival", scene: "mindoro-carnival" },
+    ],
+    props: [
+      { type: "mindoro-bike", x: 560, y: 372, w: 120, h: 58 },
+      { type: "mindoro-stairs", x: 760, y: 380, w: 100, h: 80 },
+    ],
+    solids: [
+      ...border(),
+      { x: 24, y: 326, w: 912, h: 8 },
+      { x: 560, y: 372, w: 120, h: 58 },
+    ],
+  },
+  "mindoro-carnival": {
+    type: "mindoro-carnival",
+    title: "Occidental Mindoro: Carnival",
+    spawn: { x: 480, y: 470 },
+    exit: { x: 480, y: 534 },
+    exitLabel: "Back to the Roof Deck",
+    returnScene: "mindoro-roof",
+    memories: [MINDORO_CARNIVAL_MEMORY],
+    props: [
+      { type: "carnival-stall", x: 80, y: 240, w: 160, h: 110, label: "GAMES" },
+      { type: "carnival-stall", x: 80, y: 390, w: 160, h: 110, label: "SNACKS" },
+      { type: "carnival-crowd", x: 360, y: 300, w: 260, h: 100 },
+    ],
+    solids: [
+      ...border(),
+      { x: 80, y: 240, w: 160, h: 110 },
+      { x: 80, y: 390, w: 160, h: 110 },
+    ],
+  },
 };
 
 export function mapForScene(scene) {
   if (scene === "hub") return HUB;
-  if (SHERIDEN_ROOMS[scene]) return SHERIDEN_ROOMS[scene];
+  if (ROOMS[scene]) return ROOMS[scene];
   const stage = getStage(scene);
   return stage ? STAGE_MAPS[stage.theme] : HUB;
 }

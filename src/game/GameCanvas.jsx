@@ -319,6 +319,21 @@ const SHERIDEN_ENTRY_LINES = {
     { speaker: "Micah", text: "Tara, babe." },
   ],
 };
+const DOOR_LINES = {
+  "mindoro-roof": [
+    { speaker: "Tom", text: "Babe, remember yung Occidental Mindoro? Yung family reunion namin sa beach." },
+    { speaker: "Micah", text: "Syempre! First time kong ma-meet yung relatives mo, pati yung mga kaibigan mo na dumaan sa beach. Kinabahan ako pero sobrang warm nila." },
+    { speaker: "Tom", text: "Tapos nag-motor tayo papunta sa mountain, walang hiking ha. Ikaw pa ang umangkas sa likod ko." },
+    { speaker: "Micah", text: "At yung ship pauwi… sabay nating nakita yung rainbow habang papalubog yung araw." },
+    { speaker: "Tom", text: "Tara sa roof deck, balikan natin yung view." },
+  ],
+  "mindoro-carnival": [
+    { speaker: "Tom", text: "Babe, may carnival dito sa bayan. Tara, isama natin si Kuya at yung pamilya niya." },
+    { speaker: "Micah", text: "Yung wife niya at yung dalawang anak nila? Sige, gusto ko silang makasama." },
+    { speaker: "Tom", text: "Oo! Isang boy at isang girl yung pamangkin ko, magugustuhan ka agad nila." },
+    { speaker: "Tom", text: "Let's go, babe. Sa carnival tayo." },
+  ],
+};
 
 function shopReady(shop, tourStage) {
   if (tourStage === "done") return true;
@@ -452,6 +467,20 @@ function getTargets(map, scene, st, g) {
     });
   }
 
+  if (map.doors && !monthOneTour) {
+    for (const door of map.doors) {
+      list.push({
+        kind: "door",
+        x: door.x,
+        y: door.y,
+        promptY: door.promptY ?? door.y - 55,
+        label: door.label,
+        radius: door.radius ?? 65,
+        scene: door.scene,
+      });
+    }
+  }
+
   if (map.bike) {
     const parked = g.bike || map.bike;
     list.push({
@@ -572,6 +601,12 @@ function interactWith(target, st, g) {
     } else {
       st.setChoosingSheriden(true);
     }
+  } else if (target.kind === "door") {
+    st.startDialogue({
+      speaker: "Tom",
+      lines: DOOR_LINES[target.scene] || [],
+      after: `enter:${target.scene}`,
+    });
   } else if (target.kind === "bike") {
     g.riding = !g.riding;
     if (!g.riding) {
@@ -1219,6 +1254,13 @@ export default function GameCanvas() {
         g.near?.kind !== "sheriden"
       ) {
         drawBubble(ctx, map.sheridenEntrance.x, map.sheridenEntrance.y, now);
+      }
+      if (map.doors && !monthOneTourActive) {
+        for (const door of map.doors) {
+          if (g.near?.kind !== "door" || g.near.scene !== door.scene) {
+            drawBubble(ctx, door.x, door.y, now);
+          }
+        }
       }
       const stage = sceneNow === "hub" ? null : STAGES.find((s) => s.id === sceneNow);
       const prologueTourActive =

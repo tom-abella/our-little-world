@@ -6,10 +6,12 @@ const asModule = (source) => `data:text/javascript;base64,${Buffer.from(source).
 const stages = asModule(await readFile(new URL("../src/data/stages.js", import.meta.url), "utf8"));
 const memories = asModule(await readFile(new URL("../src/data/sheriden.js", import.meta.url), "utf8"));
 const hubMemories = asModule(await readFile(new URL("../src/data/hub.js", import.meta.url), "utf8"));
+const mindoroMemories = asModule(await readFile(new URL("../src/data/mindoro.js", import.meta.url), "utf8"));
 const source = (await readFile(new URL("../src/game/maps.js", import.meta.url), "utf8"))
   .replace('"@/data/stages"', JSON.stringify(stages))
   .replace('"@/data/sheriden"', JSON.stringify(memories))
-  .replace('"@/data/hub"', JSON.stringify(hubMemories));
+  .replace('"@/data/hub"', JSON.stringify(hubMemories))
+  .replace('"@/data/mindoro"', JSON.stringify(mindoroMemories));
 const { mapForScene } = await import(asModule(source));
 const { STAGES } = await import(stages);
 const targets = asModule(await readFile(new URL("../src/game/memoryTargets.js", import.meta.url), "utf8"));
@@ -46,6 +48,28 @@ test("Sheriden entrance and both rooms have reachable memories and exits", () =>
     assert.ok(canReach(room, room.exit, 58), `${name} exit is reachable`);
     assert.match(room.memories[0].imageUrl, /^\/images\/sheriden-.+\.jpg$/);
   }
+});
+
+test("Occidental Mindoro scenes and doors are reachable from Month 1", () => {
+  const monthOne = mapForScene(1);
+  assert.equal(monthOne.doors?.[0]?.scene, "mindoro-roof");
+  assert.ok(canReach(monthOne, { x: monthOne.doors[0].x, y: monthOne.doors[0].y }, 72));
+  const room = mapForScene("mindoro-roof");
+  assert.equal(room.returnScene, 1);
+  assert.equal(room.memories.length, 1);
+  const target = memoryTarget(room.memories[0], room);
+  assert.equal(target.landmark?.type, "mindoro-bike");
+  assert.ok(canReach(room, target, target.radius), "Mindoro memory is reachable");
+  assert.ok(canReach(room, room.exit, 58), "Mindoro exit is reachable");
+  assert.ok(room.props.some((prop) => prop.type === "mindoro-bike"));
+  assert.ok(canReach(room, room.doors[0], 65), "carnival door is reachable");
+
+  const carnival = mapForScene("mindoro-carnival");
+  assert.equal(carnival.returnScene, "mindoro-roof");
+  const carnivalMemory = memoryTarget(carnival.memories[0], carnival);
+  assert.equal(carnivalMemory.landmark?.type, "carnival-crowd");
+  assert.ok(canReach(carnival, carnivalMemory, carnivalMemory.radius), "carnival memory is reachable");
+  assert.ok(canReach(carnival, carnival.exit, 58), "carnival exit is reachable");
 });
 
 test("requested landmarks open reachable memories without changing ordinary orbs", () => {

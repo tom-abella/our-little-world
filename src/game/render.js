@@ -1,6 +1,7 @@
 import { STAGES, isStageUnlocked } from "@/data/stages";
 import { WORLD_W, WORLD_H, WALL } from "./maps";
 import { drawSheridenWorld } from "./sheridenRender";
+import { drawMindoroWorld, drawMindoroCarnivalWorld } from "./mindoroRender";
 
 export const MICAH_LOOK = {
   hair: "#7d4fc4",
@@ -615,6 +616,32 @@ function drawAirportProps(ctx, p) {
   }
 }
 
+function drawBus(ctx, p) {
+  const bodyTop = p.y + 12;
+  ctx.fillStyle = "rgba(0,0,0,0.18)";
+  ctx.fillRect(p.x + 5, p.y + 10, p.w, p.h - 10);
+  ctx.fillStyle = "#e6e0d2";
+  roundRect(ctx, p.x, bodyTop, p.w, p.h - 26, 10);
+  ctx.fill();
+  ctx.fillStyle = "#c65b52";
+  ctx.fillRect(p.x, bodyTop + 40, p.w, 14);
+  for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = "#8fc0d6";
+    roundRect(ctx, p.x + 14 + i * 40, bodyTop + 14, 30, 22, 3);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#3b4552";
+  roundRect(ctx, p.x + p.w - 48, bodyTop + 6, 32, 24, 4);
+  ctx.fill();
+  ctx.fillStyle = "#2a2a33";
+  for (const wx of [p.x + 40, p.x + p.w - 40]) {
+    ctx.beginPath();
+    ctx.arc(wx, p.y + p.h - 12, 12, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  label(ctx, p.label || "BUS", p.x + p.w / 2, p.y + p.h - 6, "#fff6e8", 12);
+}
+
 function drawGreenfieldProps(ctx, p) {
   if (p.type === "sidewalk") {
     ctx.fillStyle = "#9cc47c";
@@ -827,6 +854,8 @@ function drawGreenfieldProps(ctx, p) {
     ctx.fillRect(p.x + p.w / 2 - 16, p.y + 70, 32, 26);
     ctx.fillStyle = "#394653";
     ctx.fillRect(p.x + p.w / 2 - 2, p.y + 70, 4, 26);
+  } else if (p.type === "bus") {
+    drawBus(ctx, p);
   } else if (p.type === "mountain") {
     const sky = ctx.createLinearGradient(0, p.y, 0, p.y + p.h);
     sky.addColorStop(0, "#a9c9c7");
@@ -1087,6 +1116,18 @@ export function drawWorld(ctx, scene, map) {
 
   if (map.type === "sheriden-lobby" || map.type === "sheriden-roof") {
     drawSheridenWorld(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "mindoro-roof") {
+    drawMindoroWorld(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "mindoro-carnival") {
+    drawMindoroCarnivalWorld(ctx, map);
     drawExit(ctx, map);
     return;
   }
