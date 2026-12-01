@@ -1,3 +1,54 @@
+// Baguio day-trip tour. Tom walks Micah through each stop in the order the
+// trip happened, then the game returns to Month 1.
+export const BAGUIO_ENTRY = { x: 480, y: 430 };
+export const BAGUIO_TOUR = [
+  {
+    memoryId: "baguio-cinema-memory",
+    path: [{ x: 300, y: 300 }, { x: 200, y: 260 }, { x: 170, y: 215 }],
+  },
+  {
+    memoryId: "baguio-market-memory",
+    path: [{ x: 170, y: 330 }, { x: 165, y: 365 }],
+  },
+  {
+    memoryId: "baguio-samgyupsal-memory",
+    path: [{ x: 420, y: 300 }, { x: 700, y: 250 }, { x: 800, y: 190 }],
+  },
+  {
+    memoryId: "baguio-camp-memory",
+    path: [{ x: 800, y: 330 }],
+  },
+];
+
+// Occidental Mindoro segment of Month 1. Each memory is visited one by one;
+// `scene` is the room that holds it and `tom` is where Tom waits.
+export const MINDORO_TOUR = [
+  {
+    memoryId: "mindoro-beach-memory",
+    scene: "aroma-beach",
+    tom: { x: 500, y: 470 },
+  },
+  {
+    memoryId: "mindoro-zion-memory",
+    scene: "mindoro-zion",
+    tom: { x: 500, y: 460 },
+  },
+  {
+    memoryId: "mindoro-train-memory",
+    scene: "mindoro-carnival",
+    tom: { x: 560, y: 420 },
+  },
+  {
+    memoryId: "mindoro-kape-memory",
+    scene: "mindoro-carnival",
+    tom: { x: 300, y: 380 },
+  },
+];
+export const MINDORO_SCENES = [
+  "mindoro-terminal",
+  ...new Set(MINDORO_TOUR.map((stop) => stop.scene)),
+];
+
 // Month 1 tour order. Coordinates are Tom's waiting spots.
 export const MONTH_ONE_TOUR = [
   { memoryId: "mem-1-1", tom: { x: 230, y: 300 } },
@@ -9,6 +60,7 @@ export const MONTH_ONE_TOUR = [
   { memoryId: "mem-1-flowers", tom: { x: 1040, y: 490 } },
   { kind: "sheriden-lobby", tom: { x: 1165, y: 480 } },
   { kind: "sheriden-roof", tom: { x: 1165, y: 480 } },
+  { kind: "mindoro-door", tom: { x: 590, y: 170 } },
   { memoryId: "mem-1-6", tom: { x: 650, y: 380 } },
 ];
 
@@ -21,5 +73,8 @@ export const MONTH_ONE_STEP = {
   ),
   lobby: MONTH_ONE_TOUR.findIndex((stop) => stop.kind === "sheriden-lobby"),
   roof: MONTH_ONE_TOUR.findIndex((stop) => stop.kind === "sheriden-roof"),
+  mindoroDoor: MONTH_ONE_TOUR.findIndex(
+    (stop) => stop.kind === "mindoro-door",
+  ),
   final: MONTH_ONE_TOUR.length - 1,
 };

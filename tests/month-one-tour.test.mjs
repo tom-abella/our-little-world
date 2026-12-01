@@ -23,6 +23,7 @@ test("Month 1 tour keeps the sundo, flowers, Sheriden rooms, and final memory in
       "mem-1-flowers",
       "sheriden-lobby",
       "sheriden-roof",
+      "mindoro-door",
       "mem-1-6",
     ],
   );
@@ -31,5 +32,6 @@ test("Month 1 tour keeps the sundo, flowers, Sheriden rooms, and final memory in
   assert.equal(MONTH_ONE_STEP.flowers, MONTH_ONE_STEP.sundo + 1);
   assert.equal(MONTH_ONE_STEP.lobby, MONTH_ONE_STEP.flowers + 1);
   assert.equal(MONTH_ONE_STEP.roof, MONTH_ONE_STEP.lobby + 1);
-  assert.equal(MONTH_ONE_STEP.final, MONTH_ONE_STEP.roof + 1);
+  assert.equal(MONTH_ONE_STEP.mindoroDoor, MONTH_ONE_STEP.roof + 1);
+  assert.equal(MONTH_ONE_STEP.final, MONTH_ONE_STEP.mindoroDoor + 1);
 });

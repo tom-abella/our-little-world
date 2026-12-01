@@ -1,0 +1,56 @@
+# Mindoro in Month 1 — Design
+
+**Status:** Approved by the user on 2026-12-01.
+
+## Intent
+
+The four Occidental Mindoro memories already exist as a free-roam side area
+(`src/data/mindoro.js`, the ferry terminal and its three rooms). Fold them into
+the guided Month 1 story as a single segment, second to last, so each memory is
+visited one by one before the finale.
+
+## Flow
+
+```
+… → Sheriden roof → Tom leads to the Mindoro bus
+→ Ferry terminal
+→ Aroma Beach       (memory 1)
+→ Mt. Zion          (memory 2)
+→ Carnival: train   (memory 3)
+→ Carnival: coffee  (memory 4)
+→ auto-return to Baguio → "Magkasama for Almost Two Weeks" → Month 1 closing
+```
+
+## Decisions
+
+- **Placement:** second to last. `mem-1-6` stays the finale and still triggers
+  the existing closing screen.
+- **Order inside Mindoro:** beach → Mt. Zion → horror train → coffee, matching
+  the existing terminal dialogue where Micah asks for Aroma Beach first.
+- **One by one:** only the current stop's memory target is visible. The
+  carnival exposes the train memory, then the coffee memory.
+- **Separate tour state:** a `MINDORO_TOUR` array mirrors the existing
+  `BAGUIO_TOUR` pattern rather than expanding `MONTH_ONE_TOUR`, keeping the
+  Month 1 state machine untouched except for one door stop.
+- **Gating:** the terminal exit is unavailable while the segment is in
+  progress, so it cannot be skipped. Rooms still let the player walk back to
+  the terminal and pick a different door.
+- **Exit:** after the coffee memory Tom walks to the carnival exit and the game
+  returns to Month 1 automatically, as the Baguio day trip does. The Month 1
+  tour then advances to the finale.
+- **Tom:** he waits beside the current memory (static, no new pathfinding).
+- **Reuse:** existing Mindoro maps, props, photos, door dialogue, and music.
+  No new art or assets.
+
+## Non-goals
+
+- No changes to free roam after the story; it keeps showing all Mindoro
+  memories with the current doors and exits.
+- No changes to the prologue, Month 2, Month 3, or the Baguio day trip.
+- No new dependencies.
+
+## Constraints
+
+- Plain JavaScript, project style (2-space indent, Taglish dialogue).
+- The working tree already contains uncommitted Baguio day-trip work; preserve
+  it and do not commit (no commit was requested).

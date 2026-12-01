@@ -4,7 +4,13 @@ import { useEffect } from "react";
 import { useGame } from "@/store/gameStore";
 import { STAGES } from "@/data/stages";
 import { mapForScene } from "@/game/maps";
-import { MONTH_ONE_TOUR, MONTH_ONE_STEP } from "@/data/tours";
+import {
+  MONTH_ONE_TOUR,
+  MONTH_ONE_STEP,
+  BAGUIO_TOUR,
+  MINDORO_TOUR,
+  MINDORO_SCENES,
+} from "@/data/tours";
 import { startMusic, stopMusic, setMusicTrack } from "@/lib/music";
 
 const TOUR_HINTS = {
@@ -29,6 +35,10 @@ export default function HUD() {
   const monthOneInvited = useGame((s) => s.monthOneInvited);
   const monthOneStep = useGame((s) => s.monthOneStep);
   const monthOnePhase = useGame((s) => s.monthOnePhase);
+  const baguioStep = useGame((s) => s.baguioStep);
+  const baguioPhase = useGame((s) => s.baguioPhase);
+  const mindoroStep = useGame((s) => s.mindoroStep);
+  const mindoroPhase = useGame((s) => s.mindoroPhase);
   const sheridenMemoryDone = useGame((s) => s.sheridenMemoryDone);
   const musicOn = useGame((s) => s.musicOn);
   const toggleMusic = useGame((s) => s.toggleMusic);
@@ -39,6 +49,15 @@ export default function HUD() {
   const prologueMemory = prologueMemories[prologueStep];
   const monthOneMemories = STAGES.find((s) => s.id === 1)?.memories || [];
   const monthOneStop = MONTH_ONE_TOUR[monthOneStep];
+  const baguioMemories = mapForScene("baguio-trip").memories || [];
+  const baguioStop = BAGUIO_TOUR[baguioStep];
+  const baguioTitle = baguioMemories.find((m) => m.id === baguioStop?.memoryId)?.title;
+  const mindoroStop = MINDORO_TOUR[mindoroStep];
+  const mindoroTitle = MINDORO_SCENES.includes(scene)
+    ? (mapForScene(scene).memories || []).find(
+      (memory) => memory.id === mindoroStop?.memoryId,
+    )?.title
+    : null;
   const monthOneTitle =
     monthOneStop?.memoryId
       ? monthOneMemories.find((m) => m.id === monthOneStop.memoryId)?.title
@@ -46,7 +65,9 @@ export default function HUD() {
         ? "the Sheriden lobby"
         : monthOneStop?.kind === "sheriden-roof"
           ? "the Sheriden roof deck"
-          : "memory";
+          : monthOneStop?.kind === "mindoro-door"
+            ? "the Mindoro ferry"
+            : "memory";
   const subtitle =
     scene === "hub"
       ? tourStage === "meet"
@@ -85,15 +106,34 @@ export default function HUD() {
                       : sheridenMemoryDone
                         ? "Follow Tom back to Month 1"
                         : "Remember the roof-deck memory"
-                    : "Collect the memories, then head home";
+                    : scene === "baguio-trip" && baguioPhase === "lead"
+                      ? `Follow Tom to ${baguioTitle || "memory"}`
+                      : scene === "baguio-trip" && baguioPhase === "at"
+                        ? `Remember ${baguioTitle || "memory"}`
+                        : scene === "baguio-trip" && baguioPhase === "done"
+                          ? "Heading back to Month 1"
+                          : MINDORO_SCENES.includes(scene) &&
+                              mindoroPhase === "at" &&
+                              monthOnePhase !== "done"
+                            ? mindoroStop?.scene === scene
+                              ? `Remember ${mindoroTitle || "memory"}`
+                              : "Choose where to go next"
+                            : MINDORO_SCENES.includes(scene) &&
+                                mindoroPhase === "done" &&
+                                monthOnePhase !== "done"
+                              ? "Follow Tom back to Month 1"
+                              : "Collect the memories, then head home";
 
   useEffect(() => {
     setMusicTrack(
-      scene === 1 || scene === "sheriden-lobby" || scene === "sheriden-roof"
+      scene === 1 ||
+        scene === "sheriden-lobby" ||
+        scene === "sheriden-roof" ||
+        (MINDORO_SCENES.includes(scene) && monthOnePhase !== "done")
         ? "monthOne"
         : "default",
     );
-  }, [scene]);
+  }, [scene, monthOnePhase]);
 
   useEffect(() => {
     if (!musicOn) {

@@ -18,6 +18,10 @@ export const useGame = create((set, get) => ({
   monthOnePhase: "idle",
   monthOneClosing: false,
   pendingMonthOneClosing: false,
+  baguioStep: 0,
+  baguioPhase: "idle",
+  mindoroStep: 0,
+  mindoroPhase: "idle",
   musicOn: true,
   dialogue: null,
   modal: null,
@@ -50,6 +54,10 @@ export const useGame = create((set, get) => ({
       pendingContinuePrompt: false,
       monthOneClosing: false,
       pendingMonthOneClosing: false,
+      baguioStep: 0,
+      baguioPhase: "idle",
+      mindoroStep: 0,
+      mindoroPhase: "idle",
       dialogue: null,
       modal: null,
       choosingSheriden: false,
@@ -71,6 +79,10 @@ export const useGame = create((set, get) => ({
       pendingContinuePrompt: false,
       monthOneClosing: false,
       pendingMonthOneClosing: false,
+      baguioStep: 0,
+      baguioPhase: "idle",
+      mindoroStep: 0,
+      mindoroPhase: "idle",
       dialogue: {
         speaker: "Tom",
         lines: [
@@ -97,6 +109,10 @@ export const useGame = create((set, get) => ({
       monthOneStep: 0,
       monthOnePhase: "done",
       monthOneInvited: false,
+      baguioStep: 0,
+      baguioPhase: "idle",
+      mindoroStep: 0,
+      mindoroPhase: "idle",
     }),
 
   setScene: (scene) => set({ scene }),
@@ -162,6 +178,12 @@ export const useGame = create((set, get) => ({
   startMonthOneTour: () => set({ monthOneStep: 0, monthOnePhase: "lead" }),
   setMonthOneProgress: (monthOneStep, monthOnePhase) =>
     set({ monthOneStep, monthOnePhase }),
+  startBaguioTour: () => set({ baguioStep: 0, baguioPhase: "lead" }),
+  setBaguioProgress: (baguioStep, baguioPhase) =>
+    set({ baguioStep, baguioPhase }),
+  startMindoroTour: () => set({ mindoroStep: 0, mindoroPhase: "at" }),
+  setMindoroProgress: (mindoroStep, mindoroPhase) =>
+    set({ mindoroStep, mindoroPhase }),
   queueMonthOneClosing: () => set({ pendingMonthOneClosing: true }),
   dismissMonthOneClosing: () => set({ monthOneClosing: false }),
   setChoosingSheriden: (choosingSheriden) => set({ choosingSheriden }),
