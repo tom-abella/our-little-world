@@ -1,7 +1,7 @@
 import { STAGES } from "@/data/stages";
 import { SHERIDEN_MEMORIES } from "@/data/sheriden";
 import { HUB_COFFEE_MEMORY } from "@/data/hub";
-import { MINDORO_MEMORY, MINDORO_CARNIVAL_MEMORY } from "@/data/mindoro";
+import { MINDORO_MEMORY, MINDORO_CARNIVAL_MEMORY, MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY } from "@/data/mindoro";
 
 export const WORLD_W = 960;
 export const WORLD_H = 576;
@@ -291,16 +291,20 @@ const ROOMS = {
     exit: { x: 480, y: 534 },
     exitLabel: "Back to the Roof Deck",
     returnScene: "mindoro-roof",
-    memories: [MINDORO_CARNIVAL_MEMORY],
+    memories: [MINDORO_CARNIVAL_MEMORY, MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY],
     props: [
       { type: "carnival-stall", x: 80, y: 240, w: 160, h: 110, label: "GAMES" },
       { type: "carnival-stall", x: 80, y: 390, w: 160, h: 110, label: "SNACKS" },
       { type: "carnival-crowd", x: 360, y: 300, w: 260, h: 100 },
+      { type: "horror-train", x: 620, y: 430, w: 280, h: 110 },
+      { type: "carnival-kape", x: 270, y: 420, w: 110, h: 70 },
     ],
     solids: [
       ...border(),
       { x: 80, y: 240, w: 160, h: 110 },
       { x: 80, y: 390, w: 160, h: 110 },
+      { x: 620, y: 430, w: 280, h: 110 },
+      { x: 270, y: 420, w: 110, h: 70 },
     ],
   },
 };

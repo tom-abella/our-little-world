@@ -267,6 +267,75 @@ function drawCarnivalCrowd(ctx, p) {
   });
 }
 
+function drawHorrorTrain(ctx, p) {
+  const trackY = p.y + p.h - 14;
+  ctx.fillStyle = "rgba(0,0,0,.3)";
+  ctx.beginPath();
+  ctx.ellipse(p.x + p.w / 2, trackY + 8, p.w * 0.46, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#6b5a48";
+  ctx.fillRect(p.x - 8, trackY + 2, p.w + 16, 4);
+
+  const carW = (p.w - 12) / 3;
+  for (let i = 0; i < 3; i++) {
+    const x = p.x + i * (carW + 6);
+    const top = p.y + 16;
+    const h = p.h - 36;
+    rounded(ctx, x, top, carW, h, 8, i === 0 ? "#4a3563" : "#3a2c4d");
+    rounded(ctx, x + 2, top - 9, carW - 4, 14, 6, "#241a33");
+    for (let w = 0; w < 2; w++) {
+      const lit = i === 0 && w === 0;
+      rounded(ctx, x + 10 + w * (carW / 2 - 2), top + 12, carW / 2 - 20, 18, 3, lit ? "#c9f29b" : "#ffd98a");
+    }
+    ctx.fillStyle = "#1c1a22";
+    for (const wx of [x + carW * 0.3, x + carW * 0.72]) {
+      ctx.beginPath();
+      ctx.arc(wx, trackY - 2, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (i === 1) {
+      ctx.fillStyle = "#f8ead2";
+      ctx.font = "bold 10px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("HORROR TRAIN", x + carW / 2, top + h - 10);
+    }
+  }
+  rounded(ctx, p.x + 8, p.y + 2, 22, 16, 4, "#241a33");
+  ctx.fillStyle = "rgba(201,242,155,.35)";
+  ctx.beginPath();
+  ctx.arc(p.x + 19, p.y + 2, 10, Math.PI, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawKapeCart(ctx, p) {
+  ctx.fillStyle = "rgba(0,0,0,.25)";
+  ctx.fillRect(p.x + 5, p.y + 10, p.w, p.h);
+  rounded(ctx, p.x, p.y + 18, p.w, p.h - 18, 6, "#7a4a3a");
+  for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = i % 2 ? "#f2e3c4" : "#4f8a7b";
+    ctx.fillRect(p.x + i * (p.w / 4), p.y + 4, p.w / 4 + 1, 22);
+  }
+  rounded(ctx, p.x + 8, p.y + p.h - 28, p.w - 16, 20, 4, "#9a6a4a");
+  rounded(ctx, p.x + p.w / 2 - 11, p.y + 34, 22, 18, 3, "#fdf7ec");
+  ctx.strokeStyle = "#c9a37a";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(p.x + p.w / 2 + 12, p.y + 43, 5, -Math.PI / 2, Math.PI / 2);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.55)";
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 2; i++) {
+    ctx.beginPath();
+    ctx.moveTo(p.x + p.w / 2 - 4 + i * 8, p.y + 30);
+    ctx.quadraticCurveTo(p.x + p.w / 2 - 8 + i * 8, p.y + 24, p.x + p.w / 2 - 4 + i * 8, p.y + 18);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#f8ead2";
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("KAPE", p.x + p.w / 2, p.y + p.h + 12);
+}
+
 function drawStringLights(ctx, y) {
   ctx.strokeStyle = "rgba(255,233,168,.35)";
   ctx.lineWidth = 1.5;
@@ -319,6 +388,8 @@ export function drawMindoroCarnivalWorld(ctx, map) {
   for (const prop of map.props) {
     if (prop.type === "carnival-stall") drawCarnivalStall(ctx, prop);
     else if (prop.type === "carnival-crowd") drawCarnivalCrowd(ctx, prop);
+    else if (prop.type === "horror-train") drawHorrorTrain(ctx, prop);
+    else if (prop.type === "carnival-kape") drawKapeCart(ctx, prop);
   }
 
   ctx.fillStyle = "#ffe9c9";

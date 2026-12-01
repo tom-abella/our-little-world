@@ -330,7 +330,7 @@ const DOOR_LINES = {
   "mindoro-carnival": [
     { speaker: "Tom", text: "Babe, may carnival dito sa bayan. Tara, isama natin si Kuya at yung pamilya niya." },
     { speaker: "Micah", text: "Yung wife niya at yung dalawang anak nila? Sige, gusto ko silang makasama." },
-    { speaker: "Tom", text: "Oo! Isang boy at isang girl yung pamangkin ko, magugustuhan ka agad nila." },
+    { speaker: "Tom", text: "Oo! Sina Claire at Chase yung pamangkin ko, magugustuhan ka agad nila." },
     { speaker: "Tom", text: "Let's go, babe. Sa carnival tayo." },
   ],
 };

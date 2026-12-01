@@ -66,9 +66,14 @@ test("Occidental Mindoro scenes and doors are reachable from Month 1", () => {
 
   const carnival = mapForScene("mindoro-carnival");
   assert.equal(carnival.returnScene, "mindoro-roof");
-  const carnivalMemory = memoryTarget(carnival.memories[0], carnival);
-  assert.equal(carnivalMemory.landmark?.type, "carnival-crowd");
-  assert.ok(canReach(carnival, carnivalMemory, carnivalMemory.radius), "carnival memory is reachable");
+  assert.deepEqual(
+    carnival.memories.map((memory) => memoryTarget(memory, carnival).landmark?.type).sort(),
+    ["carnival-crowd", "carnival-kape", "horror-train"],
+  );
+  for (const memory of carnival.memories) {
+    const target = memoryTarget(memory, carnival);
+    assert.ok(canReach(carnival, target, target.radius), `${memory.id} is reachable`);
+  }
   assert.ok(canReach(carnival, carnival.exit, 58), "carnival exit is reachable");
 });
 
