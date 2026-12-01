@@ -1465,9 +1465,30 @@ export default function GameCanvas() {
                   g.baguioReturn = true;
                   useGame.getState().setScene(1);
                 } else {
-                  useGame
-                    .getState()
-                    .setMindoroProgress(st.mindoroStep, "at");
+                  // Memory interactions are hidden during the story: Tom arrives,
+                  // the dialogue plays, and the tour moves on by itself.
+                  const stop = MINDORO_TOUR[st.mindoroStep];
+                  const last = st.mindoroStep >= MINDORO_TOUR.length - 1;
+                  const nextStop = MINDORO_TOUR[st.mindoroStep + 1];
+                  const nextPhase = last
+                    ? "done"
+                    : nextStop?.scene === sceneNow
+                      ? "lead"
+                      : "at";
+                  const game = useGame.getState();
+                  game.setMindoroProgress(
+                    last ? st.mindoroStep : st.mindoroStep + 1,
+                    nextPhase,
+                  );
+                  if (last) {
+                    game.setMonthOneProgress(MONTH_ONE_STEP.final, "lead");
+                  }
+                  game.startDialogue({
+                    speaker: "Tom",
+                    lines: MONTH_ONE_TOUR_LINES[stop?.memoryId] || [
+                      { speaker: "Tom", text: "I remember this, babe." },
+                    ],
+                  });
                 }
               }
             } else {

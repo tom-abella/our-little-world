@@ -59,3 +59,13 @@ visited one by one before the finale.
 - Plain JavaScript, project style (2-space indent, Taglish dialogue).
 - The working tree already contains uncommitted Baguio day-trip work; preserve
   it and do not commit (no commit was requested).
+
+
+## Follow-up decisions
+
+- The Mindoro room memories are dialogue-only for now. Tom walks to each spot,
+  the Tom/Micah exchange plays, and the tour advances without opening a memory
+  card or showing a memory target. The story still runs through every place.
+- The finale "Magkasama for Almost Two Weeks" opens a collage of the main Month 1
+  photos (the stage-1 memories). Sub-scene photos (Baguio trip interior,
+  Mindoro, Sheriden) are not part of the collage.

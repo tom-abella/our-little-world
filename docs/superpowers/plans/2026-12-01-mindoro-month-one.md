@@ -702,3 +702,11 @@ Aroma Beach now has two memories by the sea: meeting the core friends (interview
 on the rocks) and the family reunion (meeting the relatives, welcome, food, and
 kwentuhan). The tour order is friends -> family -> Mt. Zion bike -> viewdeck ->
 train -> coffee. Tests cover both beach memories and their tour stops.
+
+
+## Follow-up: dialogue-only Mindoro and finale collage
+
+- Hides the Mindoro memory interactions during the story: when Tom reaches each
+  spot, the dialogue auto-plays and the tour advances; no memory card opens.
+- `mem-1-6` now has `gallery: true`, and the memory modal renders a grid of the
+  stage-1 Month 1 photos (inside sub-scene photos excluded).

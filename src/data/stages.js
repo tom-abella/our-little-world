@@ -122,7 +122,7 @@ export const STAGES = [
         location: "Our first month",
         caption:
           "Binigyan kita ng purple tulips, tapos binigyan mo rin ako ng blue flower. First time kong makatanggap ng flower, babe, at ang saya ko na sayo pa nanggaling. Thank you kasi pinaramdam mo na special din ako. Hindi ko makakalimutan itong exchange natin.",
-        imageUrl: "/images/month1-flowers.svg",
+        imageUrl: "/images/month1-flowers.jpg",
         x: 1040,
         y: 490,
       },
@@ -194,6 +194,7 @@ export const STAGES = [
         caption:
           "Halos two weeks tayong magkasama, babe. Ang saya na mas marami tayong time para makilala pa ang isa’t isa at gumawa ng memories together. Nasanay akong kasama ka, kaya syempre gusto ko pa ng mas marami pang araw na ganito.",
         imageUrl: "/images/month1-photo6.jpg",
+        gallery: true,
         x: 650,
         y: 430,
       },
