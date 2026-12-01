@@ -7,6 +7,7 @@ export const BAGUIO_CINEMA_MEMORY = {
   caption:
     "Habang hinihintay natin yung check-in sa hotel, nanood muna tayo ng sine sa SM Baguio para ma-kill yung oras. Simpleng hintay lang, pero naging date pa rin.",
   imageUrl: "/images/baguio-cinema.jpg",
+  fit: "contain",
   landmark: "cinema",
   x: 170,
   y: 140,
@@ -20,6 +21,7 @@ export const BAGUIO_MARKET_MEMORY = {
   caption:
     "Pag-gabi, naglakad-lakad tayo sa night market. Ang daming stall, tawaran sa mga pasalubong, at kain dito kain doon — ang saya lang kasi kasama kita sa lahat ng lakad.",
   imageUrl: "/images/baguio-market.jpg",
+  fit: "contain",
   landmark: "night-market",
   x: 170,
   y: 440,
@@ -33,6 +35,7 @@ export const BAGUIO_SAMGYUPSAL_MEMORY = {
   caption:
     "Syempre hindi mawawala yung samgyupsal. Ang dami nating niluto at kwentuhan habang malamig yung hangin sa labas — pero yung puso ko, mainit dahil sayo.",
   imageUrl: "/images/baguio-samgyupsal.jpg",
+  fit: "contain",
   landmark: "samgyupsal",
   x: 800,
   y: 100,
@@ -46,6 +49,7 @@ export const BAGUIO_CAMP_MEMORY = {
   caption:
     "Naglakad tayo sa Camp John Hay sa gitna ng mga pine tree. Malamig, tahimik, at ang sarap lang ng pakiramdam na wala tayong hinahabol na oras kundi yung isa't-isa.",
   imageUrl: "/images/baguio-camp.jpg",
+  fit: "contain",
   landmark: "camp-gate",
   x: 800,
   y: 440,

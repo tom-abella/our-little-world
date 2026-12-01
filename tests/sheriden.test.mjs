@@ -139,6 +139,7 @@ test("Baguio tour leads through every trip memory in order", async () => {
   for (const stop of BAGUIO_TOUR) {
     const memory = room.memories.find((item) => item.id === stop.memoryId);
     assert.ok(memory, `${stop.memoryId} exists in the Baguio scene`);
+    assert.equal(memory.fit, "contain", `${stop.memoryId} shows the whole photo`);
     const wait = stop.path.at(-1);
     assert.ok(wait, `${stop.memoryId} has a Tom path`);
     for (const point of stop.path) {
