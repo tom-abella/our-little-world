@@ -1,28 +1,28 @@
-// The Occidental Mindoro memory lives on its own roof deck, reached from Month 1.
-export const MINDORO_MEMORY = {
-  id: "mindoro-roof-memory",
-  title: "Occidental Mindoro",
+// The Occidental Mindoro memories live in scenes reached from the island terminal.
+export const MINDORO_BEACH_MEMORY = {
+  id: "mindoro-beach-memory",
+  title: "Aroma Beach with Friends",
   date: "November 2026",
-  location: "Occidental Mindoro · Roof deck",
+  location: "Occidental Mindoro · Aroma Beach",
   caption:
-    "Sa family reunion namin sa beach sa Occidental Mindoro, first time mong na-meet yung relatives ko — at yung mga kaibigan ko, na dumaan din sa may beach para makilala ka. Grabe yung pag-welcome nila sayo. Nag-motor tayo papunta sa mountain, walang hiking, at sa ship pauwi, sabay nating naabutan yung rainbow habang papalubog yung araw.",
+    "Sa family reunion namin sa Aroma Beach, first time mong na-meet yung relatives ko — at yung mga kaibigan ko, na pumunta rin sa beach para makilala ka. Grabe yung pag-welcome nila sayo. Tapos sa ship pauwi, sabay nating naabutan yung rainbow habang papalubog yung araw.",
   imageUrl: "/images/month1-mindoro.jpg",
+  landmark: "beach-friends",
+  x: 480,
+  y: 410,
+};
+
+export const MINDORO_ZION_MEMORY = {
+  id: "mindoro-zion-memory",
+  title: "Mt. Zion by Motorcycle",
+  date: "November 2026",
+  location: "Occidental Mindoro · Mt. Zion",
+  caption:
+    "Nag-motor tayo papunta sa Mt. Zion, walang hiking ha. Ikaw pa ang umangkas sa likod ko. Ang ganda ng view sa taas, pero yung tawa mo pa rin yung paborito kong tanawin.",
+  imageUrl: "/images/month1-mindoro-zion.jpg",
   landmark: "mindoro-bike",
   x: 620,
   y: 340,
-};
-
-export const MINDORO_CARNIVAL_MEMORY = {
-  id: "mindoro-carnival-memory",
-  title: "Carnival with the Family",
-  date: "November 2026",
-  location: "Occidental Mindoro · Carnival",
-  caption:
-    "Dito naman kami nag-carnival ni Kuya, ang wife niya, at yung dalawang pamangkin ko — sina Claire at Chase. First time mong makasama yung pamilya ni Kuya, at sobrang saya nila kasama. Nag-ride tayo sa ferris wheel, naglaro sa mga booth, at hinabol natin silang dalawa hanggang mag-gabi.",
-  imageUrl: "/images/month1-mindoro-carnival.jpg",
-  landmark: "carnival-crowd",
-  x: 490,
-  y: 350,
 };
 
 export const MINDORO_TRAIN_MEMORY = {

@@ -1,7 +1,7 @@
 import { STAGES, isStageUnlocked } from "@/data/stages";
 import { WORLD_W, WORLD_H, WALL } from "./maps";
 import { drawSheridenWorld } from "./sheridenRender";
-import { drawMindoroWorld, drawMindoroCarnivalWorld } from "./mindoroRender";
+import { drawMindoroTerminal, drawMindoroZion, drawMindoroBeach, drawMindoroCarnivalWorld } from "./mindoroRender";
 
 export const MICAH_LOOK = {
   hair: "#7d4fc4",
@@ -1120,8 +1120,20 @@ export function drawWorld(ctx, scene, map) {
     return;
   }
 
-  if (map.type === "mindoro-roof") {
-    drawMindoroWorld(ctx, map);
+  if (map.type === "mindoro-terminal") {
+    drawMindoroTerminal(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "mindoro-zion") {
+    drawMindoroZion(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "aroma-beach") {
+    drawMindoroBeach(ctx, map);
     drawExit(ctx, map);
     return;
   }

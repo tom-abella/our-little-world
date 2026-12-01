@@ -50,25 +50,39 @@ test("Sheriden entrance and both rooms have reachable memories and exits", () =>
   }
 });
 
-test("Occidental Mindoro scenes and doors are reachable from Month 1", () => {
+test("Occidental Mindoro terminal routes to its scenes and memories", () => {
   const monthOne = mapForScene(1);
-  assert.equal(monthOne.doors?.[0]?.scene, "mindoro-roof");
+  assert.equal(monthOne.doors?.[0]?.scene, "mindoro-terminal");
   assert.ok(canReach(monthOne, { x: monthOne.doors[0].x, y: monthOne.doors[0].y }, 72));
-  const room = mapForScene("mindoro-roof");
-  assert.equal(room.returnScene, 1);
-  assert.equal(room.memories.length, 1);
-  const target = memoryTarget(room.memories[0], room);
-  assert.equal(target.landmark?.type, "mindoro-bike");
-  assert.ok(canReach(room, target, target.radius), "Mindoro memory is reachable");
-  assert.ok(canReach(room, room.exit, 58), "Mindoro exit is reachable");
-  assert.ok(room.props.some((prop) => prop.type === "mindoro-bike"));
-  assert.ok(canReach(room, room.doors[0], 65), "carnival door is reachable");
+
+  const terminal = mapForScene("mindoro-terminal");
+  assert.equal(terminal.returnScene, 1);
+  assert.deepEqual(
+    terminal.doors.map((door) => door.scene),
+    ["mindoro-zion", "aroma-beach", "mindoro-carnival"],
+  );
+  for (const door of terminal.doors) {
+    assert.ok(canReach(terminal, door, 72), `${door.scene} door is reachable`);
+  }
+  assert.ok(canReach(terminal, terminal.exit, 58), "terminal exit is reachable");
+
+  for (const [scene, landmark] of [
+    ["mindoro-zion", "mindoro-bike"],
+    ["aroma-beach", "beach-friends"],
+  ]) {
+    const room = mapForScene(scene);
+    assert.equal(room.returnScene, "mindoro-terminal");
+    const target = memoryTarget(room.memories[0], room);
+    assert.equal(target.landmark?.type, landmark);
+    assert.ok(canReach(room, target, target.radius), `${scene} memory is reachable`);
+    assert.ok(canReach(room, room.exit, 58), `${scene} exit is reachable`);
+  }
 
   const carnival = mapForScene("mindoro-carnival");
-  assert.equal(carnival.returnScene, "mindoro-roof");
+  assert.equal(carnival.returnScene, "mindoro-terminal");
   assert.deepEqual(
     carnival.memories.map((memory) => memoryTarget(memory, carnival).landmark?.type).sort(),
-    ["carnival-crowd", "carnival-kape", "horror-train"],
+    ["carnival-kape", "horror-train"],
   );
   for (const memory of carnival.memories) {
     const target = memoryTarget(memory, carnival);

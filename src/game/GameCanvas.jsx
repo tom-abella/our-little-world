@@ -320,12 +320,18 @@ const SHERIDEN_ENTRY_LINES = {
   ],
 };
 const DOOR_LINES = {
-  "mindoro-roof": [
-    { speaker: "Tom", text: "Babe, remember yung Occidental Mindoro? Yung family reunion namin sa beach." },
-    { speaker: "Micah", text: "Syempre! First time kong ma-meet yung relatives mo, pati yung mga kaibigan mo na dumaan sa beach. Kinabahan ako pero sobrang warm nila." },
-    { speaker: "Tom", text: "Tapos nag-motor tayo papunta sa mountain, walang hiking ha. Ikaw pa ang umangkas sa likod ko." },
-    { speaker: "Micah", text: "At yung ship pauwi… sabay nating nakita yung rainbow habang papalubog yung araw." },
-    { speaker: "Tom", text: "Tara sa roof deck, balikan natin yung view." },
+  "mindoro-terminal": [
+    { speaker: "Tom", text: "Babe, eto na yung terminal namin papunta sa mga lugar na pinuntahan natin sa Mindoro. Saan tayo uuna?" },
+    { speaker: "Micah", text: "Pwede sa Aroma Beach muna? Gusto ko makilala yung mga kaibigan mo." },
+    { speaker: "Tom", text: "Sure! Tapos Mt. Zion at carnival pagkatapos." },
+  ],
+  "aroma-beach": [
+    { speaker: "Tom", text: "Aroma Beach. Dito mo na-meet yung relatives ko at yung mga kaibigan ko." },
+    { speaker: "Micah", text: "Ang bait nila lahat. At ang ganda ng beach!" },
+  ],
+  "mindoro-zion": [
+    { speaker: "Tom", text: "Mt. Zion next. Sakay ka sa likod, motor lang tayo papunta sa taas." },
+    { speaker: "Micah", text: "Ayoko mag-hike ha, motor lang!" },
   ],
   "mindoro-carnival": [
     { speaker: "Tom", text: "Babe, may carnival dito sa bayan. Tara, isama natin si Kuya at yung pamilya niya." },
