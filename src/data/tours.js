@@ -49,6 +49,15 @@ export const MINDORO_SCENES = [
   ...new Set(MINDORO_TOUR.map((stop) => stop.scene)),
 ];
 
+// Tom's walk from the Sheriden entrance to the Mindoro bus, so he leads Micah
+// there after the roof instead of waiting at the bus in advance.
+export const MINDORO_DOOR_PATH = [
+  { x: 900, y: 500 },
+  { x: 650, y: 500 },
+  { x: 650, y: 250 },
+  { x: 590, y: 170 },
+];
+
 // Month 1 tour order. Coordinates are Tom's waiting spots.
 export const MONTH_ONE_TOUR = [
   { memoryId: "mem-1-1", tom: { x: 230, y: 300 } },
@@ -60,7 +69,7 @@ export const MONTH_ONE_TOUR = [
   { memoryId: "mem-1-flowers", tom: { x: 1040, y: 490 } },
   { kind: "sheriden-lobby", tom: { x: 1165, y: 480 } },
   { kind: "sheriden-roof", tom: { x: 1165, y: 480 } },
-  { kind: "mindoro-door", tom: { x: 590, y: 170 } },
+  { kind: "mindoro-door", tom: { x: 1165, y: 490 } },
   { memoryId: "mem-1-6", tom: { x: 650, y: 380 } },
 ];
 

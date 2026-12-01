@@ -624,8 +624,9 @@ could not be performed. Do not commit.
   otherwise every terminal door would reset the segment to the first memory.
 - Reused `g.baguioReturn` as the generic "resume Tom at the path start" flag for
   the Mindoro return instead of adding a second identical flag.
-- Tom waits at the Mindoro bus (no walk path) because the Month 1 tour places
-  him at the stop's waiting spot on scene entry.
+- Tom walks from the Sheriden entrance to the Mindoro bus (`MINDORO_DOOR_PATH`);
+  the door stop's `tom` is his starting spot, and the door only appears when
+  he finishes the walk. Cost if wrong: he stops slightly short of the bus.
 
 ## Final review
 
@@ -656,3 +657,13 @@ of walking (purely visual).
 - Manual playthrough of the Mindoro segment — not run by the agent. The
   component has no DOM test harness, so the interaction fixes are verified by
   lint, build, and code-path review rather than a browser run.
+
+
+## Follow-up: Tom leads to the bus
+
+The user asked that Tom visibly lead Micah from the Sheriden roof to the Mindoro
+bus instead of already waiting there. The door stop's `tom` is now the Sheriden
+entrance `(1165, 490)` and `MINDORO_DOOR_PATH` in `tours.js` walks him to
+`(590, 170)` by the bus. `MONTH_ONE_PATHS` uses that exported path, and the
+regression test asserts the start is near the entrance, every waypoint is
+walkable, and the path ends by the door.

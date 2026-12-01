@@ -12,6 +12,7 @@ import {
   BAGUIO_ENTRY,
   MINDORO_TOUR,
   MINDORO_SCENES,
+  MINDORO_DOOR_PATH,
 } from "@/data/tours";
 import {
   consumeInteract,
@@ -261,7 +262,8 @@ const MONTH_ONE_PATHS = [
   [], // flowers: reached by the automatic sundo ride
   [{ x: 1165, y: 480 }], // lobby entrance
   [], // roof: entered from the lobby exit
-  [], // Mindoro door: Tom waits at the bus
+  // Mindoro door: Tom leads the way from the Sheriden entrance to the bus.
+  MINDORO_DOOR_PATH,
   [{ x: 650, y: 480 }, { x: 650, y: 380 }],
 ];
 const MONTH_ONE_TOUR_LINES = {

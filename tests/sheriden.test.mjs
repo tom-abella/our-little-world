@@ -290,7 +290,7 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
   const tours = asModule(
     await readFile(new URL("../src/data/tours.js", import.meta.url), "utf8"),
   );
-  const { MONTH_ONE_TOUR, MONTH_ONE_STEP, MINDORO_TOUR, MINDORO_SCENES } =
+  const { MONTH_ONE_TOUR, MONTH_ONE_STEP, MINDORO_TOUR, MINDORO_SCENES, MINDORO_DOOR_PATH } =
     await import(tours);
 
   const roof = MONTH_ONE_TOUR.findIndex((stop) => stop.kind === "sheriden-roof");
@@ -318,13 +318,24 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
 
   const monthOne = mapForScene(1);
   const doorStop = MONTH_ONE_TOUR[door];
-  assert.ok(canReach(monthOne, doorStop.tom, 10), "Tom's bus stop is walkable");
+  assert.ok(
+    canReach(monthOne, doorStop.tom, 10),
+    "Tom's walk starts on walkable ground",
+  );
   assert.ok(
     Math.hypot(
-      doorStop.tom.x - monthOne.doors[0].x,
-      doorStop.tom.y - monthOne.doors[0].y,
-    ) < 150,
-    "Tom waits by the Mindoro door",
+      doorStop.tom.x - monthOne.sheridenEntrance.x,
+      doorStop.tom.y - monthOne.sheridenEntrance.y,
+    ) < 80,
+    "Tom starts by the Sheriden entrance after the roof",
+  );
+  for (const point of MINDORO_DOOR_PATH) {
+    assert.ok(canReach(monthOne, point, 10), `Tom can walk through ${point.x},${point.y}`);
+  }
+  const pathEnd = MINDORO_DOOR_PATH.at(-1);
+  assert.ok(
+    Math.hypot(pathEnd.x - monthOne.doors[0].x, pathEnd.y - monthOne.doors[0].y) < 150,
+    "Tom leads Micah to the Mindoro door",
   );
 
   for (const stop of MINDORO_TOUR) {
