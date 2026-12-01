@@ -64,7 +64,7 @@ export const STAGES = [
         date: "Before November 2026",
         location: "Over text",
         caption:
-          "Before we were official, I messaged your bestfriend to ask for advice. I wanted to know what you liked, what made you laugh, and how not to mess things up. She told me to stop overthinking and just be myself. I still have the screenshots — best advice I ever got.",
+          "Bago pa tayo naging official, nag message ako sa bestfriend mo para mag ask ng advice. Tinanong ko kung paano ka mas maiintindihan, ano yung mga bagay na nagpapasaya sayo, at paano ba kita mamahalin ng tama — yung ramdam mo talaga and hindi ka magdududa. Sabi niya, hayaan ko lang at be yourself lang at secret na namin yung iba hehe .",
         imageUrl: "/images/prologue-phone.svg",
         landmark: "phone",
         x: 450,

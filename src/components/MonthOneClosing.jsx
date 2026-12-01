@@ -78,11 +78,11 @@ export default function MonthOneClosing() {
           <div className="my-6 h-px w-16 bg-pink-300/40" />
 
           <p className="font-serif text-2xl italic text-pink-200 sm:text-3xl">
-            I love you, babe. More monthsary pa satin. ♡
+            I love you always my baby. More monthsary pa satin. ♡
           </p>
 
           <p className="mt-5 text-sm leading-relaxed text-pink-100/70">
-            Balik ka ulit para sa Month 2, babe.
+            
           </p>
           {monthTwo && (
             <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-pink-200/40 sm:text-[10px]">
@@ -96,7 +96,7 @@ export default function MonthOneClosing() {
             onClick={close}
             className="mt-8 rounded-full bg-pink-200 px-10 py-3 font-mono text-xs font-bold uppercase tracking-[0.3em] text-[#2a1630] transition hover:bg-pink-100 hover:shadow-[0_0_30px_rgba(255,170,210,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-100 focus-visible:ring-offset-2 focus-visible:ring-offset-[#150f1f] active:scale-95 sm:text-sm"
           >
-            Kita tayo sa Month 2
+            See you in Month 2
           </button>
         </div>
       </div>
