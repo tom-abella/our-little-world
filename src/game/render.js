@@ -2,6 +2,7 @@ import { STAGES, isStageUnlocked } from "@/data/stages";
 import { WORLD_W, WORLD_H, WALL } from "./maps";
 import { drawSheridenWorld } from "./sheridenRender";
 import { drawMindoroTerminal, drawMindoroZion, drawMindoroBeach, drawMindoroCarnivalWorld } from "./mindoroRender";
+import { drawMonth2World, drawPenthouseDateWorld } from "./month2Render";
 
 export const MICAH_LOOK = {
   hair: "#7d4fc4",
@@ -105,6 +106,15 @@ function label(ctx, text, x, y, color, size = 13, align = "center") {
   ctx.fillText(text, x, y);
 }
 
+function propTag(ctx, text, x, y) {
+  if (!text) return;
+  const width = Math.max(64, text.length * 7 + 20);
+  ctx.fillStyle = "#2c3440";
+  roundRect(ctx, x - width / 2, y - 11, width, 22, 5);
+  ctx.fill();
+  label(ctx, text, x, y, "#ffe9d2", 9);
+}
+
 function drawTree(ctx, p) {
   const cx = p.x + p.w / 2;
   const cy = p.y + p.h / 2;
@@ -145,6 +155,7 @@ function drawBench(ctx, p) {
   for (let x = p.x + 10; x < p.x + p.w - 8; x += 20) {
     ctx.fillRect(x, p.y + 10, 3, p.h - 14);
   }
+  if (p.label) propTag(ctx, p.label, p.x + p.w / 2, p.y - 18);
 }
 
 function drawCafeProps(ctx, p) {
@@ -1215,6 +1226,203 @@ function drawGreenfieldProps(ctx, p) {
     ctx.lineWidth = 2;
     ctx.strokeRect(p.x + 14, p.y + 12, p.w - 28, 28);
     label(ctx, p.label || "CAMP JOHN HAY", p.x + p.w / 2, p.y + 26, "#f2fbf0", 13);
+  } else if (p.type === "penthouse") {
+    ctx.fillStyle = "rgba(0,0,0,0.16)";
+    ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
+    ctx.fillStyle = "#533a5c";
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = "#302237";
+    ctx.fillRect(p.x, p.y, p.w, 14);
+    ctx.strokeStyle = "rgba(255,222,164,0.65)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(p.x + 10, p.y + 14);
+    ctx.quadraticCurveTo(p.x + p.w / 2, p.y + 26, p.x + p.w - 10, p.y + 14);
+    ctx.stroke();
+    for (let i = 1; i < 7; i++) {
+      ctx.fillStyle = i % 2 ? "#ffe2a0" : "#ff9fb8";
+      ctx.beginPath();
+      ctx.arc(p.x + (i * p.w) / 7, p.y + 19 + (i % 3) * 2, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#f4e4cd";
+    roundRect(ctx, p.x + 14, p.y + 22, p.w - 28, 44, 6);
+    ctx.fill();
+    ctx.strokeStyle = "#c8985a";
+    ctx.lineWidth = 2;
+    roundRect(ctx, p.x + 14, p.y + 22, p.w - 28, 44, 6);
+    ctx.stroke();
+    label(ctx, p.label || "THE PENTHOUSE", p.x + p.w / 2, p.y + 37, "#4a2a1a", 10);
+    label(ctx, p.sublabel || "", p.x + p.w / 2, p.y + 52, "#7b5a45", 7);
+    for (let i = 0; i < 3; i++) {
+      const wx = p.x + 18 + i * ((p.w - 54) / 3);
+      ctx.fillStyle = "#ffd9a0";
+      ctx.fillRect(wx, p.y + 76, 36, 24);
+      ctx.strokeStyle = "#7a4c62";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(wx, p.y + 76, 36, 24);
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.fillRect(wx + 4, p.y + 80, 10, 5);
+    }
+    for (let i = 0; i < Math.ceil(p.w / 24); i++) {
+      ctx.fillStyle = i % 2 ? "#f4e3c8" : "#a84358";
+      ctx.fillRect(p.x + i * 24, p.y + p.h - 10, 24, 10);
+    }
+    ctx.fillStyle = "#2b1a2f";
+    ctx.fillRect(p.x + p.w / 2 - 15, p.y + p.h - 36, 30, 36);
+    ctx.fillStyle = "#ffe1a3";
+    ctx.fillRect(p.x + p.w / 2 - 5, p.y + p.h - 28, 10, 12);
+  } else if (p.type === "luneta") {
+    const cx = p.x + p.w / 2;
+    ctx.fillStyle = "rgba(0,0,0,0.14)";
+    ctx.fillRect(p.x + 6, p.y + 8, p.w, p.h);
+    ctx.fillStyle = "#6d9f5c";
+    roundRect(ctx, p.x, p.y, p.w, p.h, 16);
+    ctx.fill();
+    ctx.fillStyle = "#81b46d";
+    roundRect(ctx, p.x + 4, p.y + 4, p.w - 8, p.h - 8, 12);
+    ctx.fill();
+    ctx.fillStyle = "#e4d4b2";
+    roundRect(ctx, cx - 21, p.y + 84, 42, p.h - 84, 6);
+    ctx.fill();
+    for (const side of [-1, 1]) {
+      const tx = cx + side * 68;
+      ctx.fillStyle = "#6d4a31";
+      ctx.fillRect(tx - 3, p.y + 86, 6, 20);
+      ctx.fillStyle = "#3f7038";
+      ctx.beginPath();
+      ctx.arc(tx, p.y + 72, 21, 0, Math.PI * 2);
+      ctx.arc(tx - 14, p.y + 82, 14, 0, Math.PI * 2);
+      ctx.arc(tx + 14, p.y + 82, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#548c46";
+      ctx.beginPath();
+      ctx.arc(tx - 5, p.y + 64, 9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#7b808c";
+    ctx.fillRect(cx - 9, p.y + 48, 18, 70);
+    ctx.beginPath();
+    ctx.moveTo(cx - 9, p.y + 48);
+    ctx.lineTo(cx, p.y + 27);
+    ctx.lineTo(cx + 9, p.y + 48);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#666b78";
+    ctx.fillRect(cx - 17, p.y + 116, 34, 9);
+    ctx.fillRect(cx - 25, p.y + 125, 50, 10);
+    ctx.fillStyle = "#ffe5a6";
+    ctx.beginPath();
+    ctx.arc(cx, p.y + 62, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    for (const [fx, fy] of [
+      [p.x + 26, p.y + 116],
+      [p.x + p.w - 30, p.y + 108],
+      [p.x + 40, p.y + 126],
+    ]) {
+      ctx.beginPath();
+      ctx.arc(fx, fy, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    propTag(ctx, p.label || "LUNETA PARK", cx, p.y - 14);
+  } else if (p.type === "makeup-bench") {
+    drawBench(ctx, p);
+    ctx.fillStyle = "#fff4e8";
+    roundRect(ctx, p.x + 20, p.y - 5, 13, 11, 3);
+    ctx.fill();
+    roundRect(ctx, p.x + p.w - 33, p.y - 5, 13, 11, 3);
+    ctx.fill();
+    ctx.fillStyle = "#e9879f";
+    const hx = p.x + p.w / 2;
+    const hy = p.y - 4;
+    ctx.beginPath();
+    ctx.moveTo(hx, hy + 8);
+    ctx.bezierCurveTo(hx - 12, hy - 1, hx - 6, hy - 9, hx, hy - 2);
+    ctx.bezierCurveTo(hx + 6, hy - 9, hx + 12, hy - 1, hx, hy + 8);
+    ctx.fill();
+    propTag(ctx, p.label || "OKAY NA TAYO", p.x + p.w / 2, p.y - 26);
+  } else if (p.type === "swing") {
+    const cx = p.x + p.w / 2;
+    const base = p.y + p.h - 6;
+    ctx.fillStyle = "rgba(0,0,0,0.16)";
+    ctx.beginPath();
+    ctx.ellipse(cx, base + 2, p.w * 0.42, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#6b4a36";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(p.x + 10, base);
+    ctx.lineTo(cx, p.y + 22);
+    ctx.lineTo(p.x + p.w - 10, base);
+    ctx.moveTo(p.x + 8, p.y + 22);
+    ctx.lineTo(p.x + p.w - 8, p.y + 22);
+    ctx.stroke();
+    ctx.lineCap = "butt";
+    for (const offset of [-p.w * 0.18, p.w * 0.18]) {
+      const sx = cx + offset;
+      ctx.strokeStyle = "#d8cbb3";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx - 8, p.y + 22);
+      ctx.lineTo(sx - 8, p.y + p.h * 0.64);
+      ctx.moveTo(sx + 8, p.y + 22);
+      ctx.lineTo(sx + 8, p.y + p.h * 0.64);
+      ctx.stroke();
+      ctx.fillStyle = "#c96d7c";
+      roundRect(ctx, sx - 15, p.y + p.h * 0.64, 30, 8, 3);
+      ctx.fill();
+    }
+    propTag(ctx, p.label || "SWING SET", cx, p.y - 14);
+  } else if (p.type === "pond") {
+    const cx = p.x + p.w / 2;
+    const cy = p.y + p.h / 2;
+    ctx.fillStyle = "rgba(0,0,0,0.14)";
+    ctx.beginPath();
+    ctx.ellipse(cx + 3, cy + 5, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#4f95a8";
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#79bdd0";
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, p.w / 2 - 10, p.h / 2 - 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 20 + i * 14, 4 + i * 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    propTag(ctx, p.label || "DUCK POND", cx, p.y - 14);
+  } else if (p.type === "lawn") {
+    ctx.fillStyle = "#7fae66";
+    roundRect(ctx, p.x, p.y, p.w, p.h, 16);
+    ctx.fill();
+    ctx.strokeStyle = "#9dc884";
+    ctx.lineWidth = 2;
+    roundRect(ctx, p.x + 2, p.y + 2, p.w - 4, p.h - 4, 14);
+    ctx.stroke();
+    ctx.fillStyle = "#f0a7bb";
+    roundRect(ctx, p.x + p.w / 2 - 46, p.y + p.h - 44, 92, 30, 8);
+    ctx.fill();
+    ctx.fillStyle = "#ffd8c2";
+    roundRect(ctx, p.x + p.w / 2 - 36, p.y + p.h - 37, 72, 16, 5);
+    ctx.fill();
+    ctx.fillStyle = "#ffe29a";
+    ctx.beginPath();
+    ctx.arc(p.x + p.w - 30, p.y + 28, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f6d488";
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.arc(p.x + 22 + i * 16, p.y + 54 + (i % 2) * 8, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    propTag(ctx, p.label || "SOUTH LAWN", p.x + p.w / 2, p.y - 14);
   } else if (p.type === "bench") {
     drawBench(ctx, p);
   } else if (p.type === "tree") {
@@ -1252,6 +1460,17 @@ export function drawWorld(ctx, scene, map) {
   if (map.type === "mindoro-carnival") {
     drawMindoroCarnivalWorld(ctx, map);
     drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "month2") {
+    drawMonth2World(ctx, map);
+    drawExit(ctx, map);
+    return;
+  }
+
+  if (map.type === "penthouse-date") {
+    drawPenthouseDateWorld(ctx, map);
     return;
   }
 

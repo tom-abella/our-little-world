@@ -91,13 +91,17 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
   assert.equal(zion.memories.length, 2);
   const zionView = memoryTarget(zion.memories[1], zion);
   assert.equal(zionView.memory.id, "mindoro-zion-view-memory");
+  assert.equal(zionView.landmark?.type, "mountain-seat");
   assert.ok(canReach(zion, zionView, zionView.radius), "Mt. Zion view memory is reachable");
+  const beachFamily = memoryTarget(beach.memories[1], beach);
+  assert.equal(beachFamily.landmark?.type, "beach-family");
+  assert.ok(canReach(beach, beachFamily, beachFamily.radius), "Aroma Beach family memory is reachable");
 
   const carnival = mapForScene("mindoro-carnival");
   assert.equal(carnival.returnScene, "mindoro-terminal");
   assert.deepEqual(
     carnival.memories.map((memory) => memoryTarget(memory, carnival).landmark?.type).sort(),
-    ["carnival-kape", "horror-train"],
+    ["carnival-fence", "carnival-kape", "horror-train"],
   );
   for (const memory of carnival.memories) {
     const target = memoryTarget(memory, carnival);
@@ -329,8 +333,10 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
     MINDORO_TOUR.map((stop) => stop.memoryId),
     [
       "mindoro-beach-memory",
+      "mindoro-beach-family-memory",
       "mindoro-zion-memory",
       "mindoro-zion-view-memory",
+      "mindoro-carnival-memory",
       "mindoro-train-memory",
       "mindoro-kape-memory",
     ],
@@ -366,10 +372,8 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
 
   for (const stop of MINDORO_TOUR) {
     const room = mapForScene(stop.scene);
-    assert.ok(
-      room.memories.some((memory) => memory.id === stop.memoryId),
-      `${stop.memoryId} lives in ${stop.scene}`,
-    );
+    const memory = room.memories.find((item) => item.id === stop.memoryId);
+    assert.ok(memory, `${stop.memoryId} lives in ${stop.scene}`);
     assert.ok(canReach(room, stop.tom, 10), `${stop.memoryId} Tom spot is walkable`);
     assert.ok(stop.path?.length, `${stop.memoryId} has a lead path`);
     assert.deepEqual(stop.path.at(-1), stop.tom);
@@ -379,5 +383,105 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
         `${stop.memoryId} path waypoint ${point.x},${point.y} is walkable`,
       );
     }
+    const target = memoryTarget(memory, room);
+    assert.ok(
+      targetDistance(target, stop.tom.x, stop.tom.y) < target.radius,
+      `${stop.memoryId} Tom waits next to the interaction target`,
+    );
+  }
+});
+
+test("Month 2 is open early and every memory is an interactive landmark", async () => {
+  const stage = STAGES.find((item) => item.id === 2);
+  assert.equal(stage.unlockedOverride, true, "Month 2 is intentionally opened early");
+  assert.equal(mapForScene(2).type, "month2");
+  const map = mapForScene(2);
+  assert.equal(map.props.find((prop) => prop.type === "megamall")?.label, "SM GRAND CENTRAL");
+  const landmarks = {
+    "mem-2-house": "house",
+    "mem-2-away": "makeup-bench",
+    "mem-2-year-end": "penthouse",
+    "mem-2-luneta": "luneta",
+  };
+  assert.equal(stage.memories.length, Object.keys(landmarks).length);
+  for (const [id, type] of Object.entries(landmarks)) {
+    const memory = stage.memories.find((item) => item.id === id);
+    assert.ok(memory, `${id} exists`);
+    const target = memoryTarget(memory, map);
+    assert.equal(target.landmark?.type, type);
+    assert.ok(canReach(map, target, target.radius), `${id} is reachable at its landmark`);
+  }
+  assert.ok(!map.props.some((prop) => ["swing", "pond", "bench", "lawn"].includes(prop.type)));
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-house").caption,
+    /mini live in natin kasi walang pasok kinabukasan/i,
+  );
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-luneta").caption,
+    /Los Baños, Laguna/i,
+  );
+  for (const id of ["mem-2-house", "mem-2-away", "mem-2-year-end", "mem-2-luneta"]) {
+    const memory = stage.memories.find((item) => item.id === id);
+    assert.ok(memory, `${id} exists`);
+    assert.ok(memory.lines?.length, `${id} has dialogue lines`);
+    const image = await readFile(new URL(`../public${memory.imageUrl}`, import.meta.url));
+    assert.ok(image.length > 0, `${id} has its photo`);
+  }
+});
+
+test("Year-End Date enters a cinematic Penthouse restaurant scene", () => {
+  const memory = STAGES.find((stage) => stage.id === 2).memories.find(
+    (item) => item.id === "mem-2-year-end",
+  );
+  assert.equal(memory.scene, "penthouse-date");
+  const room = mapForScene("penthouse-date");
+  assert.equal(room.returnScene, undefined);
+  assert.equal(room.cinematic, true);
+  assert.equal(room.memories.length, 1);
+  const target = memoryTarget(room.memories[0], room);
+  assert.equal(target.landmark?.type, "gift-table");
+  assert.ok(canReach(room, target, target.radius), "the gift table is reachable from spawn");
+});
+
+test("every Mindoro memory has its own interaction and photo", async () => {
+  for (const scene of ["aroma-beach", "mindoro-zion", "mindoro-carnival"]) {
+    const room = mapForScene(scene);
+    for (const memory of room.memories) {
+      const target = memoryTarget(memory, room);
+      assert.ok(target.landmark, `${memory.id} has a landmark interaction`);
+      assert.ok(canReach(room, target, target.radius), `${memory.id} is reachable`);
+      const image = await readFile(new URL(`../public${memory.imageUrl}`, import.meta.url));
+      assert.ok(image.length > 0, `${memory.id} has its own photo`);
+    }
+  }
+});
+
+test("Month 2 story tour leads through every Month 2 memory in order", async () => {
+  const { MONTH_TWO_TOUR } = await import(
+    asModule(await readFile(new URL("../src/data/tours.js", import.meta.url), "utf8"))
+  );
+  assert.deepEqual(
+    MONTH_TWO_TOUR.map((stop) => stop.memoryId),
+    ["mem-2-house", "mem-2-luneta", "mem-2-away", "mem-2-year-end"],
+  );
+  const room = mapForScene(2);
+  const stage = STAGES.find((item) => item.id === 2);
+  for (const stop of MONTH_TWO_TOUR) {
+    const memory = stage.memories.find((item) => item.id === stop.memoryId);
+    assert.ok(memory, `${stop.memoryId} exists`);
+    assert.ok(canReach(room, stop.tom, 10), `${stop.memoryId} Tom spot is walkable`);
+    assert.ok(stop.path.length > 0, `${stop.memoryId} has a path`);
+    assert.deepEqual(stop.path.at(-1), stop.tom);
+    for (const point of stop.path) {
+      assert.ok(
+        canReach(room, point, 10),
+        `${stop.memoryId} waypoint ${point.x},${point.y} is walkable`,
+      );
+    }
+    const target = memoryTarget(memory, room);
+    assert.ok(
+      targetDistance(target, stop.tom.x, stop.tom.y) < target.radius,
+      `Tom waits within reach of ${stop.memoryId}`,
+    );
   }
 });

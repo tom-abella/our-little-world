@@ -1,5 +1,13 @@
 import { create } from "zustand";
 import { STAGES, isStageUnlocked, formatUnlockDate } from "@/data/stages";
+import {
+  MONTH_ONE_TOUR,
+  MONTH_ONE_STEP,
+  MONTH_TWO_TOUR,
+  BAGUIO_TOUR,
+  MINDORO_TOUR,
+  MINDORO_SCENES,
+} from "@/data/tours";
 
 export const useGame = create((set, get) => ({
   started: false,
@@ -16,6 +24,8 @@ export const useGame = create((set, get) => ({
   monthOneInvited: false,
   monthOneStep: 0,
   monthOnePhase: "idle",
+  monthTwoStep: 0,
+  monthTwoPhase: "idle",
   monthOneClosing: false,
   pendingMonthOneClosing: false,
   baguioStep: 0,
@@ -50,6 +60,8 @@ export const useGame = create((set, get) => ({
       prologuePhase: "idle",
       monthOneStep: 0,
       monthOnePhase: "idle",
+      monthTwoStep: 0,
+      monthTwoPhase: "idle",
       monthOneInvited: false,
       monthOnePrompt: false,
       pendingContinuePrompt: false,
@@ -76,6 +88,8 @@ export const useGame = create((set, get) => ({
       prologuePhase: "done",
       monthOneStep: 0,
       monthOnePhase: "idle",
+      monthTwoStep: 0,
+      monthTwoPhase: "idle",
       monthOneInvited: true,
       monthOnePrompt: false,
       pendingContinuePrompt: false,
@@ -100,6 +114,43 @@ export const useGame = create((set, get) => ({
       choosingSheriden: false,
       sheridenMemoryDone: false,
     }),
+  startStoryAtMonthTwo: () =>
+    set({
+      storyStartPrompt: false,
+      storyMode: true,
+      scene: 2,
+      recruited: true,
+      tourStage: "done",
+      prologueStep: 0,
+      prologuePhase: "done",
+      monthOneStep: 0,
+      monthOnePhase: "done",
+      monthTwoStep: 0,
+      monthTwoPhase: "idle",
+      monthOneInvited: false,
+      monthOnePrompt: false,
+      pendingContinuePrompt: false,
+      monthOneClosing: false,
+      pendingMonthOneClosing: false,
+      baguioStep: 0,
+      baguioPhase: "done",
+      mindoroStep: 0,
+      mindoroPhase: "done",
+      mindoroTravelTo: null,
+      dialogue: {
+        speaker: "Tom",
+        lines: [
+          { speaker: "Tom", text: "Tara sa Month 2, babe. Balikan natin yung mga little adventures natin." },
+          { speaker: "Micah", text: "Tara, babe. Lead the way, guide." },
+        ],
+        index: 0,
+        after: null,
+        afterMemory: null,
+      },
+      modal: null,
+      choosingSheriden: false,
+      sheridenMemoryDone: false,
+    }),
   startFreeMode: () =>
     set({
       storyModePrompt: false,
@@ -111,6 +162,8 @@ export const useGame = create((set, get) => ({
       prologuePhase: "done",
       monthOneStep: 0,
       monthOnePhase: "done",
+      monthTwoStep: 0,
+      monthTwoPhase: "done",
       monthOneInvited: false,
       baguioStep: 0,
       baguioPhase: "idle",
@@ -182,6 +235,115 @@ export const useGame = create((set, get) => ({
   startMonthOneTour: () => set({ monthOneStep: 0, monthOnePhase: "lead" }),
   setMonthOneProgress: (monthOneStep, monthOnePhase) =>
     set({ monthOneStep, monthOnePhase }),
+  startMonthTwoTour: () => set({ monthTwoStep: 0, monthTwoPhase: "lead" }),
+  setMonthTwoProgress: (monthTwoStep, monthTwoPhase) =>
+    set({ monthTwoStep, monthTwoPhase }),
+  skipStoryStep: () =>
+    set((state) => {
+      const cleared = { dialogue: null, modal: null };
+      if (
+        state.scene === 0 &&
+        (state.prologuePhase === "lead" || state.prologuePhase === "at")
+      ) {
+        const prologueMemories = STAGES.find((stage) => stage.id === 0)?.memories || [];
+        const last = state.prologueStep >= prologueMemories.length - 1;
+        return last
+          ? {
+            ...cleared,
+            prologuePhase: "done",
+            pendingContinuePrompt: true,
+          }
+          : {
+            ...cleared,
+            prologueStep: state.prologueStep + 1,
+            prologuePhase: "lead",
+          };
+      }
+      if (
+        state.scene === 2 &&
+        (state.monthTwoPhase === "lead" || state.monthTwoPhase === "at")
+      ) {
+        const last = state.monthTwoStep >= MONTH_TWO_TOUR.length - 1;
+        return last
+          ? { ...cleared, monthTwoPhase: "done" }
+          : {
+            ...cleared,
+            monthTwoStep: state.monthTwoStep + 1,
+            monthTwoPhase: "lead",
+          };
+      }
+      if (
+        state.scene === 1 &&
+        (state.monthOnePhase === "lead" || state.monthOnePhase === "at")
+      ) {
+        const last = state.monthOneStep >= MONTH_ONE_TOUR.length - 1;
+        if (last) return { ...cleared, monthOnePhase: "done" };
+        const nextStep = state.monthOneStep + 1;
+        const currentStop = MONTH_ONE_TOUR[state.monthOneStep];
+        const nextStop = MONTH_ONE_TOUR[nextStep];
+        if (
+          currentStop?.kind === "mindoro-door" ||
+          nextStop?.kind === "mindoro-door"
+        ) {
+          // Skipping into Mindoro enters the ferry terminal instead of
+          // skipping past the whole Mindoro segment.
+          return {
+            ...cleared,
+            monthOneStep: MONTH_ONE_STEP.mindoroDoor,
+            monthOnePhase: "at",
+            scene: "mindoro-terminal",
+            mindoroStep: 0,
+            mindoroPhase: "at",
+            mindoroTravelTo: null,
+          };
+        }
+        return {
+          ...cleared,
+          monthOneStep: nextStep,
+          monthOnePhase: "lead",
+        };
+      }
+      if (
+        state.scene === "baguio-trip" &&
+        (state.baguioPhase === "lead" || state.baguioPhase === "at")
+      ) {
+        const last = state.baguioStep >= BAGUIO_TOUR.length - 1;
+        return last
+          ? { ...cleared, baguioPhase: "done" }
+          : {
+            ...cleared,
+            baguioStep: state.baguioStep + 1,
+            baguioPhase: "lead",
+          };
+      }
+      if (
+        MINDORO_SCENES.includes(state.scene) &&
+        state.monthOnePhase !== "done" &&
+        (state.mindoroPhase === "lead" || state.mindoroPhase === "at")
+      ) {
+        const last = state.mindoroStep >= MINDORO_TOUR.length - 1;
+        if (last) {
+          return {
+            ...cleared,
+            mindoroPhase: "done",
+            monthOneStep: MONTH_ONE_STEP.final,
+            monthOnePhase: "lead",
+          };
+        }
+        const nextStep = state.mindoroStep + 1;
+        const nextStop = MINDORO_TOUR[nextStep];
+        if (nextStop.scene === state.scene) {
+          return { ...cleared, mindoroStep: nextStep, mindoroPhase: "lead" };
+        }
+        return {
+          ...cleared,
+          mindoroStep: nextStep,
+          mindoroPhase: "at",
+          mindoroTravelTo: nextStop.scene,
+        };
+      }
+      return cleared;
+    }),
   startBaguioTour: () => set({ baguioStep: 0, baguioPhase: "lead" }),
   setBaguioProgress: (baguioStep, baguioPhase) =>
     set({ baguioStep, baguioPhase }),
@@ -231,6 +393,7 @@ export const useGame = create((set, get) => ({
   closeModal: () =>
     set((state) => ({
       modal: null,
+      ...(state.scene === "penthouse-date" ? { scene: 2 } : {}),
       monthOnePrompt: state.monthOnePrompt || state.pendingContinuePrompt,
       pendingContinuePrompt: false,
       monthOneClosing: state.monthOneClosing || state.pendingMonthOneClosing,

@@ -165,6 +165,94 @@ export function drawMindoroTerminal(ctx) {
   ctx.fillText("OCCIDENTAL MINDORO FERRY TERMINAL", 40, 360);
 }
 
+function drawMountainSeat(ctx, p) {
+  const { x, y, w, h } = p;
+  const cx = x + w / 2;
+  const cy = y + h / 2 + 4;
+  ctx.fillStyle = "rgba(35,25,15,.2)";
+  ctx.beginPath();
+  ctx.ellipse(cx, y + h - 2, w * 0.43, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Natural soil mound on the mountain.
+  ctx.fillStyle = "#966744";
+  ctx.beginPath();
+  ctx.moveTo(x + 8, y + h - 8);
+  ctx.quadraticCurveTo(x + 18, y + 24, x + 62, y + 18);
+  ctx.quadraticCurveTo(cx - 8, y + 2, x + w - 58, y + 18);
+  ctx.quadraticCurveTo(x + w - 10, y + 30, x + w - 6, y + h - 12);
+  ctx.quadraticCurveTo(cx, y + h + 6, x + 8, y + h - 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#b58659";
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 2, w * 0.3, h * 0.24, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(110,74,46,.35)";
+  for (const [dx, dy, r] of [[-48, -16, 3], [38, 16, 2.5], [-20, 24, 2], [58, -12, 2.5]]) {
+    ctx.beginPath();
+    ctx.arc(cx + dx, cy + dy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Golden and green mountain grass tufts around the soil.
+  const grassColors = ["#c6a14f", "#d6b761", "#e2c773", "#7b9953", "#93ad62"];
+  for (let i = 0; i < 46; i++) {
+    const gx = x + 10 + ((i * 37) % (w - 20));
+    const gy = y + 22 + ((i * 53) % (h - 32));
+    const nx = (gx - cx) / (w * 0.24);
+    const ny = (gy - cy) / (h * 0.19);
+    if (nx * nx + ny * ny < 0.65) continue;
+    ctx.strokeStyle = grassColors[i % grassColors.length];
+    ctx.lineWidth = i % 3 === 0 ? 2 : 1.4;
+    ctx.lineCap = "round";
+    for (let b = 0; b < 3; b++) {
+      const bx = gx + b * 3 - 3;
+      const bh = 8 + ((i * 7 + b * 5) % 10);
+      ctx.beginPath();
+      ctx.moveTo(bx, gy + 4);
+      ctx.quadraticCurveTo(bx + (b - 1) * 4, gy - bh / 2, bx + (b - 1) * 6, gy - bh);
+      ctx.stroke();
+    }
+  }
+  ctx.lineCap = "butt";
+
+  // Wildflowers and a few grass blades on the bare soil seat.
+  for (const [fx, fy, color] of [
+    [x + 32, y + 52, "#f5b0c4"],
+    [x + w - 34, y + 46, "#ffe2a0"],
+    [x + 46, y + h - 24, "#f7c0cf"],
+    [cx + 58, y + h - 26, "#ffe9c2"],
+  ]) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(fx + Math.cos(a) * 3, fy + Math.sin(a) * 3, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#ffe6a0";
+    ctx.beginPath();
+    ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (const [bx, by, s] of [[cx - 54, cy - 20, 1], [cx + 48, cy - 16, 0.8]]) {
+    ctx.fillStyle = "#e989a4";
+    ctx.beginPath();
+    ctx.moveTo(bx, by + 7 * s);
+    ctx.bezierCurveTo(bx - 11 * s, by - 1, bx - 6 * s, by - 9 * s, bx, by - 3 * s);
+    ctx.bezierCurveTo(bx + 6 * s, by - 9 * s, bx + 11 * s, by - 1, bx, by + 7 * s);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = "#2c3440";
+  rounded(ctx, cx - 64, y - 12, 128, 22, 6, "#2c3440");
+  ctx.fillStyle = "#ffe9d2";
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("MOUNTAIN SOIL", cx, y + 3);
+}
+
 export function drawMindoroZion(ctx, map) {
   const sky = ctx.createLinearGradient(0, 0, 0, 220);
   sky.addColorStop(0, "#8fd3e8");
@@ -249,10 +337,11 @@ export function drawMindoroZion(ctx, map) {
   ctx.fillStyle = "#f8ead2";
   ctx.font = "bold 12px ui-monospace, monospace";
   ctx.textAlign = "left";
-  ctx.fillText("MT. ZION · OCCIDENTAL MINDORO", 40, 336);
+  ctx.fillText("MT. ZION · OCCIDENTAL MINDORO", 300, 336);
 
   for (const prop of map.props) {
     if (prop.type === "mindoro-bike") drawMotorbike(ctx, prop);
+    else if (prop.type === "mountain-seat") drawMountainSeat(ctx, prop);
   }
 }
 
@@ -337,7 +426,7 @@ export function drawMindoroBeach(ctx, map) {
   }
 
   // Beach umbrella
-  for (const [ux, uy, color] of [[140, 350, "#e8836a"], [820, 400, "#5f9fb4"]]) {
+  for (const [ux, uy, color] of [[560, 360, "#5f9fb4"]]) {
     ctx.fillStyle = "#8c6a48";
     ctx.fillRect(ux - 2, uy + 14, 4, 44);
     ctx.fillStyle = color;
@@ -357,11 +446,192 @@ export function drawMindoroBeach(ctx, map) {
   ctx.fillStyle = "#f8ead2";
   ctx.font = "bold 12px ui-monospace, monospace";
   ctx.textAlign = "left";
-  ctx.fillText("AROMA BEACH · OCCIDENTAL MINDORO", 40, 322);
+  ctx.fillText("AROMA BEACH · OCCIDENTAL MINDORO", 380, 322);
 
   for (const prop of map.props) {
-    if (prop.type === "beach-friends") drawCrowd(ctx, prop);
+    if (prop.type === "beach-friends") drawBeachFriends(ctx, prop);
+    else if (prop.type === "beach-family") drawBeachFamily(ctx, prop);
   }
+}
+
+function drawSittingFriend(ctx, x, y, s, shirt, hair, skin, extra = {}) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.fillStyle = "rgba(20,16,18,.25)";
+  ctx.beginPath();
+  ctx.ellipse(4, 4, 24, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Legs folded on the pavement.
+  rounded(ctx, -10, -10, 38, 13, 6, "#3e3b49");
+  rounded(ctx, 14, -2, 24, 11, 5, "#514d5e");
+  rounded(ctx, -12, -34, 24, 30, 9, shirt);
+  // Arms.
+  rounded(ctx, -17, -29, 9, 22, 4, shirt);
+  rounded(ctx, 9, -29, 9, 22, 4, shirt);
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.arc(-14, -7, 4, 0, Math.PI * 2);
+  ctx.arc(14, -7, 4, 0, Math.PI * 2);
+  ctx.fill();
+  // Head.
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.arc(0, -45, 10.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = hair;
+  ctx.beginPath();
+  ctx.arc(0, -47, 10.5, Math.PI, Math.PI * 2);
+  ctx.quadraticCurveTo(8, -44, 4, -41);
+  ctx.quadraticCurveTo(-5, -43, -10, -41);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#2d2130";
+  ctx.beginPath();
+  ctx.arc(-3.5, -45, 1.4, 0, Math.PI * 2);
+  ctx.arc(3.5, -45, 1.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#8a4658";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(0, -42, 3, 0.2, Math.PI - 0.2);
+  ctx.stroke();
+  if (extra.phone) {
+    rounded(ctx, 11, -64, 13, 19, 3, "#23252e");
+    ctx.fillStyle = "#8fd9d2";
+    rounded(ctx, 13, -62, 9, 14, 2, "#8fd9d2");
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(15, -44, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (extra.drink) {
+    ctx.fillStyle = "rgba(245,248,252,.92)";
+    ctx.beginPath();
+    ctx.moveTo(13, -42);
+    ctx.lineTo(23, -42);
+    ctx.lineTo(21, -27);
+    ctx.lineTo(15, -27);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#d46f88";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(18, -42);
+    ctx.lineTo(20, -54);
+    ctx.stroke();
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(15, -30, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawBeachFriends(ctx, p) {
+  const { x, y, w, h } = p;
+  const cx = x + w / 2;
+  rounded(ctx, x + 5, y + 12, w, h - 10, 14, "rgba(32,25,22,.22)");
+  // Concrete pavement/road where the barkada sits.
+  rounded(ctx, x, y + 10, w, h - 10, 12, "#747b7e");
+  rounded(ctx, x + 5, y + 15, w - 10, h - 20, 9, "#92999a");
+  ctx.fillStyle = "#c9c6bb";
+  ctx.fillRect(x + 6, y + 14, w - 12, 5);
+  ctx.strokeStyle = "rgba(70,74,76,.35)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x + 28, y + h - 10);
+  ctx.lineTo(x + 66, y + 32);
+  ctx.moveTo(x + 198, y + h - 12);
+  ctx.lineTo(x + 232, y + 26);
+  ctx.moveTo(x + 118, y + 44);
+  ctx.lineTo(x + 142, y + 54);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,.16)";
+  for (const [dx, dy] of [[34, 78], [96, 88], [166, 70], [238, 86], [216, 52]]) {
+    ctx.beginPath();
+    ctx.arc(x + dx, y + dy, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Six friends sitting together on the pavement, like a barkada selfie.
+  const friends = [
+    [30, 86, 0.96, "#9cb86a", "#3b2a1f", "#f2c9a7", { phone: true }],
+    [70, 80, 1, "#2c2c34", "#2f2520", "#f2c9a7", {}],
+    [108, 88, 0.94, "#2e2f38", "#3b2a1f", "#f6d0b3", {}],
+    [148, 78, 1.02, "#606c72", "#2f2520", "#eabf9d", {}],
+    [190, 82, 0.98, "#5d5f68", "#c7b8e6", "#f6d0b3", {}],
+    [238, 88, 0.96, "#4f6fd0", "#2f2520", "#f2c9a7", { drink: true }],
+  ];
+  for (const [dx, dy, s, shirt, hair, skin, extra] of friends) {
+    drawSittingFriend(ctx, x + dx, y + dy, s, shirt, hair, skin, extra);
+  }
+  // Small heart between the group.
+  ctx.fillStyle = "#e97f9b";
+  ctx.beginPath();
+  ctx.moveTo(cx, y + 54);
+  ctx.bezierCurveTo(cx - 9, y + 46, cx - 4, y + 40, cx, y + 45);
+  ctx.bezierCurveTo(cx + 4, y + 40, cx + 9, y + 46, cx, y + 54);
+  ctx.fill();
+  ctx.fillStyle = "#2c3440";
+  rounded(ctx, cx - 58, y - 10, 116, 22, 6, "#2c3440");
+  ctx.fillStyle = "#ffe9d2";
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("WITH FRIENDS", cx, y + 5);
+}
+
+function drawBeachPerson(ctx, x, feet, s, shirt, hair = "#33251d") {
+  ctx.fillStyle = "rgba(0,0,0,.2)";
+  ctx.beginPath();
+  ctx.ellipse(x, feet + 2, 12 * s, 4 * s, 0, 0, Math.PI * 2);
+  ctx.fill();
+  rounded(ctx, x - 7 * s, feet - 26 * s, 14 * s, 24 * s, 5, shirt);
+  ctx.fillStyle = "#f2c9a7";
+  ctx.beginPath();
+  ctx.arc(x, feet - 32 * s, 6 * s, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = hair;
+  ctx.beginPath();
+  ctx.arc(x, feet - 34 * s, 6 * s, Math.PI, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawBeachFamily(ctx, p) {
+  const { x, y, w, h } = p;
+  const cx = x + w / 2;
+  rounded(ctx, x + 4, y + 22, w, h - 18, 16, "rgba(42,30,20,.18)");
+  rounded(ctx, x + 6, y + 16, w - 12, h - 20, 14, "#f1b7c2");
+  rounded(ctx, x + 12, y + 22, w - 24, h - 32, 10, "#fbe4dc");
+  ctx.fillStyle = "rgba(255,255,255,.32)";
+  for (let i = 0; i < 5; i++) {
+    ctx.fillRect(x + 22 + i * 42, y + 24, 12, h - 36);
+  }
+  // Picnic table with food.
+  const ty = y + h - 36;
+  rounded(ctx, cx - 56, ty - 8, 112, 30, 9, "#a06f4f");
+  rounded(ctx, cx - 50, ty - 4, 100, 20, 7, "#e7c9aa");
+  for (const [dx, color] of [[-32, "#d9685a"], [-4, "#8dbb6a"], [26, "#f0b85a"], [44, "#fff1d4"]]) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(cx + dx, ty + 4, 11, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.strokeStyle = "#fff4e3";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 10, ty + 2);
+  ctx.quadraticCurveTo(cx, ty - 12, cx + 12, ty + 2);
+  ctx.stroke();
+  drawBeachPerson(ctx, x + 28, y + 74, 0.92, "#e88a9d", "#3b2a1f");
+  drawBeachPerson(ctx, x + 58, y + 48, 0.98, "#7fb0d8", "#2f2520");
+  drawBeachPerson(ctx, x + w - 58, y + 48, 0.98, "#f2c15c", "#3b2a1f");
+  drawBeachPerson(ctx, x + w - 28, y + 74, 0.92, "#8cc9a5", "#2f2520");
+  ctx.fillStyle = "#2c3440";
+  rounded(ctx, cx - 54, y - 14, 108, 22, 6, "#2c3440");
+  ctx.fillStyle = "#ffe9d2";
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("FAMILY REUNION", cx, y + 1);
 }
 
 function drawFerrisWheel(ctx) {
@@ -528,6 +798,158 @@ function drawKapeCart(ctx, p) {
   ctx.fillText("KAPE", p.x + p.w / 2, p.y + p.h + 12);
 }
 
+function drawCarnivalFence(ctx, p) {
+  const { x, y, w, h } = p;
+  const cx = x + w / 2;
+  ctx.fillStyle = "rgba(0,0,0,.28)";
+  ctx.beginPath();
+  ctx.ellipse(cx, y + h + 4, w * 0.43, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,214,138,.12)";
+  ctx.beginPath();
+  ctx.ellipse(cx, y + 46, w * 0.46, 42, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Colorful spinning ride behind the barrier fence.
+  const hubX = x + w - 58;
+  const hubY = y + 36;
+  const rideColors = ["#ef7d4e", "#7cc26b", "#f0c24e", "#d87ab8", "#5fb4d4"];
+  ctx.strokeStyle = "#5f9a74";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(hubX, hubY);
+  ctx.lineTo(hubX, y + h - 8);
+  ctx.stroke();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+    const ex = hubX + Math.cos(a) * 38;
+    const ey = hubY + Math.sin(a) * 30;
+    ctx.strokeStyle = i % 2 ? "#5f9a74" : "#d7b64d";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(hubX, hubY);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+    rounded(ctx, ex - 12, ey - 7, 24, 15, 6, rideColors[i % rideColors.length]);
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.beginPath();
+    ctx.arc(ex - 4, ey - 2, 2.4, 0, Math.PI * 2);
+    ctx.arc(ex + 4, ey + 1, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#e7c85c";
+  ctx.beginPath();
+  ctx.arc(hubX, hubY, 9, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Metal barrier fence.
+  ctx.fillStyle = "#424a4f";
+  ctx.fillRect(x + 4, y + 46, w - 8, 4);
+  ctx.fillRect(x + 4, y + h - 20, w - 8, 4);
+  ctx.fillStyle = "#929da2";
+  for (let bx = x + 12; bx < x + w - 8; bx += 14) {
+    ctx.fillRect(bx, y + 46, 2.5, h - 62);
+  }
+  ctx.fillStyle = "rgba(255,255,255,.28)";
+  ctx.fillRect(x + 4, y + 47, w - 8, 1.5);
+  ctx.strokeStyle = "#4b555a";
+  ctx.lineWidth = 5;
+  for (const px of [x + 12, x + w - 16]) {
+    ctx.beginPath();
+    ctx.moveTo(px, y + 40);
+    ctx.lineTo(px, y + h - 8);
+    ctx.stroke();
+  }
+
+  // String lights along the top.
+  ctx.strokeStyle = "rgba(255,224,160,.55)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x + 4, y + 10);
+  ctx.quadraticCurveTo(cx, y + 24, x + w - 4, y + 6);
+  ctx.stroke();
+  for (let i = 1; i < 8; i++) {
+    const t = i / 8;
+    const lx = (1 - t) * (1 - t) * (x + 4) + 2 * (1 - t) * t * cx + t * t * (x + w - 4);
+    const ly = (1 - t) * (1 - t) * (y + 10) + 2 * (1 - t) * t * (y + 24) + t * t * (y + 6);
+    ctx.fillStyle = i % 2 ? "#ffe6a6" : "#ffb3c8";
+    ctx.beginPath();
+    ctx.arc(lx, ly + 3, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Girl in a denim jacket holding hands inside the carnival.
+  const gx = x + 78;
+  const gy = y + h - 10;
+  ctx.fillStyle = "#b89be0";
+  ctx.beginPath();
+  ctx.ellipse(gx, gy - 63, 24, 29, 0, 0, Math.PI * 2);
+  ctx.fill();
+  rounded(ctx, gx - 22, gy - 53, 44, 49, 12, "#4c5a6a");
+  rounded(ctx, gx - 9, gy - 48, 18, 34, 5, "#f0e8e0");
+  ctx.fillStyle = "#3d4959";
+  ctx.beginPath();
+  ctx.moveTo(gx - 12, gy - 51);
+  ctx.lineTo(gx - 2, gy - 28);
+  ctx.lineTo(gx - 13, gy - 24);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(gx + 12, gy - 51);
+  ctx.lineTo(gx + 2, gy - 28);
+  ctx.lineTo(gx + 13, gy - 24);
+  ctx.closePath();
+  ctx.fill();
+  // Extended arm holding a hand from the right.
+  rounded(ctx, gx + 15, gy - 42, 46, 12, 6, "#4c5a6a");
+  ctx.fillStyle = "#f6d0b3";
+  ctx.beginPath();
+  ctx.arc(gx + 62, gy - 36, 7, 0, Math.PI * 2);
+  ctx.fill();
+  rounded(ctx, gx + 58, gy - 46, 34, 11, 5, "#f2c9a7");
+  ctx.fillStyle = "#f6d0b3";
+  ctx.beginPath();
+  ctx.arc(gx + 59, gy - 40, 5.5, 0, Math.PI * 2);
+  ctx.fill();
+  // Head, glasses, smile.
+  ctx.fillStyle = "#f6d0b3";
+  ctx.beginPath();
+  ctx.arc(gx, gy - 64, 15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(190,160,230,.9)";
+  ctx.beginPath();
+  ctx.arc(gx, gy - 70, 15, Math.PI, Math.PI * 2);
+  ctx.quadraticCurveTo(gx + 12, gy - 62, gx + 8, gy - 57);
+  ctx.quadraticCurveTo(gx - 2, gy - 64, gx - 14, gy - 60);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "#4b3a4e";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(gx - 6, gy - 64, 4.6, 0, Math.PI * 2);
+  ctx.arc(gx + 6, gy - 64, 4.6, 0, Math.PI * 2);
+  ctx.moveTo(gx - 1.4, gy - 64);
+  ctx.lineTo(gx + 1.4, gy - 64);
+  ctx.stroke();
+  ctx.fillStyle = "#2d2130";
+  ctx.beginPath();
+  ctx.arc(gx - 6, gy - 64, 1.3, 0, Math.PI * 2);
+  ctx.arc(gx + 6, gy - 64, 1.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#984d5e";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(gx, gy - 59, 4, 0.2, Math.PI - 0.2);
+  ctx.stroke();
+
+  ctx.fillStyle = "#2c3440";
+  rounded(ctx, cx - 68, y - 28, 136, 22, 6, "#2c3440");
+  ctx.fillStyle = "#ffe9d2";
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("INSIDE CARNIVAL", cx, y - 13);
+}
+
 function drawStringLights(ctx, y) {
   ctx.strokeStyle = "rgba(255,233,168,.35)";
   ctx.lineWidth = 1.5;
@@ -580,6 +1002,7 @@ export function drawMindoroCarnivalWorld(ctx, map) {
   for (const prop of map.props) {
     if (prop.type === "carnival-stall") drawCarnivalStall(ctx, prop);
     else if (prop.type === "carnival-crowd") drawCrowd(ctx, prop);
+    else if (prop.type === "carnival-fence") drawCarnivalFence(ctx, prop);
     else if (prop.type === "horror-train") drawHorrorTrain(ctx, prop);
     else if (prop.type === "carnival-kape") drawKapeCart(ctx, prop);
   }
