@@ -6,6 +6,7 @@ import {
   MINDORO_BEACH_FAMILY_MEMORY,
   MINDORO_ZION_MEMORY,
   MINDORO_ZION_VIEW_MEMORY,
+  MINDORO_CARNIVAL_MEMORY,
   MINDORO_TRAIN_MEMORY,
   MINDORO_KAPE_MEMORY,
 } from "@/data/mindoro";
@@ -202,7 +203,43 @@ const baguio = {
   ],
 };
 
-export const STAGE_MAPS = { cafe, park, night, greenfield, baguio };
+const month2 = {
+  type: "month2",
+  spawn: { x: 480, y: 500 },
+  exit: { x: 480, y: 534 },
+  props: [
+    { type: "house", x: 48, y: 88, w: 176, h: 118, label: "MY HOUSE", sublabel: "MINI LIVE-IN · 1 DAY 2 NIGHTS" },
+    { type: "megamall", x: 300, y: 42, w: 252, h: 146, label: "SM GRAND CENTRAL" },
+    { type: "penthouse", x: 660, y: 74, w: 212, h: 138, label: "THE PENTHOUSE", sublabel: "2 MINS FROM YOUR OFFICE" },
+    { type: "luneta", x: 44, y: 316, w: 244, h: 184, label: "LUNETA PARK" },
+    { type: "makeup-bench", x: 668, y: 410, w: 224, h: 98, label: "OUR AWAY BATI" },
+    { type: "noodle-bar", x: 744, y: 244, w: 166, h: 108, label: "NOO BAR" },
+    { type: "fountain", x: 414, y: 272, w: 132, h: 90 },
+  ],
+  solids: [
+    ...border(),
+    { x: 48, y: 88, w: 176, h: 118 },
+    { x: 300, y: 42, w: 252, h: 146 },
+    { x: 660, y: 74, w: 212, h: 138 },
+    { x: 44, y: 316, w: 244, h: 184 },
+    { x: 668, y: 410, w: 224, h: 98 },
+    { x: 744, y: 244, w: 166, h: 108 },
+    { x: 438, y: 276, w: 84, h: 52 },
+  ],
+};
+
+export const STAGE_MAPS = { cafe, park, night, greenfield, baguio, month2 };
+
+const yearEndMemory = STAGES.find((stage) => stage.id === 2)?.memories.find(
+  (memory) => memory.id === "mem-2-year-end",
+);
+const PENTHOUSE_DATE_MEMORY = yearEndMemory && {
+  ...yearEndMemory,
+  landmark: "gift-table",
+  promptY: 548,
+  scene: null,
+  lines: null,
+};
 
 export const LOBBY_GROUPS = [
   { x: 300, y: 100 },
@@ -269,6 +306,15 @@ const ROOMS = {
       ...[{ x: 250, y: 145 }, { x: 780, y: 145 }, { x: 170, y: 410 }, { x: 790, y: 410 }].map(({ x, y }) => ({ x: x - 14, y: y - 10, w: 28, h: 24 })),
     ],
   },
+  "penthouse-date": {
+    type: "penthouse-date",
+    title: "The Penthouse: Year-End Date",
+    spawn: { x: 306, y: 520 },
+    cinematic: true,
+    memories: [PENTHOUSE_DATE_MEMORY].filter(Boolean),
+    props: [{ type: "gift-table", x: 180, y: 425, w: 252, h: 78 }],
+    solids: [...border()],
+  },
   "baguio-trip": {
     type: "greenfield",
     title: "Baguio: Our First Trip",
@@ -321,11 +367,13 @@ const ROOMS = {
     memories: [MINDORO_ZION_MEMORY, MINDORO_ZION_VIEW_MEMORY],
     props: [
       { type: "mindoro-bike", x: 560, y: 372, w: 120, h: 58 },
+      { type: "mountain-seat", x: 60, y: 340, w: 200, h: 84 },
     ],
     solids: [
       ...border(),
       { x: 24, y: 288, w: 912, h: 8 },
       { x: 560, y: 372, w: 120, h: 58 },
+      { x: 60, y: 340, w: 200, h: 84 },
     ],
   },
   "aroma-beach": {
@@ -337,11 +385,14 @@ const ROOMS = {
     returnScene: "mindoro-terminal",
     memories: [MINDORO_BEACH_MEMORY, MINDORO_BEACH_FAMILY_MEMORY],
     props: [
-      { type: "beach-friends", x: 340, y: 360, w: 280, h: 100 },
+      { type: "beach-friends", x: 60, y: 344, w: 280, h: 104 },
+      { type: "beach-family", x: 650, y: 352, w: 230, h: 92 },
     ],
     solids: [
       ...border(),
       { x: 24, y: 296, w: 912, h: 8 },
+      { x: 60, y: 344, w: 280, h: 104 },
+      { x: 650, y: 352, w: 230, h: 92 },
     ],
   },
   "mindoro-carnival": {
@@ -351,10 +402,11 @@ const ROOMS = {
     exit: { x: 480, y: 534 },
     exitLabel: "Back to the Terminal",
     returnScene: "mindoro-terminal",
-    memories: [MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY],
+    memories: [MINDORO_CARNIVAL_MEMORY, MINDORO_TRAIN_MEMORY, MINDORO_KAPE_MEMORY],
     props: [
       { type: "carnival-stall", x: 80, y: 240, w: 160, h: 110, label: "GAMES" },
       { type: "carnival-stall", x: 80, y: 390, w: 160, h: 110, label: "SNACKS" },
+      { type: "carnival-fence", x: 400, y: 170, w: 230, h: 96 },
       { type: "carnival-crowd", x: 360, y: 300, w: 260, h: 100, scales: [1, 1, 0.62, 0.62] },
       { type: "horror-train", x: 620, y: 430, w: 280, h: 110 },
       { type: "carnival-kape", x: 270, y: 420, w: 110, h: 70 },
@@ -363,6 +415,7 @@ const ROOMS = {
       ...border(),
       { x: 80, y: 240, w: 160, h: 110 },
       { x: 80, y: 390, w: 160, h: 110 },
+      { x: 400, y: 170, w: 230, h: 96 },
       { x: 620, y: 430, w: 280, h: 110 },
       { x: 270, y: 420, w: 110, h: 70 },
     ],

@@ -26,37 +26,100 @@ export const MINDORO_TOUR = [
   {
     memoryId: "mindoro-beach-memory",
     scene: "aroma-beach",
-    tom: { x: 500, y: 470 },
-    path: [{ x: 480, y: 430 }, { x: 500, y: 470 }],
+    tom: { x: 352, y: 430 },
+    path: [{ x: 480, y: 430 }, { x: 352, y: 430 }],
+  },
+  {
+    memoryId: "mindoro-beach-family-memory",
+    scene: "aroma-beach",
+    tom: { x: 760, y: 462 },
+    path: [{ x: 620, y: 470 }, { x: 760, y: 462 }],
   },
   {
     memoryId: "mindoro-zion-memory",
     scene: "mindoro-zion",
-    tom: { x: 500, y: 460 },
-    path: [{ x: 480, y: 430 }, { x: 500, y: 460 }],
+    tom: { x: 540, y: 400 },
+    path: [{ x: 480, y: 430 }, { x: 540, y: 400 }],
   },
   {
     memoryId: "mindoro-zion-view-memory",
     scene: "mindoro-zion",
-    tom: { x: 260, y: 455 },
-    path: [{ x: 480, y: 430 }, { x: 360, y: 430 }, { x: 260, y: 455 }],
+    tom: { x: 280, y: 410 },
+    path: [{ x: 360, y: 430 }, { x: 280, y: 410 }],
+  },
+  {
+    memoryId: "mindoro-carnival-memory",
+    scene: "mindoro-carnival",
+    tom: { x: 480, y: 282 },
+    path: [{ x: 480, y: 430 }, { x: 480, y: 330 }, { x: 480, y: 282 }],
   },
   {
     memoryId: "mindoro-train-memory",
     scene: "mindoro-carnival",
-    tom: { x: 560, y: 420 },
-    path: [{ x: 480, y: 430 }, { x: 560, y: 440 }, { x: 560, y: 420 }],
+    tom: { x: 600, y: 455 },
+    path: [{ x: 480, y: 430 }, { x: 560, y: 440 }, { x: 600, y: 455 }],
   },
   {
     memoryId: "mindoro-kape-memory",
     scene: "mindoro-carnival",
-    tom: { x: 300, y: 380 },
-    path: [{ x: 480, y: 430 }, { x: 400, y: 410 }, { x: 300, y: 380 }],
+    tom: { x: 325, y: 400 },
+    path: [{ x: 480, y: 430 }, { x: 400, y: 410 }, { x: 325, y: 400 }],
   },
 ];
 export const MINDORO_SCENES = [
   "mindoro-terminal",
   ...new Set(MINDORO_TOUR.map((stop) => stop.scene)),
+];
+
+// Month 2 story tour. Tom walks Micah through the Month 2 places, ending with
+// Our Away Bati after returning from The Penthouse Year-End Date scene.
+export const MONTH_TWO_TOUR = [
+  {
+    memoryId: "mem-2-house",
+    tom: { x: 136, y: 225 },
+    path: [
+      { x: 420, y: 490 },
+      { x: 360, y: 480 },
+      { x: 360, y: 250 },
+      { x: 230, y: 240 },
+      { x: 136, y: 225 },
+    ],
+  },
+  {
+    memoryId: "mem-2-luneta",
+    tom: { x: 300, y: 398 },
+    path: [
+      { x: 360, y: 300 },
+      { x: 360, y: 398 },
+      { x: 300, y: 398 },
+    ],
+  },
+  {
+    memoryId: "mem-2-noodle-bar",
+    tom: { x: 720, y: 300 },
+    path: [
+      { x: 420, y: 430 },
+      { x: 640, y: 340 },
+      { x: 720, y: 300 },
+    ],
+  },
+  {
+    memoryId: "mem-2-year-end",
+    tom: { x: 766, y: 232 },
+    path: [
+      { x: 710, y: 230 },
+      { x: 766, y: 232 },
+    ],
+  },
+  {
+    memoryId: "mem-2-away",
+    tom: { x: 640, y: 420 },
+    path: [
+      { x: 480, y: 460 },
+      { x: 600, y: 440 },
+      { x: 640, y: 420 },
+    ],
+  },
 ];
 
 // Tom's walk from the Sheriden entrance to the Mindoro bus, so he leads Micah

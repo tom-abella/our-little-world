@@ -81,6 +81,7 @@ export default function MemoryModal({ memory }) {
                 alt={memory.title}
                 fill
                 sizes="(max-width: 640px) 90vw, 420px"
+                unoptimized={/\.gif$/i.test(memory.imageUrl)}
                 className="object-contain"
                 onError={() => setFailed(true)}
               />

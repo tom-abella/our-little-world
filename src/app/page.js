@@ -7,6 +7,7 @@ import MemoryModal from "@/components/MemoryModal";
 import StartScreen from "@/components/StartScreen";
 import ContinuePrompt from "@/components/ContinuePrompt";
 import MonthOneClosing from "@/components/MonthOneClosing";
+import MonthTwoClosing from "@/components/MonthTwoClosing";
 import StoryModePrompt from "@/components/StoryModePrompt";
 import StoryStartPrompt from "@/components/StoryStartPrompt";
 import SheridenChoice from "@/components/SheridenChoice";
@@ -20,6 +21,7 @@ export default function Home() {
   const choosingSheriden = useGame((s) => s.choosingSheriden);
   const monthOnePrompt = useGame((s) => s.monthOnePrompt);
   const monthOneClosing = useGame((s) => s.monthOneClosing);
+  const monthTwoClosing = useGame((s) => s.monthTwoClosing);
   const storyModePrompt = useGame((s) => s.storyModePrompt);
   const storyStartPrompt = useGame((s) => s.storyStartPrompt);
 
@@ -51,6 +53,7 @@ export default function Home() {
       {modal && <MemoryModal memory={modal} />}
       {monthOnePrompt && <ContinuePrompt />}
       {monthOneClosing && <MonthOneClosing />}
+      {monthTwoClosing && <MonthTwoClosing />}
       {storyModePrompt && <StoryModePrompt />}
       {storyStartPrompt && <StoryStartPrompt />}
       {!started && <StartScreen />}

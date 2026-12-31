@@ -11,7 +11,7 @@ export function memoryTarget(memory, map) {
     kind: "memory", memory, landmark,
     x: landmark.x + landmark.w / 2,
     y: landmark.y + landmark.h / 2,
-    promptY: Math.max(28, landmark.y - 8),
+    promptY: memory.promptY ?? Math.max(28, landmark.y - 8),
     label: "Remember", radius: 55,
   };
 }

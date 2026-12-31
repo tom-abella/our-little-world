@@ -5,7 +5,7 @@ export const MINDORO_BEACH_MEMORY = {
   date: "November 2026",
   location: "Occidental Mindoro · Aroma Beach",
   caption:
-    "First time mong na-meet yung mga kaibigan ko, dito sa Aroma Beach. Ang dami nilang tanong sayo — paano tayo nagkakilala, paano mo ako pinapasaya, at kung ano ang plano natin. Tapos tumambay lang tayo sa tabi ng dagat, nakaupo sa bato, habang nagkukwentuhan at tumatawa. Ramdam ko na tinatanggap ka na nila.",
+    "First time mong na-meet yung mga kaibigan ko, dito sa Aroma Beach. Ang dami nilang tanong sayo — paano tayo nagkakilala, paano mo ako pinapasaya, at kung ano ang plano natin. Tapos tumambay lang tayo sa pavement sa tabi ng dagat, nakaupo habang nagkukwentuhan at tumatawa. Ramdam ko na tinatanggap ka na nila.",
   imageUrl: "/images/month1-mindoro.jpg",
   landmark: "beach-friends",
   x: 480,
@@ -16,10 +16,11 @@ export const MINDORO_BEACH_FAMILY_MEMORY = {
   id: "mindoro-beach-family-memory",
   title: "Family Reunion by the Sea",
   date: "November 2026",
-  location: "Occidental Mindoro · Aroma Beach",
+  location: "Oriental Mindoro · Beach",
   caption:
-    "Dito rin sa Aroma Beach ginanap yung family reunion namin, at first time mong na-meet yung mga kamag-anak ko. Ang dami nilang tanong at ang warm ng pag-welcome sayo. Nakaupo lang tayo sa tabi ng dagat, kumakain at nagkukwentuhan, at ramdam ko na parte ka na ng pamilya.",
+    "Sa isang beach sa Oriental Mindoro ginanap yung family reunion namin — hindi sa Aroma Beach. First time mong na-meet yung mga kamag-anak ko, at ang dami nilang tanong at ang warm ng pag-welcome sayo. Nakaupo lang tayo sa tabi ng dagat, kumakain at nagkukwentuhan, at ramdam ko na parte ka na ng pamilya.",
   imageUrl: "/images/month1-mindoro-family.jpg",
+  landmark: "beach-family",
   x: 780,
   y: 430,
 };
@@ -39,14 +40,28 @@ export const MINDORO_ZION_MEMORY = {
 
 export const MINDORO_ZION_VIEW_MEMORY = {
   id: "mindoro-zion-view-memory",
-  title: "Mt. Zion Viewdeck",
+  title: "Mt. Zion Mountain View",
   date: "November 2026",
-  location: "Occidental Mindoro · Mt. Zion Viewdeck",
+  location: "Occidental Mindoro · Mt. Zion",
   caption:
-    "Sa taas ng Mt. Zion, tumambay muna tayo sa viewdeck. Ang lamig ng hangin at ang ganda ng tanawin — yung buong bayan, dagat, at bundok. Kumuha tayo ng pictures at nagkwentuhan lang habang nakatayo doon, ayaw pa nating umuwi agad.",
+    "Sa taas ng Mt. Zion, umupo at tumambay muna tayo sa lupa at damuhan ng bundok. Ang lamig ng hangin at ang ganda ng tanawin — yung buong bayan, dagat, at bundok. Kumuha tayo ng pictures at nagkwentuhan lang doon, ayaw pa nating umuwi agad.",
   imageUrl: "/images/month1-mindoro-zion-view.jpg",
+  landmark: "mountain-seat",
   x: 260,
   y: 400,
+};
+
+export const MINDORO_CARNIVAL_MEMORY = {
+  id: "mindoro-carnival-memory",
+  title: "Inside the Carnival",
+  date: "November 2026",
+  location: "Occidental Mindoro · Carnival",
+  caption:
+    "Sa loob ng carnival, hawak-hawak mo ang kamay ko habang naglalakad tayo sa mga rides at ilaw. Ang saya lang ng gabi — maingay, makulay, at puno ng tawanan. Kahit magulo sa paligid, ikaw pa rin ang focus ko.",
+  imageUrl: "/images/month1-mindoro-carnival.gif",
+  landmark: "carnival-fence",
+  x: 480,
+  y: 280,
 };
 
 export const MINDORO_TRAIN_MEMORY = {
@@ -64,11 +79,11 @@ export const MINDORO_TRAIN_MEMORY = {
 
 export const MINDORO_KAPE_MEMORY = {
   id: "mindoro-kape-memory",
-  title: "Drinks and Coffee After",
+  title: "Coffee After Carnival",
   date: "November 2026",
   location: "Occidental Mindoro · After the carnival",
   caption:
-    "After ng carnival, nag-inom muna kami tapos nag-coffee shop bago umuwi. Sobrang saya ng kwentuhan pagkatapos ng buong gabi ng paglalaro — pakiramdam ko tuloy, isang pamilya na talaga tayo.",
+    "After ng carnival, nag-inom at nag-coffee muna tayo bago umuwi. Ang kasama natin magkape ay sina Kuya Ian, Ate Ann, Chase, Cleng, at tayong dalawa. Ang saya ng kwentuhan at tawanan pagkatapos ng buong gabi ng paglalaro — pakiramdam ko tuloy, isang pamilya na talaga tayo.",
   imageUrl: "/images/month1-mindoro-kape.jpg",
   landmark: "carnival-kape",
   x: 325,
