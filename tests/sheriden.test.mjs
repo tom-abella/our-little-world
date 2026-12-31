@@ -97,6 +97,9 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
   assert.equal(beachFamily.landmark?.type, "beach-family");
   assert.ok(canReach(beach, beachFamily, beachFamily.radius), "Aroma Beach family memory is reachable");
   assert.match(beach.memories[1].caption, /Oriental Mindoro/i);
+  assert.match(beach.memories[1].caption, /Mama Thel/i);
+  assert.match(beach.memories[1].caption, /huwag gayahin sina Kuya at Ate/i);
+  assert.doesNotMatch(beach.memories[1].caption, /Hindi ka nila tinanong/i);
   assert.doesNotMatch(beach.memories[1].caption, /Aroma Beach ginanap/i);
 
   const carnival = mapForScene("mindoro-carnival");

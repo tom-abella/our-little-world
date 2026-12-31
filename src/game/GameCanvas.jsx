@@ -324,7 +324,9 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Tom", text: "Nalaman nalang ni Mama Thel nung tinawag na ako sa harapan, at ang pakilala niya pa ay binatang binata!" },
     { speaker: "Micah", text: "Hala! Tapos ano nangyari?" },
     { speaker: "Tom", text: "Sinabi nalang ni Tito Eli na may kasama ako — at kasama kita. Ayun, nakilala ka tuloy nila bigla." },
-    { speaker: "Tom", text: "Pero ang warm pa rin ng pag-welcome nila sayo. Ramdam ko na parte ka na ng pamilya." },
+    { speaker: "Tom", text: "Ang paalala lang ni Mama Thel sa amin ay huwag ka munang pagbubuntisin at huwag gayahin sina Kuya at Ate." },
+    { speaker: "Micah", text: "Hahaha noted, babe! Pero ang warm pa rin ng pag-welcome nila sa akin." },
+    { speaker: "Tom", text: "Oo, ramdam ko na parte ka na ng pamilya." },
   ],
   "mindoro-zion-memory": [
     { speaker: "Tom", text: "Mt. Zion next, babe. Motor lang tayo, walang hiking." },
