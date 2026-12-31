@@ -25,6 +25,8 @@ const TOUR_HINTS = {
   "at-prologue": "Enter the Prologue with Tom",
   "lead-month-one": "Follow Tom to the Month 1 gate",
   "at-month-one": "Enter Month 1 with Tom",
+  "lead-month-two": "Follow Tom to the Month 2 gate",
+  "at-month-two": "Enter Month 2 with Tom",
 };
 
 export default function HUD() {

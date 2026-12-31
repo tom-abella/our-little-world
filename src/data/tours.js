@@ -71,8 +71,8 @@ export const MINDORO_SCENES = [
   ...new Set(MINDORO_TOUR.map((stop) => stop.scene)),
 ];
 
-// Month 2 story tour. Tom walks Micah through the Month 2 places, ending at
-// The Penthouse Year-End Date scene.
+// Month 2 story tour. Tom walks Micah through the Month 2 places, ending with
+// Our Away Bati after returning from The Penthouse Year-End Date scene.
 export const MONTH_TWO_TOUR = [
   {
     memoryId: "mem-2-house",
@@ -95,19 +95,29 @@ export const MONTH_TWO_TOUR = [
     ],
   },
   {
-    memoryId: "mem-2-away",
-    tom: { x: 640, y: 420 },
+    memoryId: "mem-2-noodle-bar",
+    tom: { x: 720, y: 300 },
     path: [
-      { x: 480, y: 420 },
-      { x: 640, y: 420 },
+      { x: 420, y: 430 },
+      { x: 640, y: 340 },
+      { x: 720, y: 300 },
     ],
   },
   {
     memoryId: "mem-2-year-end",
     tom: { x: 766, y: 232 },
     path: [
-      { x: 600, y: 330 },
+      { x: 710, y: 230 },
       { x: 766, y: 232 },
+    ],
+  },
+  {
+    memoryId: "mem-2-away",
+    tom: { x: 640, y: 420 },
+    path: [
+      { x: 480, y: 460 },
+      { x: 600, y: 440 },
+      { x: 640, y: 420 },
     ],
   },
 ];

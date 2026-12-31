@@ -133,6 +133,7 @@ function drawMonth2Background(ctx) {
     [["M", 588, 288], ["Q", 664, 254, 766, 214]],
     [["M", 388, 364], ["Q", 338, 388, 288, 398]],
     [["M", 580, 362], ["Q", 624, 388, 668, 420]],
+    [["M", 596, 314], ["Q", 670, 314, 744, 300]],
   ];
   const strokePaths = (width, color) => {
     ctx.strokeStyle = color;
@@ -667,6 +668,77 @@ function drawMakeupBenchProp(ctx, p) {
   doubleTag(ctx, p.label || "OUR AWAY BATI", null, cx, p.y - 14, 142);
 }
 
+function drawNoodleBarProp(ctx, p) {
+  const { x, y, w, h } = p;
+  const cx = x + w / 2;
+  ctx.fillStyle = "rgba(38,25,22,0.22)";
+  ctx.fillRect(x + 5, y + 9, w, h);
+  rounded(ctx, x, y + 4, w, h - 4, 9, "#d9b58c");
+  rounded(ctx, x, y + 4, w, 14, 7, "#6d4937");
+  outline(ctx, x, y + 4, w, h - 4, 9, "#b48661", 2);
+  ctx.strokeStyle = "rgba(110,74,52,0.4)";
+  ctx.lineWidth = 1;
+  for (let sx = x + 10; sx < x + w - 6; sx += 8) {
+    ctx.beginPath();
+    ctx.moveTo(sx, y + 12);
+    ctx.lineTo(sx, y + h - 4);
+    ctx.stroke();
+  }
+
+  // Green Noo Bar sign.
+  rounded(ctx, x + 12, y + 12, w - 24, 28, 6, "#2f6b55");
+  outline(ctx, x + 12, y + 12, w - 24, 28, 6, "#f8ead2", 1.5);
+  text(ctx, p.label || "NOO BAR", cx, y + 27, 12, "#fff5df");
+
+  // Warm window with steaming noodle bowls.
+  const winX = x + 10;
+  const winY = y + 46;
+  const winW = w - 66;
+  const winH = h - 54;
+  glow(ctx, winX + winW / 2, winY + winH / 2, 44, "rgba(255,211,141,0.35)");
+  rounded(ctx, winX, winY, winW, winH, 6, "#51312d");
+  outline(ctx, winX, winY, winW, winH, 6, "#f3e4cd", 2);
+  for (const [bx, color] of [[winX + 26, "#ffd88f"], [winX + 60, "#ffb47a"]]) {
+    ctx.fillStyle = "#fff6e6";
+    ctx.beginPath();
+    ctx.ellipse(bx, winY + winH - 14, 17, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(bx, winY + winH - 16, 12, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,245,230,0.75)";
+    ctx.lineWidth = 1.6;
+    for (const dx of [-5, 2]) {
+      ctx.beginPath();
+      ctx.moveTo(bx + dx, winY + winH - 26);
+      ctx.quadraticCurveTo(bx + dx - 4, winY + winH - 34, bx + dx + 1, winY + winH - 41);
+      ctx.stroke();
+    }
+  }
+  rounded(ctx, winX + 2, winY + winH - 8, winW - 4, 8, 3, "#9a684b");
+
+  // Door and little menu poster.
+  const doorX = x + w - 48;
+  rounded(ctx, doorX, y + 50, 36, h - 60, 7, "#6f4438");
+  rounded(ctx, doorX + 6, y + 56, 24, 22, 4, "#f0cc8f");
+  ctx.fillStyle = "#e9c36b";
+  ctx.beginPath();
+  ctx.arc(doorX + 28, y + 82, 2.4, 0, Math.PI * 2);
+  ctx.fill();
+  rounded(ctx, x + w - 54, y + h - 22, 44, 14, 4, "#f5e3c8");
+  text(ctx, "NOODLES", x + w - 32, y + h - 15, 6.5, "#7d4e3d", "700");
+
+  ctx.fillStyle = "#c34f48";
+  ctx.beginPath();
+  ctx.arc(x + 16, y + 20, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffd88f";
+  ctx.beginPath();
+  ctx.arc(x + 16, y + 20, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function drawFountainProp(ctx, p) {
   const cx = p.x + p.w / 2;
   const cy = p.y + p.h / 2 + 14;
@@ -744,6 +816,7 @@ export function drawMonth2World(ctx, map) {
     else if (prop.type === "penthouse") drawPenthouseProp(ctx, prop);
     else if (prop.type === "luneta") drawLunetaProp(ctx, prop);
     else if (prop.type === "makeup-bench") drawMakeupBenchProp(ctx, prop);
+    else if (prop.type === "noodle-bar") drawNoodleBarProp(ctx, prop);
     else if (prop.type === "fountain") drawFountainProp(ctx, prop);
   }
 }

@@ -124,6 +124,7 @@ const TOM_PATHS = {
   "lead-souvenirs": [{ x: 891, y: 370 }],
   "lead-prologue": [{ x: 240, y: 370 }, { x: 240, y: 180 }],
   "lead-month-one": [{ x: 500, y: 300 }, { x: 500, y: 205 }],
+  "lead-month-two": [{ x: 760, y: 300 }, { x: 760, y: 205 }],
 };
 const NEXT_TOUR_STAGE = {
   "lead-coffee": "at-coffee",
@@ -131,6 +132,7 @@ const NEXT_TOUR_STAGE = {
   "lead-souvenirs": "at-souvenirs",
   "lead-prologue": "at-prologue",
   "lead-month-one": "at-month-one",
+  "lead-month-two": "at-month-two",
 };
 
 // Where Tom walks to once you enter a Sheriden room, so Micah can follow him
@@ -317,9 +319,12 @@ const MONTH_ONE_TOUR_LINES = {
     { speaker: "Micah", text: "Ang saya lang. Ramdam ko na tinatanggap na nila ako." },
   ],
   "mindoro-beach-family-memory": [
-    { speaker: "Tom", text: "Dito rin sa Aroma Beach yung family reunion namin, babe." },
-    { speaker: "Micah", text: "First time kong ma-meet yung mga kamag-anak mo!" },
-    { speaker: "Tom", text: "Ang warm nila sayo. Ramdam ko na parte ka na ng pamilya." },
+    { speaker: "Tom", text: "Babe, yung family reunion namin ay sa isang beach sa Oriental Mindoro — hindi sa Aroma Beach." },
+    { speaker: "Tom", text: "Nagkagulatan pa tayo nila Mama Thel kasi hindi ako makahanap ng tiempo kung paano kita ipapakilala." },
+    { speaker: "Tom", text: "Nalaman nalang ni Mama Thel nung tinawag na ako sa harapan, at ang pakilala niya pa ay binatang binata!" },
+    { speaker: "Micah", text: "Hala! Tapos ano nangyari?" },
+    { speaker: "Tom", text: "Sinabi nalang ni Tito Eli na may kasama ako — at kasama kita. Ayun, nakilala ka tuloy nila bigla." },
+    { speaker: "Tom", text: "Pero ang warm pa rin ng pag-welcome nila sayo. Ramdam ko na parte ka na ng pamilya." },
   ],
   "mindoro-zion-memory": [
     { speaker: "Tom", text: "Mt. Zion next, babe. Motor lang tayo, walang hiking." },
@@ -446,7 +451,8 @@ function getTargets(map, scene, st, g) {
       const portalAvailable =
         st.tourStage === "done" ||
         (portal.stageId === 0 && st.tourStage === "at-prologue") ||
-        (portal.stageId === 1 && st.tourStage === "at-month-one");
+        (portal.stageId === 1 && st.tourStage === "at-month-one") ||
+        (portal.stageId === 2 && st.tourStage === "at-month-two");
       if (!portalAvailable) continue;
       const unlocked = isStageUnlocked(stage);
       const gateName = stage.gateLabel || `Month ${stage.id}`;
@@ -535,7 +541,7 @@ function getTargets(map, scene, st, g) {
         : monthTwoTour
           ? st.monthTwoPhase === "at" && monthTwoStop?.memoryId
             ? [
-              (map.memories || []).find(
+              (map.memories || stage?.memories || []).find(
                 (memory) => memory.id === monthTwoStop.memoryId,
               ),
             ].filter(Boolean)
@@ -686,7 +692,7 @@ function interactWith(target, st, g) {
         after: "enterPrologue",
       });
     } else if (isStageUnlocked(stage)) {
-      if (stage.id === 1) st.setTourStage("done");
+      if (stage.id === 1 || stage.id === 2) st.setTourStage("done");
       st.setScene(stage.id);
     } else {
       st.startDialogue({
@@ -855,6 +861,7 @@ function interactWith(target, st, g) {
       const stop = MONTH_TWO_TOUR[st.monthTwoStep];
       if (stop?.memoryId === target.memory.id) {
         const last = st.monthTwoStep >= MONTH_TWO_TOUR.length - 1;
+        if (last) st.queueMonthTwoClosing();
         st.setMonthTwoProgress(
           last ? st.monthTwoStep : st.monthTwoStep + 1,
           last ? "done" : "lead",
@@ -1206,6 +1213,7 @@ export default function GameCanvas() {
         !st.storyModePrompt &&
         !st.storyStartPrompt &&
         !st.monthOneClosing &&
+        !st.monthTwoClosing &&
         !g.autoRide &&
         !st.monthOnePrompt
       ) {
@@ -1224,6 +1232,7 @@ export default function GameCanvas() {
           st.storyModePrompt ||
           st.storyStartPrompt ||
           st.monthOneClosing ||
+          st.monthTwoClosing ||
           st.monthOnePrompt,
         );
       const sceneNow = sceneRef.current;
@@ -1903,7 +1912,7 @@ export default function GameCanvas() {
             : []
           : monthTwoTourActive
             ? st.monthTwoPhase === "at" && monthTwoStop?.memoryId
-              ? (map.memories || []).filter(
+              ? (map.memories || stage?.memories || []).filter(
                 (memory) => memory.id === monthTwoStop.memoryId,
               )
               : []

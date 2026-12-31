@@ -16,9 +16,9 @@ export const MINDORO_BEACH_FAMILY_MEMORY = {
   id: "mindoro-beach-family-memory",
   title: "Family Reunion by the Sea",
   date: "November 2026",
-  location: "Occidental Mindoro · Aroma Beach",
+  location: "Oriental Mindoro · Beach",
   caption:
-    "Dito rin sa Aroma Beach ginanap yung family reunion namin, at first time mong na-meet yung mga kamag-anak ko. Ang dami nilang tanong at ang warm ng pag-welcome sayo. Nakaupo lang tayo sa tabi ng dagat, kumakain at nagkukwentuhan, at ramdam ko na parte ka na ng pamilya.",
+    "Sa isang beach sa Oriental Mindoro ginanap yung family reunion namin — hindi sa Aroma Beach. First time mong na-meet yung mga kamag-anak ko, at ang dami nilang tanong at ang warm ng pag-welcome sayo. Nakaupo lang tayo sa tabi ng dagat, kumakain at nagkukwentuhan, at ramdam ko na parte ka na ng pamilya.",
   imageUrl: "/images/month1-mindoro-family.jpg",
   landmark: "beach-family",
   x: 780,

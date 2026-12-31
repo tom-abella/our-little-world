@@ -225,14 +225,15 @@ export const STAGES = [
         date: "December 2026",
         location: "My house",
         caption:
-          "You stayed at my house for 1 day and 2 nights. Para itong mini live in natin kasi walang pasok kinabukasan at pumunta tayo sa SM Grand Central ng walang iniisip at hinabol na oras. Simple lang yung mga araw na yun, pero ang saya kong kasama kita sa bahay.",
+          "You stayed at my house for 1 day and 2 nights. Para itong mini live in natin kasi walang pasok kinabukasan at pumunta tayo sa SM Grand Central ng walang iniisip at hinabol na oras. Yung picture na ito ay kuha sa SM Grand Central habang kumakain tayo ng brunch sa food court. First meal of the day natin yun kaya medyo sumakit ang ulo mo. Simple lang yung mga araw na yun, pero ang saya kong kasama kita sa bahay.",
         imageUrl: "/images/month2-mini-live-in.jpg",
         landmark: "house",
         lines: [
           { speaker: "Tom", text: "Babe, naalala mo yung 1 day and 2 nights ka sa house ko?" },
           { speaker: "Micah", text: "Oo! Para itong mini live in natin kasi walang pasok kinabukasan." },
           { speaker: "Tom", text: "Tapos pumunta pa tayo sa SM Grand Central ng walang iniisip at hinabol na oras." },
-          { speaker: "Micah", text: "Sobrang saya nga, babe. Parang naging tayo lang muna." },
+          { speaker: "Micah", text: "At yung picture na yun, habang nag-brunch tayo sa food court — first meal of the day kaya medyo sumakit ang ulo ko!" },
+          { speaker: "Tom", text: "Pero kahit medyo masama pakiramdam mo, ang saya pa rin ng araw na yun kasama ka." },
         ],
         x: 150,
         y: 370,
@@ -254,6 +255,24 @@ export const STAGES = [
         ],
         x: 840,
         y: 360,
+      },
+      {
+        id: "mem-2-noodle-bar",
+        title: "Noo Bar Noodle Date",
+        date: "December 2026",
+        location: "Noo Bar",
+        caption:
+          "Gusto kong i-try yung madalas mong kinakainan kila Ate Blessie — itong Noo Bar. Tamang-tama para sa noodle cravings natin, babe. Ang saya lang na ipakilala mo sakin yung lugar na lagi mong binabalikan, at mas masarap kainin ang noodles kapag kasama ka.",
+        imageUrl: "/images/month2-noodle-bar.jpg",
+        landmark: "noodle-bar",
+        lines: [
+          { speaker: "Tom", text: "Babe, gusto kong i-try yung madalas mong kinakainan kila Ate Blessie." },
+          { speaker: "Micah", text: "Yung Noo Bar? Tara! Ang sarap ng noodles dito." },
+          { speaker: "Tom", text: "Gusto ko lang malaman kung bakit ito yung madalas mong balikan." },
+          { speaker: "Micah", text: "Wait till you taste it, babe!" },
+        ],
+        x: 820,
+        y: 300,
       },
       {
         id: "mem-2-year-end",

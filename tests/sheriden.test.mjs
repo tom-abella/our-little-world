@@ -96,6 +96,8 @@ test("Occidental Mindoro terminal routes to its scenes and memories", () => {
   const beachFamily = memoryTarget(beach.memories[1], beach);
   assert.equal(beachFamily.landmark?.type, "beach-family");
   assert.ok(canReach(beach, beachFamily, beachFamily.radius), "Aroma Beach family memory is reachable");
+  assert.match(beach.memories[1].caption, /Oriental Mindoro/i);
+  assert.doesNotMatch(beach.memories[1].caption, /Aroma Beach ginanap/i);
 
   const carnival = mapForScene("mindoro-carnival");
   assert.equal(carnival.returnScene, "mindoro-terminal");
@@ -400,6 +402,7 @@ test("Month 2 is open early and every memory is an interactive landmark", async 
   const landmarks = {
     "mem-2-house": "house",
     "mem-2-away": "makeup-bench",
+    "mem-2-noodle-bar": "noodle-bar",
     "mem-2-year-end": "penthouse",
     "mem-2-luneta": "luneta",
   };
@@ -417,10 +420,22 @@ test("Month 2 is open early and every memory is an interactive landmark", async 
     /mini live in natin kasi walang pasok kinabukasan/i,
   );
   assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-house").caption,
+    /SM Grand Central habang kumakain tayo ng brunch sa food court/i,
+  );
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-house").caption,
+    /first meal of the day natin yun kaya medyo sumakit ang ulo mo/i,
+  );
+  assert.match(
     stage.memories.find((memory) => memory.id === "mem-2-luneta").caption,
     /Los Baños, Laguna/i,
   );
-  for (const id of ["mem-2-house", "mem-2-away", "mem-2-year-end", "mem-2-luneta"]) {
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-noodle-bar").caption,
+    /madalas mong kinakainan kila Ate Blessie/i,
+  );
+  for (const id of ["mem-2-house", "mem-2-away", "mem-2-noodle-bar", "mem-2-year-end", "mem-2-luneta"]) {
     const memory = stage.memories.find((item) => item.id === id);
     assert.ok(memory, `${id} exists`);
     assert.ok(memory.lines?.length, `${id} has dialogue lines`);
@@ -462,7 +477,7 @@ test("Month 2 story tour leads through every Month 2 memory in order", async () 
   );
   assert.deepEqual(
     MONTH_TWO_TOUR.map((stop) => stop.memoryId),
-    ["mem-2-house", "mem-2-luneta", "mem-2-away", "mem-2-year-end"],
+    ["mem-2-house", "mem-2-luneta", "mem-2-noodle-bar", "mem-2-year-end", "mem-2-away"],
   );
   const room = mapForScene(2);
   const stage = STAGES.find((item) => item.id === 2);
