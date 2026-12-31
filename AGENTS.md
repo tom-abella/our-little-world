@@ -25,7 +25,7 @@ Tests use Node's built-in runner, not Jest/Vitest. They read `src/**/*.js` as te
 
 `tests/sheriden.test.mjs` flood-fills each map from spawn using the player collision box (11 px half-width, 14 top / 6 bottom) and asserts that memories, exits, Sheriden entrances, and Tom's tour stops are reachable within their interaction radius. It also asserts concrete content: landmark prop types per memory, captions, tour membership, PNG/JPG/GIF image files, and exact image paths. Moving props/solids/coordinates, changing tour stops, or editing copy can fail tests — run them after data or map changes and update assertions only for intentional changes. Current coverage includes Mindoro scenes/memories/photos, Month 2 landmarks and its guided tour, and the cinematic `penthouse-date` scene.
 
-`tests/month-unlock.test.mjs` hardcodes Month 1 unlocking at local midnight on 2026-12-02. Month 2 also has `unlockedOverride: true` for early preview.
+`tests/month-unlock.test.mjs` hardcodes Month 1 unlocking early via `unlockedOverride` and Month 2 unlocking at local midnight on 2027-01-02.
 
 ## Where things live
 

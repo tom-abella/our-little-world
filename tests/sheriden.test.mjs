@@ -393,9 +393,10 @@ test("Mindoro memories play one by one before the Month 1 finale", async () => {
   }
 });
 
-test("Month 2 is open early and every memory is an interactive landmark", async () => {
+test("Month 2 has interactive landmarks and unlocks on January 2", async () => {
   const stage = STAGES.find((item) => item.id === 2);
-  assert.equal(stage.unlockedOverride, true, "Month 2 is intentionally opened early");
+  assert.equal(stage.unlockDate, "2027-01-02");
+  assert.notEqual(stage.unlockedOverride, true);
   assert.equal(mapForScene(2).type, "month2");
   const map = mapForScene(2);
   assert.equal(map.props.find((prop) => prop.type === "megamall")?.label, "SM GRAND CENTRAL");

@@ -23,3 +23,20 @@ test('Month 1 is open early for now, and the December 2 unlock still works', () 
     globalThis.Date = RealDate;
   }
 });
+
+test('Month 2 unlocks on January 2, 2027', () => {
+  const month = STAGES.find((stage) => stage.id === 2);
+  assert.notEqual(month.unlockedOverride, true, 'Month 2 should respect its scheduled unlock');
+
+  const RealDate = globalThis.Date;
+  try {
+    for (const [time, expected] of [['2027-01-01T23:59:59', false], ['2027-01-02T00:00:00', true]]) {
+      globalThis.Date = class extends RealDate {
+        constructor(...args) { super(...(args.length ? args : [time])); }
+      };
+      assert.equal(isStageUnlocked(month), expected, time);
+    }
+  } finally {
+    globalThis.Date = RealDate;
+  }
+});

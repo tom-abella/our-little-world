@@ -215,8 +215,6 @@ export const STAGES = [
     id: 2,
     title: "Month 2: Little Adventures",
     unlockDate: "2027-01-02",
-    // Opened early for now. Remove this line to restore the Jan 2 monthsary lock.
-    unlockedOverride: true,
     theme: "month2",
     memories: [
       {
