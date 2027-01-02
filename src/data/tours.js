@@ -72,14 +72,15 @@ export const MINDORO_SCENES = [
 ];
 
 // Month 2 story tour. Tom walks Micah through the Month 2 places, ending with
-// Our Away Bati after returning from The Penthouse Year-End Date scene.
+// the New Year's Eve Oncall memory before the Month 2 closing message.
 export const MONTH_TWO_TOUR = [
   {
     memoryId: "mem-2-house",
     tom: { x: 136, y: 225 },
     path: [
-      { x: 420, y: 490 },
-      { x: 360, y: 480 },
+      { x: 480, y: 470 },
+      { x: 480, y: 380 },
+      { x: 360, y: 380 },
       { x: 360, y: 250 },
       { x: 230, y: 240 },
       { x: 136, y: 225 },
@@ -98,8 +99,9 @@ export const MONTH_TWO_TOUR = [
     memoryId: "mem-2-noodle-bar",
     tom: { x: 720, y: 300 },
     path: [
-      { x: 420, y: 430 },
-      { x: 640, y: 340 },
+      { x: 450, y: 390 },
+      { x: 640, y: 420 },
+      { x: 690, y: 380 },
       { x: 720, y: 300 },
     ],
   },
@@ -118,6 +120,16 @@ export const MONTH_TWO_TOUR = [
       { x: 480, y: 460 },
       { x: 600, y: 440 },
       { x: 640, y: 420 },
+    ],
+  },
+  {
+    memoryId: "mem-2-new-year-oncall",
+    tom: { x: 350, y: 512 },
+    path: [
+      { x: 520, y: 460 },
+      { x: 450, y: 430 },
+      { x: 450, y: 520 },
+      { x: 350, y: 512 },
     ],
   },
 ];

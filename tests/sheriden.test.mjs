@@ -408,6 +408,7 @@ test("Month 2 has interactive landmarks and unlocks on January 2", async () => {
     "mem-2-away": "makeup-bench",
     "mem-2-noodle-bar": "noodle-bar",
     "mem-2-year-end": "penthouse",
+    "mem-2-new-year-oncall": "new-year-oncall",
     "mem-2-luneta": "luneta",
   };
   assert.equal(stage.memories.length, Object.keys(landmarks).length);
@@ -439,7 +440,30 @@ test("Month 2 has interactive landmarks and unlocks on January 2", async () => {
     stage.memories.find((memory) => memory.id === "mem-2-noodle-bar").caption,
     /madalas mong kinakainan kila Ate Blessie/i,
   );
-  for (const id of ["mem-2-house", "mem-2-away", "mem-2-noodle-bar", "mem-2-year-end", "mem-2-luneta"]) {
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-noodle-bar").caption,
+    /Pareho lang silang noodle bar, iba lang yung pangalan/i,
+  );
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-new-year-oncall").caption,
+    /Hindi tayo nag-countdown together/i,
+  );
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-new-year-oncall").caption,
+    /magpapaputok/i,
+  );
+  assert.match(
+    stage.memories.find((memory) => memory.id === "mem-2-new-year-oncall").caption,
+    /tatalon pa para tumangkad pa/i,
+  );
+  for (const id of [
+    "mem-2-house",
+    "mem-2-away",
+    "mem-2-noodle-bar",
+    "mem-2-year-end",
+    "mem-2-new-year-oncall",
+    "mem-2-luneta",
+  ]) {
     const memory = stage.memories.find((item) => item.id === id);
     assert.ok(memory, `${id} exists`);
     assert.ok(memory.lines?.length, `${id} has dialogue lines`);
@@ -481,7 +505,7 @@ test("Month 2 story tour leads through every Month 2 memory in order", async () 
   );
   assert.deepEqual(
     MONTH_TWO_TOUR.map((stop) => stop.memoryId),
-    ["mem-2-house", "mem-2-luneta", "mem-2-noodle-bar", "mem-2-year-end", "mem-2-away"],
+    ["mem-2-house", "mem-2-luneta", "mem-2-noodle-bar", "mem-2-year-end", "mem-2-away", "mem-2-new-year-oncall"],
   );
   const room = mapForScene(2);
   const stage = STAGES.find((item) => item.id === 2);

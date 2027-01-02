@@ -214,6 +214,7 @@ const month2 = {
     { type: "luneta", x: 44, y: 316, w: 244, h: 184, label: "LUNETA PARK" },
     { type: "makeup-bench", x: 668, y: 410, w: 224, h: 98, label: "OUR AWAY BATI" },
     { type: "noodle-bar", x: 744, y: 244, w: 166, h: 108, label: "NOO BAR" },
+    { type: "new-year-oncall", x: 296, y: 404, w: 132, h: 92, label: "NEW YEAR ONCALL" },
     { type: "fountain", x: 414, y: 272, w: 132, h: 90 },
   ],
   solids: [
@@ -224,6 +225,7 @@ const month2 = {
     { x: 44, y: 316, w: 244, h: 184 },
     { x: 668, y: 410, w: 224, h: 98 },
     { x: 744, y: 244, w: 166, h: 108 },
+    { x: 296, y: 404, w: 132, h: 92 },
     { x: 438, y: 276, w: 84, h: 52 },
   ],
 };

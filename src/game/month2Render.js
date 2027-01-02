@@ -739,6 +739,63 @@ function drawNoodleBarProp(ctx, p) {
   ctx.fill();
 }
 
+function drawNewYearOncallProp(ctx, p) {
+  const { x, y, w, h } = p;
+  const cx = x + w / 2;
+  ctx.fillStyle = "rgba(36,24,45,0.22)";
+  rounded(ctx, x + 5, y + 8, w, h - 4, 10, "rgba(36,24,45,0.22)");
+  rounded(ctx, x, y + 3, w, h - 3, 10, "#3a2a4a");
+  outline(ctx, x, y + 3, w, h - 3, 10, "#c6985a", 2);
+
+  // Small title plaque.
+  rounded(ctx, x + 10, y + 5, w - 20, 16, 4, "#251b32");
+  outline(ctx, x + 10, y + 5, w - 20, 16, 4, "rgba(255,204,145,0.75)", 1);
+  text(ctx, p.label || "NEW YEAR ONCALL", cx, y + 13, 7, "#ffe5c7", "700");
+
+  // Wide video-call screen with two tiles.
+  const sx = x + 12;
+  const sy = y + 24;
+  const sw = w - 24;
+  const sh = h - 30;
+  glow(ctx, cx, sy + sh / 2, 42, "rgba(255,204,145,0.2)");
+  rounded(ctx, sx, sy, sw, sh, 5, "#211b2d");
+  rounded(ctx, sx + 3, sy + 3, sw - 6, sh - 6, 3, "#2d3d67");
+  outline(ctx, sx + 3, sy + 3, sw - 6, sh - 6, 3, "#8395c2", 1);
+  const tileW = (sw - 14) / 2;
+  const tileH = sh - 10;
+  const faceR = Math.max(5, Math.min(10, tileH * 0.2));
+  for (const [i, tileX] of [sx + 4, sx + 10 + tileW].entries()) {
+    rounded(ctx, tileX, sy + 5, tileW, tileH, 3, i === 0 ? "#3e4f7d" : "#5a456f");
+    const px = tileX + tileW / 2;
+    const py = sy + 5 + tileH * 0.44;
+    ctx.fillStyle = i === 0 ? "#f2c9a7" : "#f6d0b3";
+    ctx.beginPath();
+    ctx.arc(px, py, faceR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = i === 0 ? "#3b2a1f" : "#7d4fc4";
+    ctx.beginPath();
+    ctx.arc(px, py - faceR * 0.25, faceR, Math.PI, Math.PI * 2);
+    ctx.fill();
+    if (i === 1) {
+      ctx.fillRect(px - faceR, py - faceR * 0.25, faceR * 0.4, faceR * 1.3);
+      ctx.fillRect(px + faceR * 0.6, py - faceR * 0.25, faceR * 0.4, faceR * 1.3);
+    }
+    const bodyW = faceR * 1.8;
+    const bodyH = Math.max(6, Math.min(14, faceR + 4));
+    rounded(ctx, px - bodyW / 2, py + faceR + 1, bodyW, bodyH, 4, i === 0 ? "#3f7d5a" : "#4f74a8");
+  }
+  ctx.fillStyle = "#ffd48a";
+  ctx.beginPath();
+  ctx.arc(x + w - 18, y + 15, 3, 0, Math.PI * 2);
+  ctx.fill();
+  for (const [dx, dy, color] of [
+    [x + 16, y + 15, "#ffd48a"], [x + w - 32, y + 52, "#9be0d0"],
+  ]) {
+    ctx.fillStyle = color;
+    ctx.fillRect(dx, dy, 3, 4);
+  }
+}
+
 function drawFountainProp(ctx, p) {
   const cx = p.x + p.w / 2;
   const cy = p.y + p.h / 2 + 14;
@@ -817,6 +874,7 @@ export function drawMonth2World(ctx, map) {
     else if (prop.type === "luneta") drawLunetaProp(ctx, prop);
     else if (prop.type === "makeup-bench") drawMakeupBenchProp(ctx, prop);
     else if (prop.type === "noodle-bar") drawNoodleBarProp(ctx, prop);
+    else if (prop.type === "new-year-oncall") drawNewYearOncallProp(ctx, prop);
     else if (prop.type === "fountain") drawFountainProp(ctx, prop);
   }
 }

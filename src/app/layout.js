@@ -8,29 +8,30 @@ const siteUrl =
       ? `https://${process.env.VERCEL_URL}`
       : process.env.URL || "http://localhost:3000");
 
-const title = "Our Little World";
+const siteTitle = "Our Little World";
+const title = "Our Little World — Month 2 is now available!";
 const description =
-  "A tiny monthsary world built from all the months we've shared — walk through the gates and collect the memories inside.";
+  "Month 2 is now open! Walk through the gates and collect our newest memories — My House, Luneta Park, Noo Bar, The Penthouse, Our Away Bati, and New Year's Eve oncall.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: title,
+  applicationName: siteTitle,
   title,
   description,
   openGraph: {
     title,
     description,
     url: "/",
-    siteName: title,
+    siteName: siteTitle,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/og.png",
+        url: "/og-month2.png",
         type: "image/png",
         width: 1200,
         height: 630,
-        alt: "Our Little World — a tiny monthsary world built from all the months we've shared.",
+        alt: "Our Little World — Month 2 is now available!",
       },
     ],
   },
@@ -38,7 +39,7 @@ export const metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.png"],
+    images: ["/og-month2.png"],
   },
 };
 

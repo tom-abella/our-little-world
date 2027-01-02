@@ -237,6 +237,25 @@ export const STAGES = [
         y: 370,
       },
       {
+        id: "mem-2-new-year-oncall",
+        title: "New Year's Eve Oncall",
+        date: "December 31, 2026",
+        location: "On call",
+        caption:
+          "New Year's Eve natin, babe! Hindi tayo nag-countdown together, pero sabay natin sinalubong yung bagong taon via oncall. Tapos inend natin yung call kasi ako pa ang magpapaputok at ikaw naman ay tatalon pa para tumangkad pa haha. Ang saya pa rin na kasama kita sa pagsalubong ng bagong taon, kahit sa screen lang muna.",
+        imageUrl: "/images/month2-new-year-oncall.jpg",
+        landmark: "new-year-oncall",
+        lines: [
+          { speaker: "Tom", text: "Babe, New Year's Eve na! Tara, mag-oncall tayo habang naghihintay ng bagong taon." },
+          { speaker: "Micah", text: "Sige! Kahit hindi tayo nag-countdown together, sabay pa rin natin sasalubungin yung new year." },
+          { speaker: "Tom", text: "Happy New Year, babe! Pero teka, inend ko na muna yung call — magpapaputok pa ako!" },
+          { speaker: "Micah", text: "Hahaha sige! Ako naman, tatlong talon pa para tumangkad pa!" },
+          { speaker: "Tom", text: "Ang saya pa rin, babe. Kahit sa screen lang, sabay nating sinalubong yung bagong taon. I love you!" },
+        ],
+        x: 640,
+        y: 280,
+      },
+      {
         id: "mem-2-away",
         title: "Marami Tayong Pinag-awayan",
         date: "December 2026",
@@ -260,13 +279,13 @@ export const STAGES = [
         date: "December 2026",
         location: "Noo Bar",
         caption:
-          "Gusto kong i-try yung madalas mong kinakainan kila Ate Blessie — itong Noo Bar. Tamang-tama para sa noodle cravings natin, babe. Ang saya lang na ipakilala mo sakin yung lugar na lagi mong binabalikan, at mas masarap kainin ang noodles kapag kasama ka.",
+          "Gusto kong i-try yung madalas mong kinakainan kila Ate Blessie, kaya naghanap tayo ng noodle bar na pwede nating subukan — ito yung Noo Bar. Pareho lang silang noodle bar, iba lang yung pangalan. Tamang-tama para sa noodle cravings natin, babe. Ang saya lang na subukan natin ito together, at mas masarap kainin ang noodles kapag kasama ka.",
         imageUrl: "/images/month2-noodle-bar.jpg",
         landmark: "noodle-bar",
         lines: [
           { speaker: "Tom", text: "Babe, gusto kong i-try yung madalas mong kinakainan kila Ate Blessie." },
-          { speaker: "Micah", text: "Yung Noo Bar? Tara! Ang sarap ng noodles dito." },
-          { speaker: "Tom", text: "Gusto ko lang malaman kung bakit ito yung madalas mong balikan." },
+          { speaker: "Micah", text: "Yung noodle bar nila? Tara! Pero dito tayo sa Noo Bar ngayon — pareho lang silang noodle bar, iba lang yung name." },
+          { speaker: "Tom", text: "Ah, pareho lang pala silang noodle bar pero magkaibang pangalan. Tara, subukan natin!" },
           { speaker: "Micah", text: "Wait till you taste it, babe!" },
         ],
         x: 820,
